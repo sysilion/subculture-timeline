@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-11-30",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -32,13 +32,6 @@
           "reward": "Primogem ×60 · Adventurer's Experience ×5",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-11-14",
-          "_auto": true
-        },
-        {
-          "code": "MIJIQ23V2437",
-          "reward": "1만 모라, 모험가의 경험 10개, 정제용 광물 5개, 생선 볶음면 5개, 절운고추 치킨 5개",
-          "source": "arca.live",
-          "added": "2026-11-05",
           "_auto": true
         },
         {
@@ -449,13 +442,6 @@
           "_auto": true
         },
         {
-          "code": "NIKKE4thYongsan",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-11-03",
-          "_auto": true
-        },
-        {
           "code": "4ANNIVVICTORY",
           "reward": "",
           "source": "arca.live",
@@ -467,48 +453,6 @@
           "reward": "",
           "source": "arca.live",
           "added": "2026-11-02",
-          "_auto": true
-        },
-        {
-          "code": "MEMORIESWITHYOU",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-31",
-          "_auto": true
-        },
-        {
-          "code": "TOTHEFRONTLINE",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-25",
-          "_auto": true
-        },
-        {
-          "code": "RECLAIMTHESURFACE",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-25",
-          "_auto": true
-        },
-        {
-          "code": "NIKKE4EVER",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-25",
-          "_auto": true
-        },
-        {
-          "code": "GODDESSMARCHON",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-25",
-          "_auto": true
-        },
-        {
-          "code": "FORGETMENOT",
-          "reward": "",
-          "source": "arca.live",
-          "added": "2026-10-25",
           "_auto": true
         },
         {
