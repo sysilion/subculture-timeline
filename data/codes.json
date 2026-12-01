@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-30",
+    "lastUpdated": "2026-12-01",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -21,9 +21,9 @@
           "_auto": true
         },
         {
-          "code": "ARCHONSANSWERS",
-          "reward": "원석 x40, 3만 모라, 영웅의 경험 x3",
-          "source": "arca.live",
+          "code": "ArchonsAnswers",
+          "reward": "40 primogems, 30k mora, and three hero's wit",
+          "source": "pockettactics.com",
           "added": "2026-11-17",
           "_auto": true
         },
@@ -153,6 +153,13 @@
     },
     "zzz": {
       "codes": [
+        {
+          "code": "3BRINGER1202",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-01",
+          "_auto": true
+        },
         {
           "code": "LEVELUP34",
           "reward": "폴리크롬*20",
