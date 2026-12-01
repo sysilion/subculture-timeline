@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
+  <title>서브컬쳐 타임라인 · 새 리딤 코드</title>
+  <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+  <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
+  <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
+  <updated>2026-12-01T09:00:00+09:00</updated>
+  <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[젠레스] 3BRINGER1202</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/3BRINGER1202</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-12-01T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>3BRINGER1202
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[몬길] OVERCLOCKING</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/OVERCLOCKING</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-26T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>OVERCLOCKING — 열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3 · ~2026-12-02</summary>
+  </entry>
+  <entry>
+    <title>[원신] AZHGG7H2ZQZS</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/AZHGG7H2ZQZS</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-11-26T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>AZHGG7H2ZQZS — 1만 모라, 모험가의 경험 10개, 정제용 광물 5개, 생선 볶음면 5개, 절운고추 치킨 5개
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] LEVELUP34</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/LEVELUP34</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-11-22T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>LEVELUP34 — 폴리크롬*20
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] INKSHIFT34</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/INKSHIFT34</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-11-22T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>INKSHIFT34 — 폴리크롬*20
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] HOLLOWRUN34</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/HOLLOWRUN34</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-11-22T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>HOLLOWRUN34 — Polychrome ×20 · Denny ×2,222
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] ZZZHSRCOLLAB</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/ZZZHSRCOLLAB</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-11-21T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>ZZZHSRCOLLAB — 폴리크롬*50
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] ZZZ34SUNBRINGER</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/ZZZ34SUNBRINGER</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-11-21T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>ZZZ34SUNBRINGER — 폴리크롬*60
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[원신] POYMANSXF877</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/POYMANSXF877</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-11-20T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>POYMANSXF877 — 원석 x20, 구현의 수정x160
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[니케] NIKKENOWAND4EVER</title>
+    <id>tag:bizu.is-a.dev,2026:code/nikke/NIKKENOWAND4EVER</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-18T09:00:00+09:00</updated>
+    <category term="nikke" label="니케"/>
+    <summary>NIKKENOWAND4EVER</summary>
+  </entry>
+  <entry>
+    <title>[원신] ArchonsAnswers</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/ARCHONSANSWERS</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-11-17T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>ArchonsAnswers — 40 primogems, 30k mora, and three hero's wit
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] QYJWFB784MFL</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/QYJWFB784MFL</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-11-14T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>QYJWFB784MFL — Primogem ×60 · Adventurer's Experience ×5
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] NS4DU8AAGXBP</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/NS4DU8AAGXBP</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-11-13T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>NS4DU8AAGXBP — 50 stellar jade and 10k credits
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] AEONAHA</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/AEONAHA</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-11-12T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>AEONAHA — two aeon balloons and three traveler's guides
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[이환] INVALIDNUMBER</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/INVALIDNUMBER</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-12T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>INVALIDNUMBER — 100 annulith, five rising hunter guides, five light dye, 4k beetle coins</summary>
+  </entry>
+  <entry>
+    <title>[이환] HIOLDFRIEND</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/HIOLDFRIEND</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-12T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>HIOLDFRIEND — 100 annulith, five senior hunter guides, five colorless dye, 6k beetle coins</summary>
+  </entry>
+  <entry>
+    <title>[이환] EXENORESPONSE</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/EXENORESPONSE</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-12T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>EXENORESPONSE — 100 annulith, two elite hunter guides, two chaotic dye, and 12k beetle coins</summary>
+  </entry>
+  <entry>
+    <title>[원신] CDOF4X83H7X2</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/CDOF4X83H7X2</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-11-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>CDOF4X83H7X2 — 1만 모라, 모험가의 경험 10개, 정제용 광물 5개, 생선 볶음면 5개, 절운고추 치킨 5개
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[니케] 4ANNIVVICTORY</title>
+    <id>tag:bizu.is-a.dev,2026:code/nikke/4ANNIVVICTORY</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-03T09:00:00+09:00</updated>
+    <category term="nikke" label="니케"/>
+    <summary>4ANNIVVICTORY</summary>
+  </entry>
+  <entry>
+    <title>[니케] TOMONICHIJOUE</title>
+    <id>tag:bizu.is-a.dev,2026:code/nikke/TOMONICHIJOUE</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-11-02T09:00:00+09:00</updated>
+    <category term="nikke" label="니케"/>
+    <summary>TOMONICHIJOUE</summary>
+  </entry>
+  <entry>
+    <title>[원신] GENSHINGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/GENSHINGIFT</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-10-31T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>GENSHINGIFT — 50 primogems and three hero's wit (this code works periodically)
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] LEVELUP33</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/LEVELUP33</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-10-26T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>LEVELUP33 — Polychrome ×20 · Denny ×2,222
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] INKSHIFT33</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/INKSHIFT33</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-10-26T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>INKSHIFT33 — Polychrome ×20 · Denny ×2,222
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[원신] PJ2KEBRAYSRM</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/PJ2KEBRAYSRM</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-10-24T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>PJ2KEBRAYSRM — 원석 x60, 모험가의 경험 x5
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[젠레스] HOLLOWRUN33</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/HOLLOWRUN33</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-10-23T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>HOLLOWRUN33 — 폴리크롬*20
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
+  <entry>
+    <title>[트릭컬 RE:VIVE] TRICKCALCOM</title>
+    <id>tag:bizu.is-a.dev,2026:code/trickcal/TRICKCALCOM</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="trickcal" label="트릭컬 RE:VIVE"/>
+    <summary>TRICKCALCOM — ◈</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] SSK9MC6HJWC7</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/SSK9MC6HJWC7</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>SSK9MC6HJWC7 — 성옥*30
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[니케] NIKKEGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/nikke/NIKKEGIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="nikke" label="니케"/>
+    <summary>NIKKEGIFT — 4주년 쿠폰</summary>
+  </entry>
+  <entry>
+    <title>[몬길] PLAYMONGIL</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/PLAYMONGIL</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>PLAYMONGIL — 몬스터링 1종 (슬라링)</summary>
+  </entry>
+  <entry>
+    <title>[몬길] PLAY</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/PLAY</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>PLAY — 몬스터링 1종 (왕소라뇽)</summary>
+  </entry>
+  <entry>
+    <title>[몬길] LETS</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/LETS</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>LETS — 몬스터링 1종 (고블린 훈련병)</summary>
+  </entry>
+  <entry>
+    <title>[몬길] JOINMONGIL</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/JOINMONGIL</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-10-22T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>JOINMONGIL — 몬스터링 1종 (도라뿅)</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] CTK5DRQVT48F</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/CTK5DRQVT48F</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-09-22T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>CTK5DRQVT48F
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+</feed>
