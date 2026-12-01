@@ -17574,6 +17574,164 @@
       ],
       "nameKo": "애니모",
       "nameEn": "Aniimo"
+    },
+    {
+      "id": "azurpromilia",
+      "name": "아주르 프로밀리아",
+      "fullName": "아주르 프로밀리아 (Azur Promilia)",
+      "color": "#e58fb1",
+      "icon": "🦊",
+      "developer": "Manjuu / Nexon",
+      "enabled": true,
+      "iconUrl": "https://azurpromilia.nexon.com/favicon.ico",
+      "resetHour": 5,
+      "entries": [
+        {
+          "type": "version",
+          "title": "Version 1.0 — 출시",
+          "subtitle": "한국·일본·대만·중국 동시 출시",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/notice/3587195"
+        },
+        {
+          "type": "banner",
+          "title": "「붉은 실루엣」 인연 관측",
+          "subtitle": "도산소옥 「꽃의 춤사위」 픽업",
+          "start": "2026-11-26",
+          "end": "2026-12-16",
+          "version": "1.0",
+          "rarity": 5,
+          "endAt": "2026-12-17T04:59:59+09:00",
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3588148"
+        },
+        {
+          "type": "banner",
+          "title": "미나모토 치요 픽업",
+          "subtitle": "2차 인연 관측 (해외 소식 기준)",
+          "start": "2026-12-17",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "rarity": 5,
+          "tentative": true,
+          "source": "fextralife.com / animonlifeofficial.com"
+        },
+        {
+          "type": "banner",
+          "title": "「도약 관측」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「성림자 여행기」",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "endAt": "2027-01-05T04:59:59+09:00",
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「황혼의 연무」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「별빛이 내려준 선물」 출석",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「별의 기록·서막」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「별빛의 도약」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「새싹의 여정」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「꼬마 협객 성장기」",
+          "subtitle": "별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3587775"
+        },
+        {
+          "type": "event",
+          "title": "「이어진 도화의 인연」",
+          "subtitle": "도산소옥 인연 퀘스트 · 별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3590126"
+        },
+        {
+          "type": "event",
+          "title": "여정의 시작, 별빛 동행",
+          "subtitle": "정식 출시 기념 · 별도 안내 시까지",
+          "start": "2026-11-26",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "tentative": true,
+          "source": "azurpromilia.nexon.com 공지",
+          "link": "https://azurpromilia.nexon.com/news/event/3588195"
+        }
+      ],
+      "nameKo": "아주르 프로밀리아",
+      "nameEn": "Azur Promilia"
     }
   ],
   "candidates": [

@@ -206,6 +206,7 @@ python3 scripts/import_schedule.py staging.json             # 실제 병합
 | 이환 (NTE) | 1.0 ~ 1.2 | buffhub.com / neverness.gg |
 | 몬길: STAR DIVE | 1.0 ~ 1.2 | mongilstardive.wiki |
 | 애니모 (Aniimo) | 1.0 | aniimo.com 공식 일정 이미지 |
+| 아주르 프로밀리아 | 1.0 | azurpromilia.nexon.com 공지 |
 
 > ⚠ 미확정(tentative) 일정은 커뮤니티 추적/리크 기반이며 변동될 수 있습니다.
 
