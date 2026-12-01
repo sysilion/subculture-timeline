@@ -1831,6 +1831,42 @@ select option { background: var(--surface); color: var(--text); }
 }
 .codes-note { border-top: 1px solid var(--border); }
 
+/* 새 코드 구독 링크 */
+.codes-subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 0 20px 18px;
+  font-size: 12px;
+}
+.codes-subscribe-label { color: var(--text-dim); }
+.codes-subscribe a { color: var(--accent); text-decoration: none; }
+.codes-subscribe a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 마지막으로 패널을 연 뒤 생긴 코드 */
+.code-row.code-unseen { box-shadow: inset 3px 0 0 var(--accent); background: var(--accent-soft); }
+
+/* 리딤 코드 버튼의 안 본 코드 수 */
+#codes-btn { position: relative; }
+.codes-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg, #0b0d13);
+  pointer-events: none;
+}
+
 /* ═══════════════════════════════════════
    반응형
 ═══════════════════════════════════════ */
@@ -1952,7 +1988,7 @@ select option { background: var(--surface); color: var(--text); }
 }
 
 @media (max-width: 420px) {
-  #codes-btn span { display: none; }
+  #codes-btn span:not(.codes-badge) { display: none; }
   .btn-today { padding: 0 8px; }
 }
 

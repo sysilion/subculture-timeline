@@ -1267,7 +1267,7 @@ function openDetail(game) {
     sep.className = 'detail-type-sep sep-codes';
     sep.textContent = `${t('codesTitle', '리딤 코드')} · ${codeInfo.codes.length}`;
     content.appendChild(sep);
-    content.appendChild(buildCodeList(codeInfo));
+    content.appendChild(buildCodeList(codeInfo, game.id));
   }
 
   // 타입 순서: version → banner → event, 같은 타입 내 시작일 오름차순
@@ -1940,6 +1940,71 @@ function setupDetailPanel() {
   // 처음 수집된 지 이만큼 안 된 코드에 NEW 배지를 단다
   const CODE_NEW_DAYS = 7;
 
+  // 새 코드 구독 경로. NTFY_TOPIC은 워크플로우의 vars.NTFY_TOPIC과 같게 둔다. 비우면 링크를 숨긴다.
+  const NTFY_TOPIC = '';
+  const CODES_FEED = 'data/codes.xml';
+
+  /* 안 본 코드 — 마지막으로 코드 패널을 연 뒤 새로 생긴 코드.
+     NEW 배지(수집 후 7일)와 달리 방문자마다 다르다. 기기에만 남는 편의 기능이라 localStorage로 충분하다. */
+  const SEEN_KEY = 'tl-codes-seen';
+  let unseenCodes = new Set();
+
+  const codeKey = (gameId, code) => `${gameId}:${String(code).toUpperCase()}`;
+
+  function allCodeKeys() {
+    const keys = [];
+    const games = codesData && codesData.games ? codesData.games : {};
+    Object.entries(games).forEach(([gid, info]) => {
+      (info.codes || []).forEach(c => keys.push(codeKey(gid, c.code)));
+    });
+    return keys;
+  }
+
+  function saveSeen(keys) {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(keys)); } catch (e) {}
+  }
+
+  function loadUnseen() {
+    const keys = allCodeKeys();
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)); } catch (e) {}
+    if (!Array.isArray(seen)) {
+      // 첫 방문이면 지금 있는 코드를 전부 본 것으로 친다. 처음부터 배지가 수십 개 뜨면 의미가 없다.
+      saveSeen(keys);
+      unseenCodes = new Set();
+      return;
+    }
+    const seenSet = new Set(seen);
+    unseenCodes = new Set(keys.filter(k => !seenSet.has(k)));
+  }
+
+  // 지금 목록만 저장해 사라진 코드가 쌓이지 않게 한다
+  function markCodesSeen() {
+    if (!codesData) return;
+    saveSeen(allCodeKeys());
+    unseenCodes = new Set();
+    updateCodesBadge();
+  }
+
+  function updateCodesBadge() {
+    const btn = document.getElementById('codes-btn');
+    if (!btn) return;
+    let badge = btn.querySelector('.codes-badge');
+    const n = unseenCodes.size;
+    if (!n) {
+      if (badge) badge.remove();
+      btn.removeAttribute('aria-description');
+      return;
+    }
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'codes-badge';
+      btn.appendChild(badge);
+    }
+    badge.textContent = n > 99 ? '99+' : String(n);
+    btn.setAttribute('aria-description', fmtKey('codesUnseenFmt', '새 코드 {n}개', n));
+  }
+
   /* codes.json은 게임 일정과 갱신 주기가 달라 따로 받는다.
      없거나 깨져도 타임라인은 그대로 동작해야 하므로 실패를 삼킨다. */
   async function loadCodes() {
@@ -1995,9 +2060,10 @@ function setupDetailPanel() {
   }
 
   /* ── 코드 한 줄 ── */
-  function buildCodeRow(item) {
+  function buildCodeRow(item, gameId) {
     const row = document.createElement('div');
     row.className = 'code-row';
+    if (gameId && unseenCodes.has(codeKey(gameId, item.code))) row.classList.add('code-unseen');
     const meta = [item.source, item.added].filter(Boolean).join(' · ');
     row.innerHTML = `
       <button class="code-copy" type="button" data-code="${esc(item.code)}"
@@ -2013,10 +2079,10 @@ function setupDetailPanel() {
     return row;
   }
 
-  function buildCodeList(info) {
+  function buildCodeList(info, gameId) {
     const list = document.createElement('div');
     list.className = 'code-list';
-    info.codes.forEach(item => list.appendChild(buildCodeRow(item)));
+    info.codes.forEach(item => list.appendChild(buildCodeRow(item, gameId)));
     return list;
   }
 
@@ -2042,7 +2108,7 @@ function setupDetailPanel() {
       ${redeem}
     `;
     wrap.appendChild(head);
-    wrap.appendChild(buildCodeList(info));
+    wrap.appendChild(buildCodeList(info, game.id));
     return wrap;
   }
 
@@ -2079,6 +2145,23 @@ function setupDetailPanel() {
     note.className = 'codes-note';
     note.textContent = t('codesNote', '지역·계정 조건에 따라 쓸 수 없는 코드가 있을 수 있습니다.');
     content.appendChild(note);
+
+    content.appendChild(buildCodesSubscribe());
+  }
+
+  /* ── 새 코드 알림 받기 ── */
+  function buildCodesSubscribe() {
+    const wrap = document.createElement('div');
+    wrap.className = 'codes-subscribe';
+    const links = [];
+    if (NTFY_TOPIC) {
+      links.push(`<a href="https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}" target="_blank" rel="noopener"
+        title="${esc(t('codesNtfyHint', 'ntfy 앱이나 브라우저에서 구독하면 새 코드가 푸시로 옵니다'))}">${esc(t('codesNtfy', '푸시 알림 (ntfy)'))} ↗</a>`);
+    }
+    links.push(`<a href="${esc(CODES_FEED)}" target="_blank" rel="noopener"
+      title="${esc(t('codesFeedHint', 'RSS 리더에 이 주소를 넣으면 새 코드를 받아볼 수 있습니다'))}">${esc(t('codesFeed', 'RSS 피드'))} ↗</a>`);
+    wrap.innerHTML = `<span class="codes-subscribe-label">${esc(t('codesSubscribe', '새 코드 알림 받기'))}</span>${links.join('')}`;
+    return wrap;
   }
 
   function codesPanelOpen() {
@@ -2090,7 +2173,9 @@ function setupDetailPanel() {
     const panel = document.getElementById('codes-panel');
     const overlay = document.getElementById('codes-overlay');
     if (!panel || !overlay) return;
+    // 이번에 연 패널에서는 안 본 코드를 강조해 두고, 배지만 바로 지운다
     renderCodesPanel();
+    markCodesSeen();
     panel.classList.add('open');
     overlay.classList.add('open');
     lastFocusedBeforeCodes = document.activeElement;
@@ -2114,6 +2199,8 @@ function setupDetailPanel() {
     const panel = document.getElementById('codes-panel');
     if (!btn || !panel) return;
 
+    loadUnseen();
+    updateCodesBadge();
     btn.addEventListener('click', openCodesPanel);
     document.getElementById('codes-panel-close').addEventListener('click', closeCodesPanel);
     document.getElementById('codes-overlay').addEventListener('click', closeCodesPanel);

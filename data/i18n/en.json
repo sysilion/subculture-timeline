@@ -73,5 +73,11 @@
   "codesNew": "NEW",
   "codesUntil": "until {d}",
   "codesEmpty": "No redeem codes collected.",
-  "codesNote": "Some codes may not work depending on region or account. Rewards are quoted from the source."
+  "codesNote": "Some codes may not work depending on region or account. Rewards are quoted from the source.",
+  "codesUnseenFmt": "{n} new codes",
+  "codesSubscribe": "Get notified of new codes",
+  "codesNtfy": "Push (ntfy)",
+  "codesNtfyHint": "Subscribe in the ntfy app or browser to get new codes as push notifications",
+  "codesFeed": "RSS feed",
+  "codesFeedHint": "Add this URL to an RSS reader to follow new codes"
 }

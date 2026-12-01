@@ -96,12 +96,26 @@ jobs:
           SYNC_PROXY: ${{ steps.tailscale.outcome == 'success' && secrets.SYNC_PROXY || '' }}
         run: python scripts/update_codes.py
 
+      # 직전 커밋과 비교해 새 코드를 알리고 Atom 피드(data/codes.xml)를 다시 쓴다.
+      # 커밋 전에 돌려야 HEAD가 '이전 상태'다. 채널은 설정된 것만 쓴다.
+      #   secrets.DISCORD_WEBHOOK_URL / secrets.TELEGRAM_BOT_TOKEN + secrets.TELEGRAM_CHAT_ID
+      #   vars.NTFY_TOPIC (공개 토픽이라 시크릿일 필요가 없다)
+      - name: Notify new redeem codes
+        id: notify
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+        run: python scripts/notify_codes.py
+
       - name: Commit if changed
         id: auto-commit
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
           commit_message: "chore: auto-update banner/event schedule and redeem codes"
-          file_pattern: "data/games.json data/codes.json"
+          file_pattern: "data/games.json data/codes.json data/codes.xml"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
 
@@ -130,6 +144,13 @@ jobs:
           CODES_FAILED: ${{ steps.codes.outputs.codes_failed }}
         run: |
           echo "::warning::리딤 코드 소스 응답 없음: ${CODES_FAILED}"
+
+      - name: Warn if a notification channel failed
+        if: steps.notify.outputs.notify_failed != ''
+        env:
+          NOTIFY_FAILED: ${{ steps.notify.outputs.notify_failed }}
+        run: |
+          echo "::warning::새 코드 알림 전송 실패: ${NOTIFY_FAILED}"
 
       # 프록시를 쓰도록 설정했는데 tailnet에 붙지 못한 경우를 눈에 띄게 남긴다.
       # 데이터는 이미 갱신된 뒤이므로 경고로만 알린다.
