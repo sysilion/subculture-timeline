@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-01",
+    "lastUpdated": "2026-12-02",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-01"
+    "autoUpdated": "2026-12-02"
   },
   "games": [
     {
@@ -3402,6 +3402,71 @@
           "_auto": true
         },
         {
+          "type": "banner",
+          "title": "타오르는 숨결",
+          "subtitle": "타오르는 숨결, 칭송의 야상곡",
+          "rarity": 5,
+          "start": "2026-12-02",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T15:59:59+09:00",
+          "version": "3.4",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "배너",
+          "subtitle": "",
+          "rarity": 5,
+          "start": "2027-01-01",
+          "end": "2027-01-21",
+          "endAt": "2027-01-21T15:59:59+09:00",
+          "version": "3.4~3.5",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "앨리스",
+          "subtitle": "",
+          "rarity": 5,
+          "start": "2027-01-01",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T15:59:59+09:00",
+          "version": "3.4",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "천 갈래의 사라수",
+          "subtitle": "",
+          "rarity": 5,
+          "start": "2027-01-01",
+          "end": "2027-01-21",
+          "endAt": "2027-01-21T15:59:59+09:00",
+          "version": "3.4~3.5",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "무수한 별을 줄게",
+          "subtitle": "",
+          "rarity": 5,
+          "start": "2027-01-01",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T15:59:59+09:00",
+          "version": "3.4",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
           "type": "event",
           "title": "Operation: Save Bootopia",
           "subtitle": "부투피아 구출 작전 이벤트",
@@ -3752,6 +3817,61 @@
           "tentative": false,
           "source": "api.ennead.cc",
           "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "연극 같은 꿈에 빠지다",
+          "start": "2026-12-01",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T04:59:59+09:00",
+          "version": "",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "위험한 강습전",
+          "start": "2026-12-02",
+          "end": "2026-12-18",
+          "endAt": "2026-12-18T04:59:59+09:00",
+          "version": "",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "다과회에선 마음껏 털어놓자!",
+          "start": "2026-12-09",
+          "end": "2027-01-04",
+          "endAt": "2027-01-04T04:59:59+09:00",
+          "version": "",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "볼륨을 최대로 높여!",
+          "start": "2026-12-23",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T04:59:59+09:00",
+          "version": "",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "찰칵! 핫이슈를 찾아서!",
+          "start": "2027-01-01",
+          "end": "2027-01-12",
+          "endAt": "2027-01-12T04:59:59+09:00",
+          "version": "",
+          "tentative": false,
+          "source": "api.ennead.cc",
+          "_auto": true
         }
       ],
       "iconUrl": "https://zenless.hoyoverse.com/favicon.ico",
@@ -3974,57 +4094,6 @@
           "title": "Military Grade Issue (Ver. 1.4 Phase 1) 07/16/2026 - TBD",
           "start": "2026-08-06",
           "end": "2027-02-02",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Bedazzling Dawnstar Sign-In (Version 1.4)",
-          "start": "2026-08-09",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Good Morning From Your Dawnstar (Ver. 1.4 Phase 2)",
-          "start": "2026-08-09",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Artful Realm of Six Cardinals",
-          "subtitle": "Challenge",
-          "start": "2026-08-19",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "endfield.wiki.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Sanity Supply (Version 1.4)",
-          "start": "2026-08-26",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Period:",
-          "start": "2026-08-26",
-          "end": "2026-09-02",
           "version": "",
           "tentative": false,
           "source": "game8.co",
@@ -4421,6 +4490,17 @@
           "subtitle": "Sign-In",
           "start": "2026-11-25",
           "end": "2027-01-06",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "Monumental Revelation: Tyranny",
+          "subtitle": "Challenge",
+          "start": "2026-12-02",
+          "end": "2026-12-08",
           "version": "",
           "tentative": false,
           "source": "endfield.wiki.gg",
@@ -6445,16 +6525,6 @@
           "end": "2026-09-01",
           "tentative": true,
           "source": "gamerant.com"
-        },
-        {
-          "type": "banner",
-          "title": "Maruzensky (Speed SSR) Reruns",
-          "start": "2026-08-25",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
         },
         {
           "type": "banner",
@@ -10254,19 +10324,6 @@
         },
         {
           "type": "event",
-          "title": "Libra Cup",
-          "start": "2026-08-26",
-          "end": "2026-09-02",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "champions meeting",
-          "image": "https://uma.moe/assets/timeline-images/events/champions-meeting/global-992.webp",
-          "link": "https://umapyoi.net/en/news/992"
-        },
-        {
-          "type": "event",
           "title": "A special Umayuru Celebration has begun!",
           "start": "2026-08-27",
           "end": "2026-12-30",
@@ -13180,7 +13237,7 @@
           "_auto": true,
           "subtitle": "story event",
           "image": "https://uma.moe/assets/images/story/02_leap_into_a_new_world_banner.webp",
-          "link": "https://umapyoi.net/news/1198?lang=jp"
+          "link": "https://umapyoi.net/en/news/1198"
         },
         {
           "type": "event",
@@ -13193,7 +13250,20 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1194.webp",
-          "link": "https://umapyoi.net/news/1194?lang=jp"
+          "link": "https://umapyoi.net/en/news/1194"
+        },
+        {
+          "type": "event",
+          "title": "The new Career Scenario Grandmasters: Legacies Immortal is here!",
+          "start": "2026-12-02",
+          "end": "2026-12-02",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "scenario release",
+          "image": "https://uma.moe/assets/timeline-images/events/training-scenario/1195.webp",
+          "link": "https://umapyoi.net/en/news/1195"
         },
         {
           "type": "event",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-01",
+    "lastUpdated": "2026-12-02",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -61,9 +61,16 @@
     "starrail": {
       "codes": [
         {
+          "code": "7B4VU9SSYEVT",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-02",
+          "_auto": true
+        },
+        {
           "code": "NS4DU8AAGXBP",
           "reward": "50 stellar jade and 10k credits",
-          "source": "hoyo-codes.seria.moe",
+          "source": "pockettactics.com",
           "added": "2026-11-13",
           "_auto": true
         },
@@ -154,13 +161,6 @@
     "zzz": {
       "codes": [
         {
-          "code": "3BRINGER1202",
-          "reward": "",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-01",
-          "_auto": true
-        },
-        {
           "code": "LEVELUP34",
           "reward": "폴리크롬*20",
           "source": "arca.live",
@@ -197,15 +197,15 @@
         },
         {
           "code": "LEVELUP33",
-          "reward": "Polychrome ×20 · Denny ×2,222",
-          "source": "hoyo-codes.seria.moe",
+          "reward": "20 polychrome and 2,222 denny",
+          "source": "pockettactics.com",
           "added": "2026-10-26",
           "_auto": true
         },
         {
           "code": "INKSHIFT33",
-          "reward": "Polychrome ×20 · Denny ×2,222",
-          "source": "hoyo-codes.seria.moe",
+          "reward": "20 polychrome and 2,222 denny",
+          "source": "pockettactics.com",
           "added": "2026-10-26",
           "_auto": true
         },
@@ -268,24 +268,17 @@
     "nte": {
       "codes": [
         {
-          "code": "INVALIDNUMBER",
-          "reward": "100 annulith, five rising hunter guides, five light dye, 4k beetle coins",
+          "code": "NTEGIFT",
+          "reward": "50 annulith, five rising hunter guides, and five light dye",
           "source": "pockettactics.com",
-          "added": "2026-11-12",
+          "added": "2026-12-02",
           "_auto": true
         },
         {
-          "code": "HIOLDFRIEND",
-          "reward": "100 annulith, five senior hunter guides, five colorless dye, 6k beetle coins",
+          "code": "COMEBACK",
+          "reward": "one fabricated dice",
           "source": "pockettactics.com",
-          "added": "2026-11-12",
-          "_auto": true
-        },
-        {
-          "code": "EXENORESPONSE",
-          "reward": "100 annulith, two elite hunter guides, two chaotic dye, and 12k beetle coins",
-          "source": "pockettactics.com",
-          "added": "2026-11-12",
+          "added": "2026-12-02",
           "_auto": true
         }
       ]

@@ -4,16 +4,32 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-01T09:00:00+09:00</updated>
+  <updated>2026-12-02T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
   <entry>
-    <title>[젠레스] 3BRINGER1202</title>
-    <id>tag:bizu.is-a.dev,2026:code/zzz/3BRINGER1202</id>
-    <link href="https://zenless.hoyoverse.com/redemption"/>
-    <updated>2026-12-01T09:00:00+09:00</updated>
-    <category term="zzz" label="젠레스"/>
-    <summary>3BRINGER1202
-교환: https://zenless.hoyoverse.com/redemption</summary>
+    <title>[스타레일] 7B4VU9SSYEVT</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/7B4VU9SSYEVT</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>7B4VU9SSYEVT
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[이환] NTEGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/NTEGIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>NTEGIFT — 50 annulith, five rising hunter guides, and five light dye</summary>
+  </entry>
+  <entry>
+    <title>[이환] COMEBACK</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/COMEBACK</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-02T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>COMEBACK — one fabricated dice</summary>
   </entry>
   <entry>
     <title>[몬길] OVERCLOCKING</title>
@@ -131,30 +147,6 @@
 교환: https://hsr.hoyoverse.com/gift</summary>
   </entry>
   <entry>
-    <title>[이환] INVALIDNUMBER</title>
-    <id>tag:bizu.is-a.dev,2026:code/nte/INVALIDNUMBER</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-11-12T09:00:00+09:00</updated>
-    <category term="nte" label="이환"/>
-    <summary>INVALIDNUMBER — 100 annulith, five rising hunter guides, five light dye, 4k beetle coins</summary>
-  </entry>
-  <entry>
-    <title>[이환] HIOLDFRIEND</title>
-    <id>tag:bizu.is-a.dev,2026:code/nte/HIOLDFRIEND</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-11-12T09:00:00+09:00</updated>
-    <category term="nte" label="이환"/>
-    <summary>HIOLDFRIEND — 100 annulith, five senior hunter guides, five colorless dye, 6k beetle coins</summary>
-  </entry>
-  <entry>
-    <title>[이환] EXENORESPONSE</title>
-    <id>tag:bizu.is-a.dev,2026:code/nte/EXENORESPONSE</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-11-12T09:00:00+09:00</updated>
-    <category term="nte" label="이환"/>
-    <summary>EXENORESPONSE — 100 annulith, two elite hunter guides, two chaotic dye, and 12k beetle coins</summary>
-  </entry>
-  <entry>
     <title>[원신] CDOF4X83H7X2</title>
     <id>tag:bizu.is-a.dev,2026:code/genshin/CDOF4X83H7X2</id>
     <link href="https://genshin.hoyoverse.com/ko/gift"/>
@@ -194,7 +186,7 @@
     <link href="https://zenless.hoyoverse.com/redemption"/>
     <updated>2026-10-26T09:00:00+09:00</updated>
     <category term="zzz" label="젠레스"/>
-    <summary>LEVELUP33 — Polychrome ×20 · Denny ×2,222
+    <summary>LEVELUP33 — 20 polychrome and 2,222 denny
 교환: https://zenless.hoyoverse.com/redemption</summary>
   </entry>
   <entry>
@@ -203,7 +195,7 @@
     <link href="https://zenless.hoyoverse.com/redemption"/>
     <updated>2026-10-26T09:00:00+09:00</updated>
     <category term="zzz" label="젠레스"/>
-    <summary>INKSHIFT33 — Polychrome ×20 · Denny ×2,222
+    <summary>INKSHIFT33 — 20 polychrome and 2,222 denny
 교환: https://zenless.hoyoverse.com/redemption</summary>
   </entry>
   <entry>
