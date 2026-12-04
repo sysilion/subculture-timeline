@@ -17932,6 +17932,168 @@
       ],
       "nameKo": "아주르 프로밀리아",
       "nameEn": "Azur Promilia"
+    },
+    {
+      "id": "petitplanet",
+      "name": "쁘띠플래닛",
+      "fullName": "쁘띠플래닛 (Petit Planet)",
+      "color": "#9ad0a4",
+      "icon": "🪐",
+      "developer": "HoYoverse",
+      "enabled": true,
+      "iconUrl": "https://planet.hoyoverse.com/favicon.ico",
+      "resetHour": 7,
+      "entries": [
+        {
+          "type": "version",
+          "title": "Version 1.0 — 출시",
+          "subtitle": "PC·모바일 글로벌 출시",
+          "start": "2026-12-04",
+          "end": "2027-01-12",
+          "version": "1.0",
+          "tentative": true,
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167463"
+        },
+        {
+          "type": "banner",
+          "title": "「별바다를 부르는 배」 스타 드림시커·갤럭시 드림시커",
+          "subtitle": "기간 한정 의상 세트",
+          "start": "2026-12-04",
+          "end": "2027-01-12",
+          "version": "1.0",
+          "endAt": "2027-01-13T06:59:59+09:00",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167618"
+        },
+        {
+          "type": "banner",
+          "title": "「별바다를 부르는 배」 클라우드 왈츠·허상의 비",
+          "subtitle": "기간 한정 의상 세트",
+          "start": "2026-12-04",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "endAt": "2027-01-05T06:59:59+09:00",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167616"
+        },
+        {
+          "type": "banner",
+          "title": "「별바다를 부르는 배」 루아 스타",
+          "subtitle": "테마 가구",
+          "start": "2026-12-04",
+          "end": "2027-01-04",
+          "version": "1.0",
+          "endAt": "2027-01-05T06:59:59+09:00",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167615"
+        },
+        {
+          "type": "banner",
+          "title": "「별바다를 부르는 배」 플로라 보금자리",
+          "subtitle": "테마 가구",
+          "start": "2026-12-04",
+          "end": "2027-02-23",
+          "version": "1.0",
+          "endAt": "2027-02-24T06:29:59+09:00",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167617"
+        },
+        {
+          "type": "event",
+          "title": "「별지기님께 드리는 편지」",
+          "subtitle": "사전예약 보상 수령",
+          "start": "2026-12-04",
+          "end": "2027-01-02",
+          "version": "1.0",
+          "endAt": "2027-01-03T06:59:59+09:00",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167634"
+        },
+        {
+          "type": "event",
+          "title": "사계절 창작 이벤트 S1 눈맞이 시즌",
+          "subtitle": "투고 기간",
+          "start": "2026-12-04",
+          "end": "2027-01-31",
+          "version": "1.0",
+          "source": "planet.hoyoverse.com 공지",
+          "link": "https://planet.hoyoverse.com/ko-kr/news/167638"
+        }
+      ],
+      "nameKo": "쁘띠플래닛",
+      "nameEn": "Petit Planet"
+    },
+    {
+      "id": "silverpalace",
+      "name": "실버 팰리스",
+      "fullName": "실버 팰리스 (Silver Palace)",
+      "color": "#b8c4d6",
+      "icon": "🔍",
+      "developer": "Elementa",
+      "enabled": true,
+      "resetHour": 5,
+      "entries": [
+        {
+          "type": "version",
+          "title": "Version 1.0 — 출시",
+          "subtitle": "PC·PS5·모바일 글로벌 출시",
+          "start": "2026-12-14",
+          "end": "2027-01-24",
+          "version": "1.0",
+          "tentative": true,
+          "source": "인벤 / 파이낸셜신문 보도",
+          "link": "https://www.inven.co.kr/webzine/news/?news=322810"
+        },
+        {
+          "type": "event",
+          "title": "글로벌 정식 출시",
+          "subtitle": "PC·PS5·모바일",
+          "start": "2026-12-14",
+          "end": "2026-12-14",
+          "version": "1.0",
+          "source": "인벤 / 파이낸셜신문 보도",
+          "link": "https://www.inven.co.kr/webzine/news/?news=322810",
+          "launch": true
+        }
+      ],
+      "nameKo": "실버 팰리스",
+      "nameEn": "Silver Palace"
+    },
+    {
+      "id": "ananta",
+      "name": "무한대",
+      "fullName": "무한대 ANANTA",
+      "color": "#f0a35e",
+      "icon": "🏙️",
+      "developer": "NetEase / Naked Rain",
+      "enabled": true,
+      "resetHour": 5,
+      "entries": [
+        {
+          "type": "version",
+          "title": "Version 1.0 — 출시",
+          "subtitle": "PC·PS5·모바일 글로벌 출시 (시각 미정)",
+          "start": "2027-01-15",
+          "end": "2027-02-25",
+          "version": "1.0",
+          "tentative": true,
+          "source": "게임스컴 ONL 2026 발표 보도"
+        },
+        {
+          "type": "event",
+          "title": "글로벌 정식 출시",
+          "subtitle": "PC·PS5·모바일 (시각 미정)",
+          "start": "2027-01-15",
+          "end": "2027-01-15",
+          "version": "1.0",
+          "tentative": true,
+          "source": "게임스컴 ONL 2026 발표 보도",
+          "launch": true
+        }
+      ],
+      "nameKo": "무한대",
+      "nameEn": "Ananta"
     }
   ],
   "candidates": [

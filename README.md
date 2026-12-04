@@ -207,6 +207,9 @@ python3 scripts/import_schedule.py staging.json             # 실제 병합
 | 몬길: STAR DIVE | 1.0 ~ 1.2 | mongilstardive.wiki |
 | 애니모 (Aniimo) | 1.0 | aniimo.com 공식 일정 이미지 |
 | 아주르 프로밀리아 | 1.0 | azurpromilia.nexon.com 공지 |
+| 쁘띠플래닛 | 1.0 | planet.hoyoverse.com 공지 |
+| 실버 팰리스 | 1.0 (12/14 출시 예정) | 출시 보도 |
+| 무한대 ANANTA | 1.0 (2027/1/15 출시 예정) | 출시 보도 |
 
 > ⚠ 미확정(tentative) 일정은 커뮤니티 추적/리크 기반이며 변동될 수 있습니다.
 
