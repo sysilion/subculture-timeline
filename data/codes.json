@@ -968,6 +968,62 @@
           "_auto": true
         }
       ]
+    },
+    "petitplanet": {
+      "codes": [
+        {
+          "code": "PTPL1204SMURFS",
+          "reward": "코인x100, 열목x10",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204MUFFIN",
+          "reward": "코인x100, 나뭇조각x10",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204COZY",
+          "reward": "루아x60",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204CHIITAN",
+          "reward": "코인x100, 석영x2",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204",
+          "reward": "큐리오 해적 호루라기x10",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true,
+          "expires": "2027-01-03"
+        },
+        {
+          "code": "EB6BZW2FK4YV",
+          "reward": "바다 호루라기×1, 루아×60",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true,
+          "expires": "2027-02-24"
+        },
+        {
+          "code": "CUPTPL1204",
+          "reward": "석영×1, 자갈×10, 코인×100",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true,
+          "expires": "2027-02-24"
+        }
+      ]
     }
   }
 }

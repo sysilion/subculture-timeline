@@ -27,6 +27,7 @@ POSTS = {
     "nikke":    "nikketgv/175622071",
     "aniimo":   "aniimo/183374082",
     "mongil":   "mongillstardive/167430462",
+    "petitplanet": "petitplanet/191159319",
 }
 
 # 대문자·숫자로 된 5~24자, 글자와 숫자가 섞이거나 8자 이상 (LETS·PLAY 같은 짧은 단어 코드는 표에서만 받는다)
@@ -40,6 +41,12 @@ _DEAD = re.compile(r'만료|종료된|지난\s*코드|사용\s*불가|expired', 
 _UNTIL = re.compile(r'~\s*(?:(\d{2,4})[./-])?(\d{1,2})[./월]\s*(\d{1,2})')
 _DASH_YMD = re.compile(r'[-–]\s*(\d{2})/(\d{1,2})/(\d{1,2})')
 _KDATE = re.compile(r'기한\s*:?\s*(\d{1,2})월\s*(\d{1,2})일')
+# "~ 2027년 2월 24일 00:59" (연도까지 한국어로 쓴 기한)
+_KFULL = re.compile(r'~\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일')
+# "교환 코드: XXXX" 처럼 라벨을 붙인 형식. 다음 줄에 "내용:", "유효 기간:"이 따라온다
+_LABEL_CODE = re.compile(r'^(?:교환|리딤|쿠폰)?\s*코드\s*[:：]\s*([A-Za-z0-9]+)\s*$')
+_LABEL_REWARD = re.compile(r'^(?:보상|내용)\s*[:：]?\s*(.+)$')
+_LABEL_UNTIL = re.compile(r'^(?:유효\s*)?(?:기간|기한)\s*[:：]')
 _FOREVER = re.compile(r'상시|종료\s*미정|무기한')
 # 보상 문구에 섞여 들어오는 기간·추가일 표기
 _NOISE = re.compile(
@@ -66,6 +73,9 @@ def _expires(text: str, today: date) -> str:
     if _FOREVER.search(text):
         return ""
     try:
+        m = _KFULL.search(text)
+        if m:
+            return str(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
         m = _UNTIL.search(text)
         if m:
             y, mo, d = m.group(1), int(m.group(2)), int(m.group(3))
@@ -153,6 +163,16 @@ def parse(game_id: str) -> list[dict]:
         prev, pending = pending, None
         first = _LEAD.sub("", cells[0]).split(" ")[0] if cells[0] else ""
 
+        # 라벨 형식: "교환 코드: XXXX" → 다음 줄 "내용:" · "유효 기간:"
+        m = _LABEL_CODE.match(text)
+        if m and _is_code(m.group(1), strict=False):
+            if m.group(1).upper() not in seen:
+                pending = add(m.group(1), "", text, until)
+            continue
+        if prev is not None and _LABEL_UNTIL.match(text):
+            prev["expires"] = _expires(text, today) or prev["expires"]
+            continue
+
         # 한 행에 코드만 여러 칸 늘어선 표 (방송 코드 3종 등)
         if in_table and len(cells) > 1 and all(_is_code(c, strict=False) for c in cells):
             for c in cells:
@@ -169,9 +189,10 @@ def parse(game_id: str) -> list[dict]:
 
         # 바로 앞 줄이 코드였다면 이 줄에서 보상을 찾는다
         if prev is not None:
-            m = re.search(r'보상\s*:?\s*(.+)$', text)
+            m = _LABEL_REWARD.match(text) or re.search(r'보상\s*:?\s*(.+)$', text)
             if m:
                 prev["reward"] = _clean(m.group(1)).strip(" :|")[:200]
+                pending = prev  # 뒤이어 "유효 기간:" 줄이 올 수 있다
             elif not in_table and text.startswith("-"):
                 # "- 엘리프 927개" "- 선택권 1개" 처럼 여러 줄이면 이어 붙인다
                 line = _clean(text.lstrip("- "))
