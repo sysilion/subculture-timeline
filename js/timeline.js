@@ -511,6 +511,53 @@ function buildFilters() {
 
   // 칩 재구성 후 현재 검색어 재적용
   applySearch(document.getElementById('game-search').value);
+  setupChipOverflow();
+}
+
+/* ── 칩 넘침 ──
+   게임이 늘면서 칩 줄이 화면 두 배를 넘어 가로 스크롤 끝의 게임은 있는 줄도 몰랐다.
+   기본은 한 줄만 보이고, 넘친 개수를 버튼으로 알려 누르면 여러 줄로 펼친다. */
+let chipsExpanded = false;
+let chipObserver = null;
+
+function updateChipOverflow() {
+  const list = document.getElementById('chip-list');
+  const btn = document.getElementById('chip-more');
+  if (!list || !btn) return;
+  list.classList.toggle('expanded', chipsExpanded);
+  const chips = [...list.querySelectorAll('.game-chip')].filter(c => c.style.display !== 'none');
+  let hidden = 0;
+  if (!chipsExpanded) {
+    const right = list.getBoundingClientRect().right;
+    hidden = chips.filter(c => c.getBoundingClientRect().right > right + 1).length;
+  }
+  btn.hidden = !chipsExpanded && hidden === 0;
+  btn.textContent = chipsExpanded ? t('chipsLess', '접기') + ' ▴' : `+${hidden} ▾`;
+  btn.setAttribute('aria-expanded', String(chipsExpanded));
+}
+
+function setupChipOverflow() {
+  const list = document.getElementById('chip-list');
+  if (!list) return;
+  let btn = document.getElementById('chip-more');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'chip-more';
+    btn.type = 'button';
+    btn.className = 'filter-bulk-btn chip-more';
+    btn.addEventListener('click', () => {
+      chipsExpanded = !chipsExpanded;
+      updateChipOverflow();
+      // 필터 바 높이가 바뀌면 타임라인 위치도 바뀐다
+      window.dispatchEvent(new Event('resize'));
+    });
+    list.after(btn);
+  }
+  if (!chipObserver && 'ResizeObserver' in window) {
+    chipObserver = new ResizeObserver(() => updateChipOverflow());
+    chipObserver.observe(list);
+  }
+  updateChipOverflow();
 }
 
 /* ── 게임 검색 (칩 + 타임라인 행 + 리스트 뷰 연동) ── */
@@ -531,6 +578,7 @@ function applySearch(term) {
     const section = document.querySelector(`.game-section[data-id="${game.id}"]`);
     if (section) section.classList.toggle('search-hidden', !match);
   });
+  updateChipOverflow();
   if (currentView !== 'gantt') renderListView();
 }
 
@@ -736,7 +784,7 @@ function saveFilters() {
 
     // 타입별 분리 (버전 기간은 표시하지 않는다)
     const banners = game.entries.filter(e => e.type === 'banner');
-    const events  = game.entries.filter(e => e.type === 'event');
+    const events  = groupSamePeriod(game.entries.filter(e => e.type === 'event'), game);
 
     const rows = [];
     if (banners.length > 0) rows.push({ kind: 'banners', items: banners });
@@ -792,6 +840,10 @@ function saveFilters() {
       <div class="game-label-content">
         <div class="game-label-name">${esc(gameName(game))}</div>
         <div class="game-label-dev">${esc(game.developer)}</div>
+        ${(() => {
+          const n = launchCountdown(game);
+          return n ? `<div class="game-label-launch">${esc(t('launchDdayFmt', 'D-{n} 출시').replace('{n}', n))}</div>` : '';
+        })()}
       </div>
       <div class="game-label-hint">${esc(t('detailHint', '상세보기'))}</div>
     `;
@@ -856,8 +908,61 @@ function saveFilters() {
     return section;
   }
 
+/* ── 같은 기간 이벤트 묶기 ──
+   출시 직후 게임은 '정식 출시 후 ~ 별도 안내 시까지' 이벤트가 열 개씩 같은 기간으로 나온다.
+   한 줄에 하나씩 쌓으면 행만 길어지고 읽을 정보는 같다. 같은 기간·같은 확정 여부인
+   이벤트가 GROUP_MIN개 이상이면 바 하나로 합치고, 목록은 툴팁·상세 모달에서 보여준다. */
+const GROUP_MIN = 3;
+
+function groupSamePeriod(items, game) {
+  const buckets = new Map();
+  items.forEach(e => {
+    if (e.launch) { buckets.set(Symbol(), [e]); return; }
+    const k = `${e.start}|${e.end}|${!!e.tentative}`;
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(e);
+  });
+  const out = [];
+  buckets.forEach(list => {
+    if (list.length < GROUP_MIN) { out.push(...list); return; }
+    const first = list[0];
+    const same = f => list.every(e => (e[f] || '') === (first[f] || '')) ? first[f] : undefined;
+    out.push({
+      type: first.type,
+      title: t('groupTitleFmt', '{t} 외 {n}개').replace('{t}', first.title).replace('{n}', list.length - 1),
+      subtitle: same('subtitle') || t('groupSubtitleFmt', '이벤트 {n}개').replace('{n}', list.length),
+      start: first.start,
+      end: first.end,
+      endAt: same('endAt'),
+      tentative: first.tentative,
+      version: same('version'),
+      source: same('source'),
+      link: same('link'),
+      id: `${game.id}|group|${first.start}|${first.end}|${!!first.tentative}`,
+      group: list,
+    });
+  });
+  return out;
+}
+
+/* 출시일 표시는 하루짜리라 폭이 0이다. 막대 대신 핀 + 글자로 그리고, 글자 자리만큼 레인을 잡는다. */
+const LAUNCH_W = 168;
+
+/* 출시 전이면 남은 일수, 아니면 null */
+function launchCountdown(game) {
+  const launch = (game.entries || []).find(e => e.launch);
+  if (!launch) return null;
+  const days = D.diffDays(gameToday(game), D.parse(launch.start));
+  return days > 0 ? days : null;
+}
+
 /* ── 바의 x·너비 계산 (표시 범위 밖이면 null) ── */
 function barGeometry(entry) {
+  if (entry.launch) {
+    const d = D.parse(entry.start);
+    if (d < startDate || d >= D.addDays(startDate, totalDays)) return null;
+    return { x: dateToX(d), w: LAUNCH_W };
+  }
   const entryStart = D.parse(entry.start);
   const entryEnd   = D.parse(entry.end);
   const rangeEnd   = D.addDays(startDate, totalDays);
@@ -956,6 +1061,8 @@ function buildBar(entry, game) {
 
   const bar = document.createElement('div');
   bar.className = `entry-bar type-${entry.type}`;
+  if (entry.launch) bar.classList.add('is-launch');
+  if (entry.group) bar.classList.add('is-group');
   if (entry.tentative) bar.classList.add('tentative');
   // 지난 일정은 흐리게 — 진행 중인 일정이 먼저 눈에 들어와야 한다
   if (isEnded(entry, game)) bar.classList.add('is-ended');
@@ -974,8 +1081,12 @@ function buildBar(entry, game) {
     bar.style.color = readableOn(game.color);
   }
 
-  // 텍스트 (너비가 충분할 때만)
-  if (w > 32) {
+  if (entry.launch) {
+    const d = D.parse(entry.start);
+    bar.innerHTML = `<span class="launch-pin" aria-hidden="true"></span>
+      <span class="bar-text">${esc(entry.title)} <span class="bar-subtitle">${d.getMonth() + 1}/${d.getDate()}${entry.tentative ? ' (?)' : ''}</span></span>`;
+  } else if (w > 32) {
+    // 텍스트 (너비가 충분할 때만)
     const textEl = document.createElement('div');
     textEl.className = 'bar-text';
     if (entry.type === 'version') {
@@ -993,6 +1104,8 @@ function buildBar(entry, game) {
   const key = entryKey(game, entry);
   barData.set(bar, { game, entry, key });
   barIndex.set(key, bar);
+  // 묶인 이벤트를 상세 패널에서 고르면 묶음 바가 강조되도록 원래 키도 이 바를 가리킨다
+  if (entry.group) entry.group.forEach(m => barIndex.set(entryKey(game, m), bar));
 
   // 340개 바가 모두 탭 대상이면 키보드로 푸터까지 가는 데 수백 번이 걸린다.
   // 바는 탭 순서에서 빼고(프로그램적 포커스는 가능) 목록 탐색은 상세 패널이 맡는다.
@@ -1157,6 +1270,7 @@ function buildBar(entry, game) {
           </div>
           <div class="tooltip-title">${esc(entry.title)}</div>
           ${entry.subtitle ? `<div class="tooltip-subtitle">${esc(entry.subtitle)}</div>` : ''}
+          ${entry.group ? `<ul class="tooltip-group">${entry.group.map(m => `<li>${esc(m.title)}</li>`).join('')}</ul>` : ''}
           <div class="tooltip-dates">
             <div><span>${esc(t('tooltipStart', '시작:'))}</span> ${D.fmt(start)}</div>
             <div><span>${esc(t('tooltipEnd', '종료:'))}</span> ${D.fmt(end)}</div>
@@ -1390,6 +1504,11 @@ function openEntryModal(game, entry) {
         <div><span>${esc(t('tooltipEnd', '종료:'))}</span> ${D.fmt(end)}</div>
         <div><span>${esc(t('tooltipDuration', '기간'))}:</span> ${esc(fmtDuration(D.diffDays(start, end)))}</div>
       </div>
+      ${entry.group ? `<ul class="entry-modal-group">${entry.group.map(m => {
+        const l = safeUrl(m.link);
+        const name = `${esc(m.title)}${m.subtitle ? ` <span>${esc(m.subtitle)}</span>` : ''}`;
+        return `<li>${l && l !== link ? `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name}</li>`;
+      }).join('')}</ul>` : ''}
       ${entry.description ? `<div class="entry-modal-desc">${esc(entry.description)}</div>` : ''}
       <div class="entry-modal-links">
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t('entryMoreInfo', '자세히 보기'))} ↗</a>` : ''}
@@ -2086,10 +2205,29 @@ function setupDetailPanel() {
     return list;
   }
 
+  /* ── 게임별 접기 ──
+     게임이 늘어 전부 펼치면 원하는 게임까지 한참 스크롤해야 한다.
+     처음에는 새 코드(NEW·안 본 코드)가 있는 게임만 펼치고, 사용자가 바꾼 상태는 기억한다. */
+  const CODES_OPEN_KEY = 'tl-codes-open';
+  function loadCodesOpen() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CODES_OPEN_KEY));
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) { return {}; }
+  }
+  function saveCodesOpen(state) {
+    try { localStorage.setItem(CODES_OPEN_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function hasFreshCodes(gameId, info) {
+    return info.codes.some(c => isNewCode(c) || unseenCodes.has(codeKey(gameId, c.code)));
+  }
+
   /* ── 게임 한 덩어리 (아이콘 + 이름 + 코드 목록) ── */
-  function buildCodesGameSection(game, info) {
+  function buildCodesGameSection(game, info, open) {
     const wrap = document.createElement('div');
     wrap.className = 'codes-game';
+    wrap.id = `codes-game-${game.id}`;
+    wrap.classList.toggle('collapsed', !open);
 
     const iconHtml = game.iconUrl
       ? `<img src="${esc(game.iconUrl)}" alt="" class="game-icon">`
@@ -2101,15 +2239,53 @@ function setupDetailPanel() {
     const head = document.createElement('div');
     head.className = 'codes-game-head';
     head.style.setProperty('--game-color', game.color || 'var(--text-muted)');
+    const fresh = hasFreshCodes(game.id, info);
     head.innerHTML = `
-      <span class="codes-game-icon">${iconHtml}</span>
-      <span class="codes-game-name">${esc(gameFullName(game))}</span>
-      <span class="codes-game-count">${esc(fmtKey('codesCountFmt', '{n}개', info.codes.length))}</span>
+      <button type="button" class="codes-game-toggle" aria-expanded="${open}">
+        <span class="codes-chevron" aria-hidden="true">▸</span>
+        <span class="codes-game-icon">${iconHtml}</span>
+        <span class="codes-game-name">${esc(gameFullName(game))}</span>
+        <span class="codes-game-count">${esc(fmtKey('codesCountFmt', '{n}개', info.codes.length))}</span>
+        ${fresh ? `<span class="code-new">${esc(t('codesNew', 'NEW'))}</span>` : ''}
+      </button>
       ${redeem}
     `;
+    head.querySelector('.codes-game-toggle').addEventListener('click', () => {
+      const nowOpen = wrap.classList.toggle('collapsed') === false;
+      head.querySelector('.codes-game-toggle').setAttribute('aria-expanded', String(nowOpen));
+      const state = loadCodesOpen();
+      state[game.id] = nowOpen;
+      saveCodesOpen(state);
+    });
     wrap.appendChild(head);
     wrap.appendChild(buildCodeList(info, game.id));
     return wrap;
+  }
+
+  /* ── 패널 위쪽 게임 바로가기 ── */
+  function buildCodesNav(sections) {
+    const nav = document.createElement('nav');
+    nav.className = 'codes-nav';
+    nav.setAttribute('aria-label', t('codesNavLabel', '게임 바로가기'));
+    sections.forEach(({ game, info }) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'codes-nav-chip';
+      b.style.setProperty('--game-color', game.color || 'var(--text-muted)');
+      const icon = game.iconUrl
+        ? `<img src="${esc(game.iconUrl)}" alt="" onerror="this.remove()">`
+        : `<span>${esc(game.icon || '')}</span>`;
+      b.innerHTML = `${icon}${esc(gameName(game))}<span class="codes-nav-count">${info.codes.length}</span>${
+        hasFreshCodes(game.id, info) ? '<span class="codes-nav-dot" aria-hidden="true"></span>' : ''}`;
+      b.addEventListener('click', () => {
+        const sec = document.getElementById(`codes-game-${game.id}`);
+        if (!sec) return;
+        if (sec.classList.contains('collapsed')) sec.querySelector('.codes-game-toggle').click();
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      nav.appendChild(b);
+    });
+    return nav;
   }
 
   /* ── 코드 패널 ── */
@@ -2137,16 +2313,22 @@ function setupDetailPanel() {
       return;
     }
 
-    sections.forEach(({ game, info }) => {
-      content.appendChild(buildCodesGameSection(game, info));
+    content.appendChild(buildCodesSubscribe());
+    content.appendChild(buildCodesNav(sections));
+
+    const saved = loadCodesOpen();
+    const anyFresh = sections.some(({ game, info }) => hasFreshCodes(game.id, info));
+    sections.forEach(({ game, info }, i) => {
+      // 저장한 상태가 우선. 없으면 새 코드가 있는 게임만, 그것도 없으면 첫 게임만 펼친다.
+      const open = game.id in saved ? !!saved[game.id]
+        : anyFresh ? hasFreshCodes(game.id, info) : i === 0;
+      content.appendChild(buildCodesGameSection(game, info, open));
     });
 
     const note = document.createElement('div');
     note.className = 'codes-note';
     note.textContent = t('codesNote', '지역·계정 조건에 따라 쓸 수 없는 코드가 있을 수 있습니다.');
     content.appendChild(note);
-
-    content.appendChild(buildCodesSubscribe());
   }
 
   /* ── 새 코드 알림 받기 ── */

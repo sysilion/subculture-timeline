@@ -79,5 +79,10 @@
   "codesNtfy": "Push (ntfy)",
   "codesNtfyHint": "Subscribe in the ntfy app or browser to get new codes as push notifications",
   "codesFeed": "RSS feed",
-  "codesFeedHint": "Add this URL to an RSS reader to follow new codes"
+  "codesFeedHint": "Add this URL to an RSS reader to follow new codes",
+  "groupTitleFmt": "{t} +{n} more",
+  "groupSubtitleFmt": "{n} events",
+  "launchDdayFmt": "Launch D-{n}",
+  "codesNavLabel": "Jump to game",
+  "chipsLess": "Less"
 }

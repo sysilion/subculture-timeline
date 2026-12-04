@@ -443,6 +443,17 @@ select option { background: var(--surface); color: var(--text); }
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
 }
 #chip-list::-webkit-scrollbar { display: none; }
+/* 펼친 칩 목록 — 가로 스크롤 대신 여러 줄로 */
+#chip-list.expanded {
+  flex-wrap: wrap;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+  row-gap: 6px;
+}
+#chip-list:not(.expanded) { overflow-x: hidden; }
+#filter-bar:has(#chip-list.expanded) { align-items: flex-start; }
+.chip-more { flex-shrink: 0; }
 
 .game-chip {
   display: inline-flex;
@@ -724,6 +735,16 @@ select option { background: var(--surface); color: var(--text); }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.game-label-launch {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #1a1206;
+  background: var(--warn, #ffc061);
+}
 .game-label-dev {
   font-size: 10px;
   color: rgba(255, 255, 255, 0.5);
@@ -879,6 +900,43 @@ select option { background: var(--surface); color: var(--text); }
   background: var(--surface2) !important;
   border: 1px solid;
   opacity: 0.9;
+}
+
+/* 출시일 — 하루짜리라 막대 대신 세로 핀과 글자로 그린다 */
+.entry-bar.is-launch {
+  background: none !important;
+  border: none !important;
+  box-shadow: none;
+  padding: 0 0 0 12px;
+  color: color-mix(in srgb, var(--bar-color, #fff) 35%, white);
+  font-weight: 700;
+}
+.entry-bar.is-launch .launch-pin {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--bar-color, #fff);
+  box-shadow: 0 0 8px var(--bar-color, #fff);
+}
+.entry-bar.is-launch .launch-pin::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bar-color, #fff);
+}
+.entry-bar.is-launch.tentative .launch-pin { opacity: 0.7; }
+.entry-bar.is-launch:hover { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 묶은 이벤트 — 겹친 카드처럼 보이게 아래에 한 겹 더 */
+.entry-bar.is-group {
+  box-shadow: 3px 3px 0 -1px color-mix(in srgb, var(--bar-color, #4cc38a) 30%, rgba(11, 13, 19, 0.9));
 }
 
 /* 지난 일정은 흐리게 — 진행 중·예정 일정이 먼저 눈에 들어와야 한다 */
@@ -1682,6 +1740,19 @@ select option { background: var(--surface); color: var(--text); }
 }
 .entry-modal-dates span { color: var(--text-dim); display: inline-block; min-width: 3.2em; }
 
+.tooltip-group,
+.entry-modal-group {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.entry-modal-group { margin-top: 12px; font-size: 12.5px; }
+.entry-modal-group span { color: var(--text-dim); font-size: 11px; }
+.entry-modal-group a { color: inherit; text-decoration: none; }
+.entry-modal-group a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
 .entry-modal-desc {
   font-size: 12.5px;
   color: var(--text-muted);
@@ -1724,6 +1795,69 @@ select option { background: var(--surface); color: var(--text); }
 }
 
 .codes-game + .codes-game { margin-top: 2px; }
+
+/* 게임 바로가기 */
+.codes-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.codes-nav-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--game-color) 45%, transparent);
+  background: color-mix(in srgb, var(--game-color) 10%, var(--surface));
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.codes-nav-chip:hover { border-color: var(--game-color); }
+.codes-nav-chip img { width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+.codes-nav-count { color: var(--text-dim); font-weight: 500; font-size: 10.5px; }
+.codes-nav-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* 접기 머리글 */
+.codes-game-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.codes-chevron {
+  font-size: 12px !important;
+  font-size: 10px;
+  color: var(--text-dim);
+  transition: transform 0.15s;
+  transform: rotate(90deg);
+}
+.codes-game.collapsed .codes-chevron { transform: none; }
+.codes-game.collapsed .code-list { display: none; }
+.codes-game.collapsed .codes-game-head { position: static; }
 
 /* 게임 머리글 — 목록을 스크롤해도 어느 게임인지 보이게 붙여 둔다 */
 .codes-game-head {
@@ -1837,7 +1971,7 @@ select option { background: var(--surface); color: var(--text); }
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 14px;
-  padding: 0 20px 18px;
+  padding: 12px 20px 10px;
   font-size: 12px;
 }
 .codes-subscribe-label { color: var(--text-dim); }
