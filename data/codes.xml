@@ -23,6 +23,14 @@
     <summary>PTPL1204MUFFIN — 코인x100, 나뭇조각x10</summary>
   </entry>
   <entry>
+    <title>[쁘띠플래닛] PTPL1204LOOPY</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204LOOPY</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204LOOPY — 코인x100, 철광석x2</summary>
+  </entry>
+  <entry>
     <title>[쁘띠플래닛] PTPL1204COZY</title>
     <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204COZY</id>
     <link href="https://bizu.is-a.dev/subculture-timeline/"/>
@@ -63,12 +71,57 @@
     <summary>CUPTPL1204 — 석영×1, 자갈×10, 코인×100 · ~2027-02-24</summary>
   </entry>
   <entry>
+    <title>[원신] THEWORLDSHELOVES</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/THEWORLDSHELOVES</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>THEWORLDSHELOVES — Primogem ×100 · Mystic Enhancement Ore ×10
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] THEHEADMAID</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/THEHEADMAID</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>THEHEADMAID — Primogem ×100 · Mora ×50000
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] CRYOARCHONAFS</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/CRYOARCHONAFS</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>CRYOARCHONAFS — Primogem ×100 · Hero's Wit ×5
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] BDDXLL2RKD9S</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/BDDXLL2RKD9S</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>BDDXLL2RKD9S — Primogem ×60 · Adventurer's Experience ×5
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] ANASTASYA</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/ANASTASYA</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-05T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>ANASTASYA — 2만 모라, 영웅의 경험 2개, 정제용 마법 광물 2개
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
     <title>[젠레스] RETURN2ZZZ</title>
     <id>tag:bizu.is-a.dev,2026:code/zzz/RETURN2ZZZ</id>
     <link href="https://zenless.hoyoverse.com/redemption"/>
     <updated>2026-12-04T09:00:00+09:00</updated>
     <category term="zzz" label="젠레스"/>
-    <summary>RETURN2ZZZ
+    <summary>RETURN2ZZZ — Polychrome ×60 · Denny ×6,666
 교환: https://zenless.hoyoverse.com/redemption</summary>
   </entry>
   <entry>
@@ -279,7 +332,7 @@
     <link href="https://bizu.is-a.dev/subculture-timeline/"/>
     <updated>2026-10-22T09:00:00+09:00</updated>
     <category term="trickcal" label="트릭컬 RE:VIVE"/>
-    <summary>TRICKCALCOM — ◈</summary>
+    <summary>TRICKCALCOM — ◈, 시온 포스터, 사도 모집 티켓 10개</summary>
   </entry>
   <entry>
     <title>[스타레일] SSK9MC6HJWC7</title>

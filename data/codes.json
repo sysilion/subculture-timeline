@@ -1,11 +1,46 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-04",
+    "lastUpdated": "2026-12-05",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "THEWORLDSHELOVES",
+          "reward": "Primogem ×100 · Mystic Enhancement Ore ×10",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "THEHEADMAID",
+          "reward": "Primogem ×100 · Mora ×50000",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "CRYOARCHONAFS",
+          "reward": "Primogem ×100 · Hero's Wit ×5",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "BDDXLL2RKD9S",
+          "reward": "Primogem ×60 · Adventurer's Experience ×5",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "ANASTASYA",
+          "reward": "2만 모라, 영웅의 경험 2개, 정제용 마법 광물 2개",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
         {
           "code": "AZHGG7H2ZQZS",
           "reward": "1만 모라, 모험가의 경험 10개, 정제용 광물 5개, 생선 볶음면 5개, 절운고추 치킨 5개",
@@ -162,7 +197,7 @@
       "codes": [
         {
           "code": "RETURN2ZZZ",
-          "reward": "",
+          "reward": "Polychrome ×60 · Denny ×6,666",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-12-04",
           "_auto": true
@@ -943,7 +978,7 @@
       "codes": [
         {
           "code": "TRICKCALCOM",
-          "reward": "◈",
+          "reward": "◈, 시온 포스터, 사도 모집 티켓 10개",
           "source": "arca.live",
           "added": "2026-10-22",
           "_auto": true
@@ -981,6 +1016,13 @@
         {
           "code": "PTPL1204MUFFIN",
           "reward": "코인x100, 나뭇조각x10",
+          "source": "arca.live",
+          "added": "2026-12-05",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204LOOPY",
+          "reward": "코인x100, 철광석x2",
           "source": "arca.live",
           "added": "2026-12-05",
           "_auto": true
