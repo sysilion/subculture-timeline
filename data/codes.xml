@@ -4,8 +4,32 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-05T09:00:00+09:00</updated>
+  <updated>2026-12-06T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[쁘띠플래닛] PTPL1204WINX</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204WINX</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-06T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204WINX — 코인x100, 원목x10</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPL1204MIRALA</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204MIRALA</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-06T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204MIRALA — 코인x100, 나뭇조각x10</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPL1204LIFESIM</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204LIFESIM</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-06T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204LIFESIM — 코인x100, 나뭇조각x10, 자갈x8</summary>
+  </entry>
   <entry>
     <title>[쁘띠플래닛] PTPL1204SMURFS</title>
     <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204SMURFS</id>
