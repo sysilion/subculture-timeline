@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-07",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -198,7 +198,7 @@
         {
           "code": "RETURN2ZZZ",
           "reward": "Polychrome ×60 · Denny ×6,666",
-          "source": "hoyo-codes.seria.moe",
+          "source": "arca.live",
           "added": "2026-12-04",
           "_auto": true
         },
