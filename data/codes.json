@@ -1,32 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-07",
+    "lastUpdated": "2026-12-08",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
-        {
-          "code": "THEWORLDSHELOVES",
-          "reward": "Primogem ×100 · Mystic Enhancement Ore ×10",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-05",
-          "_auto": true
-        },
-        {
-          "code": "THEHEADMAID",
-          "reward": "Primogem ×100 · Mora ×50000",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-05",
-          "_auto": true
-        },
-        {
-          "code": "CRYOARCHONAFS",
-          "reward": "Primogem ×100 · Hero's Wit ×5",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-05",
-          "_auto": true
-        },
         {
           "code": "BDDXLL2RKD9S",
           "reward": "Primogem ×60 · Adventurer's Experience ×5",
@@ -987,6 +966,13 @@
     },
     "aniimo": {
       "codes": [
+        {
+          "code": "aniimoseason2",
+          "reward": "휘석200, 지맥 2, 빅화이트볼 4",
+          "source": "arca.live",
+          "added": "2026-12-08",
+          "_auto": true
+        },
         {
           "code": "Aniimo2026",
           "reward": "휘석 20",

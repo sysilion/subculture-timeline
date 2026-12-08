@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-07",
+    "lastUpdated": "2026-12-08",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-07"
+    "autoUpdated": "2026-12-08"
   },
   "games": [
     {
@@ -3130,90 +3130,6 @@
         },
         {
           "type": "banner",
-          "title": "레미엘",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-07-29",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "실낙원",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-07-29",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "시그리드",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-08-19",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "다이아린",
-          "subtitle": "다이아린, 유즈하, 하루마사",
-          "rarity": 5,
-          "start": "2026-08-19",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "배너",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-08-19",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "7×24",
-          "subtitle": "7×24, 정교한 기교",
-          "rarity": 5,
-          "start": "2026-08-19",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "기사의 세리모니",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-08-19",
-          "end": "2026-09-08",
-          "version": "3.1",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
           "title": "클라렛",
           "subtitle": "클라렛, 남궁우",
           "rarity": 5,
@@ -6020,6 +5936,18 @@
           "rarity": 3,
           "start": "2026-11-24",
           "end": "2026-12-07",
+          "version": "",
+          "tentative": false,
+          "source": "bluearchive.wiki",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "Kokoro, Kotone",
+          "subtitle": "Pickup",
+          "rarity": 3,
+          "start": "2026-12-08",
+          "end": "2026-12-21",
           "version": "",
           "tentative": false,
           "source": "bluearchive.wiki",
@@ -10346,19 +10274,6 @@
         },
         {
           "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 1: Sprinters Stakes",
-          "start": "2026-08-13",
-          "end": "2026-09-08",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/948.webp",
-          "link": "https://umapyoi.net/en/news/948"
-        },
-        {
-          "type": "event",
           "title": "A special Umayuru Celebration has begun!",
           "start": "2026-08-27",
           "end": "2026-12-30",
@@ -10372,19 +10287,6 @@
         },
         {
           "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 1: Kikuka Sho",
-          "start": "2026-09-02",
-          "end": "2026-09-08",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/images/campaign/197.webp",
-          "link": "https://umapyoi.net/en/news/948"
-        },
-        {
-          "type": "event",
           "title": "Let's Go! Uma Outing now available!",
           "start": "2026-09-02",
           "end": "2026-09-10",
@@ -10395,20 +10297,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/uma-sanpo/1010.webp",
           "link": "https://umapyoi.net/en/news/1010"
-        },
-        {
-          "type": "event",
-          "title": "Shuuka Sho Legend Race",
-          "start": "2026-09-04",
-          "end": "2026-09-08",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "legend race",
-          "image": "https://uma.moe/assets/timeline-images/events/legend-race/1021.webp",
-          "link": "https://umapyoi.net/en/news/1021",
-          "description": "픽업: Fine Motion (Original), Kawakami Princess (Original)"
         },
         {
           "type": "event",
@@ -10462,19 +10350,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/952.webp",
           "link": "https://umapyoi.net/news/952?lang=jp"
-        },
-        {
-          "type": "event",
-          "title": "Bonus Star Piece rewards in Career!",
-          "start": "2026-09-07",
-          "end": "2026-09-08",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/952.webp",
-          "link": "https://umapyoi.net/en/news/952"
         },
         {
           "type": "event",

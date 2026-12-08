@@ -4,8 +4,16 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-06T09:00:00+09:00</updated>
+  <updated>2026-12-08T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[애니모] aniimoseason2</title>
+    <id>tag:bizu.is-a.dev,2026:code/aniimo/ANIIMOSEASON2</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-08T09:00:00+09:00</updated>
+    <category term="aniimo" label="애니모"/>
+    <summary>aniimoseason2 — 휘석200, 지맥 2, 빅화이트볼 4</summary>
+  </entry>
   <entry>
     <title>[쁘띠플래닛] PTPL1204WINX</title>
     <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204WINX</id>
@@ -93,33 +101,6 @@
     <updated>2026-12-05T09:00:00+09:00</updated>
     <category term="petitplanet" label="쁘띠플래닛"/>
     <summary>CUPTPL1204 — 석영×1, 자갈×10, 코인×100 · ~2027-02-24</summary>
-  </entry>
-  <entry>
-    <title>[원신] THEWORLDSHELOVES</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/THEWORLDSHELOVES</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-12-05T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>THEWORLDSHELOVES — Primogem ×100 · Mystic Enhancement Ore ×10
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[원신] THEHEADMAID</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/THEHEADMAID</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-12-05T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>THEHEADMAID — Primogem ×100 · Mora ×50000
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[원신] CRYOARCHONAFS</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/CRYOARCHONAFS</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-12-05T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>CRYOARCHONAFS — Primogem ×100 · Hero's Wit ×5
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
     <title>[원신] BDDXLL2RKD9S</title>
