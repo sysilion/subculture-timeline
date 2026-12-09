@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-08",
+    "lastUpdated": "2026-12-09",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-08"
+    "autoUpdated": "2026-12-09"
   },
   "games": [
     {
@@ -3414,26 +3414,6 @@
         },
         {
           "type": "event",
-          "title": "마르셀 주년 기념 선물",
-          "start": "2026-07-29",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "파에톤 연례 대공개",
-          "start": "2026-07-29",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
           "title": "딩동!\n견습 우체부 배달 중",
           "start": "2026-08-28",
           "end": "2026-09-14",
@@ -4527,58 +4507,6 @@
         },
         {
           "type": "banner",
-          "title": "Alluring Shadows — Zankou Banner",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/drip-marketing/drip-zankou.webp",
-          "description": "Zankou opens Version 1.3 as the Phase 1 headliner — an Incantation/Gas Esper from the Scarlet Letter faction, featured on the Alluring Shadows board alongside A-rank Mint, Edgar and Adler.",
-          "rarity": 5
-        },
-        {
-          "type": "banner",
-          "title": "The Ichi-Daime — Nanally Rerun",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/nanally_rerun.webp?v=3",
-          "description": "Rerun of Nanally's launch banner on The Ichi-daime board, running alongside Zankou's Phase 1 — see the Nanally guide for current build advice.",
-          "rarity": 5
-        },
-        {
-          "type": "banner",
-          "title": "Spellbound Special — Arc Banner",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/spellbound_special.webp?v=3",
-          "description": "The research program carrying Ravenous Blade, Zankou's signature Gas arc, alongside her Version 1.3 Phase 1 banner.",
-          "rarity": 5
-        },
-        {
-          "type": "banner",
-          "title": "Ready-Ready — Arc Banner",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/tiger_special_rerun.webp",
-          "description": "Rerun of Nanally's signature Plasma arc, scaling off ATK% — available alongside her Phase 1 rerun banner.",
-          "rarity": 5
-        },
-        {
-          "type": "banner",
           "title": "Surfing All Channels! — Linko Banner",
           "start": "2026-09-09",
           "end": "2026-09-30",
@@ -4898,42 +4826,6 @@
           "_auto": true,
           "image": "https://www.ntebuild.com/images/events/hunters_crucible.webp?v=3",
           "description": "The Version 1.3 seasonal run of the boss-rush combat trial — clear a cumulative 15,000 points to unlock an exclusive event title."
-        },
-        {
-          "type": "event",
-          "title": "Alluring Perks — Alluring Shadows",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/alluring_perks.webp",
-          "description": "The Version 1.3 Phase 1 Perks pass, run alongside the Alluring Shadows board — adds the Scarlet Sash glider livery, the Sandy Mirage Sirocco vehicle livery and Zankou's Autumn Vignette outfit."
-        },
-        {
-          "type": "event",
-          "title": "Tiger Perks — The Ichi-daime",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/tiger_perks_v13.webp",
-          "description": "The Perks pass attached to Nanally's Ichi-daime rerun — the Underboss-of-the-Underboss glider livery, the Tiger Incoming! M1000 livery and Nanally's Phoenix Kick outfit."
-        },
-        {
-          "type": "event",
-          "title": "Alluring Shadows — Special Offers",
-          "start": "2026-08-19",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/alluring_special_offers.webp",
-          "description": "The Phase 1 shop window: one-time dice, key and bond bundles for both the Alluring Shadows and Ichi-daime boards, plus a twice-buyable Anomaly Pilgrimage material box."
         },
         {
           "type": "event",
@@ -6498,35 +6390,6 @@
           "end": "2026-09-01",
           "tentative": true,
           "source": "gamerant.com"
-        },
-        {
-          "type": "banner",
-          "title": "Yamanin Zephyr",
-          "start": "2026-09-02",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "standard pickup",
-          "image": "https://uma.moe/assets/images/character/banner/2022_30122.webp",
-          "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=char#30122",
-          "description": "픽업: Yamanin Zephyr",
-          "rarity": 3
-        },
-        {
-          "type": "banner",
-          "title": "Symboli Kris S + 3 more",
-          "start": "2026-09-02",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "standard pickup",
-          "image": "https://uma.moe/assets/images/support/banner/2022_30123.webp",
-          "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=sup#30123",
-          "rarity": 3
         },
         {
           "type": "banner",
@@ -10297,20 +10160,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/uma-sanpo/1010.webp",
           "link": "https://umapyoi.net/en/news/1010"
-        },
-        {
-          "type": "event",
-          "title": "Shuuka Sho Legend Race",
-          "start": "2026-09-05",
-          "end": "2026-09-09",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "legend race",
-          "image": "https://uma.moe/assets/timeline-images/events/legend-race/1021.webp",
-          "link": "https://umapyoi.net/news/1021?lang=jp",
-          "description": "픽업: Fine Motion (Original), Kawakami Princess (Original)"
         },
         {
           "type": "event",
