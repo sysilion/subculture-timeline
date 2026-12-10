@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-09",
+    "lastUpdated": "2026-12-10",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-09"
+    "autoUpdated": "2026-12-10"
   },
   "games": [
     {
@@ -1916,54 +1916,6 @@
         },
         {
           "type": "banner",
-          "title": "Forged Dwarfstar - Denia Weapon Banner",
-          "start": "2026-08-20",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "rarity": 5,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5310"
-        },
-        {
-          "type": "banner",
-          "title": "False Promise for Tomorrow - Denia Banner",
-          "start": "2026-08-20",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "rarity": 5,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5310"
-        },
-        {
-          "type": "banner",
-          "title": "Glint of Clouds - Qingxiao Weapon Banner",
-          "start": "2026-08-20",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "rarity": 5,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5310"
-        },
-        {
-          "type": "banner",
-          "title": "Wind of Transcendence - Qingxiao Banner",
-          "start": "2026-08-20",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "rarity": 5,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5310"
-        },
-        {
-          "type": "banner",
           "title": "Starfield Calibrator - Mornye Weapon Banner",
           "start": "2026-09-10",
           "end": "2026-09-29",
@@ -2570,18 +2522,6 @@
           "tentative": false,
           "source": "game8.co",
           "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "[Bountiful Crescendo] Limited-Time Material Double Drop Event",
-          "start": "2026-09-03",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5023",
-          "description": "Spend Waveplates to claim double rewards after completing a Simulation or Forgery Challenge."
         },
         {
           "type": "event",
@@ -4375,6 +4315,17 @@
         },
         {
           "type": "event",
+          "title": "Sanity Supply",
+          "subtitle": "Limited-Time",
+          "start": "2026-12-08",
+          "end": "2026-12-15",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "event",
           "title": "Season of Wariness",
           "subtitle": "Echoes of War",
           "start": "2026-12-16",
@@ -4850,18 +4801,6 @@
           "_auto": true,
           "image": "https://www.ntebuild.com/images/events/version_1_3.webp?v=3",
           "description": "The Version 1.3 season pass: run Circle Quests for XP, climb Circle Bounty ranks, and claim Fabricated Dice, Gold Carrota, De-noise Solution and Expansion Cores — with Elite and Honor Hunter Supplies unlocking a paid reward track on top."
-        },
-        {
-          "type": "event",
-          "title": "Beyond the Rails — Rotation (Aug 27)",
-          "start": "2026-08-27",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/beyond_the_rails.webp",
-          "description": "The first Version 1.3 rotation of Beyond the Rails, taking over from Waxing Circle on August 27 with its own weekly reward track."
         },
         {
           "type": "event",
@@ -6037,46 +5976,6 @@
         },
         {
           "type": "event",
-          "title": "『P3R』『P4G』『P5R』 Major Collab Event: PERSONA ON FRONTLINE",
-          "start": "2026-08-13",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "『P3R』『P4G』『P5R』 Collab Mini Game: MIDNIGHT PHANTOM RUNNER",
-          "start": "2026-08-13",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Archives - TRUE FLAVOR",
-          "start": "2026-08-13",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "14 Days Login Event - Phantom Thieves' Calling Card",
-          "start": "2026-08-13",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
           "title": "GREAT VILLAIN UNION",
           "start": "2026-09-03",
           "end": "2026-09-17",
@@ -6404,20 +6303,6 @@
           "image": "https://uma.moe/assets/images/character/banner/2022_30122.webp",
           "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=char#30122",
           "description": "픽업: Yamanin Zephyr",
-          "rarity": 3
-        },
-        {
-          "type": "banner",
-          "title": "Symboli Kris S + 3 more",
-          "start": "2026-09-04",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "standard pickup",
-          "image": "https://uma.moe/assets/images/support/banner/2022_30123.webp",
-          "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=sup#30123",
           "rarity": 3
         },
         {
@@ -10147,32 +10032,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/994.webp",
           "link": "https://umapyoi.net/en/news/994"
-        },
-        {
-          "type": "event",
-          "title": "Let's Go! Uma Outing now available!",
-          "start": "2026-09-02",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/uma-sanpo/1010.webp",
-          "link": "https://umapyoi.net/en/news/1010"
-        },
-        {
-          "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 2: Tenno Sho (Autumn)",
-          "start": "2026-09-05",
-          "end": "2026-09-10",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/images/campaign/198.webp",
-          "link": "https://umapyoi.net/news/1001?lang=jp"
         },
         {
           "type": "event",
@@ -17042,6 +16901,20 @@
           "subtitle": "story event",
           "image": "https://uma.moe/assets/images/story/07_summers_sunlight_fades_to_blue_banner.webp",
           "link": "https://umapyoi.net/news/1439?lang=jp"
+        },
+        {
+          "type": "event",
+          "title": "Teio Sho Legend Race",
+          "start": "2027-04-09",
+          "end": "2027-04-13",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "legend race",
+          "image": "https://uma.moe/assets/timeline-images/events/legend-race/1445.webp",
+          "link": "https://umapyoi.net/news/1445?lang=jp",
+          "description": "픽업: Smart Falcon (Original), Copano Rickey (Original)"
         }
       ],
       "nameKo": "우마무스메",
