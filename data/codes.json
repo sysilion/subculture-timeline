@@ -1,11 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-08",
+    "lastUpdated": "2026-12-11",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "GS73XIABBB",
+          "reward": "Mora ×30000 · Hero's Wit ×3 · Mystic Enhancement Ore ×5",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-11",
+          "_auto": true
+        },
         {
           "code": "BDDXLL2RKD9S",
           "reward": "Primogem ×60 · Adventurer's Experience ×5",
@@ -75,17 +82,34 @@
     "starrail": {
       "codes": [
         {
+          "code": "HT4DV8SBYFTB",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-11",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
+        {
+          "code": "7SLDDQTSZESF",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-11",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
+        {
+          "code": "4A5DU8BBHXT3",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-11",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
+        {
           "code": "7B4VU9SSYEVT",
           "reward": "",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-12-02",
-          "_auto": true
-        },
-        {
-          "code": "NS4DU8AAGXBP",
-          "reward": "50 stellar jade and 10k credits",
-          "source": "pockettactics.com",
-          "added": "2026-11-13",
           "_auto": true
         },
         {

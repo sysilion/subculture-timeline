@@ -4,8 +4,44 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-08T09:00:00+09:00</updated>
+  <updated>2026-12-11T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[스타레일] HT4DV8SBYFTB</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/HT4DV8SBYFTB</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-11T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>HT4DV8SBYFTB — ~2026-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] 7SLDDQTSZESF</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/7SLDDQTSZESF</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-11T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>7SLDDQTSZESF — ~2026-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] 4A5DU8BBHXT3</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/4A5DU8BBHXT3</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-11T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>4A5DU8BBHXT3 — ~2026-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] GS73XIABBB</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/GS73XIABBB</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-11T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>GS73XIABBB — Mora ×30000 · Hero's Wit ×3 · Mystic Enhancement Ore ×5
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[애니모] aniimoseason2</title>
     <id>tag:bizu.is-a.dev,2026:code/aniimo/ANIIMOSEASON2</id>
@@ -242,15 +278,6 @@
     <category term="genshin" label="원신"/>
     <summary>QYJWFB784MFL — Primogem ×60 · Adventurer's Experience ×5
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[스타레일] NS4DU8AAGXBP</title>
-    <id>tag:bizu.is-a.dev,2026:code/starrail/NS4DU8AAGXBP</id>
-    <link href="https://hsr.hoyoverse.com/gift"/>
-    <updated>2026-11-13T09:00:00+09:00</updated>
-    <category term="starrail" label="스타레일"/>
-    <summary>NS4DU8AAGXBP — 50 stellar jade and 10k credits
-교환: https://hsr.hoyoverse.com/gift</summary>
   </entry>
   <entry>
     <title>[스타레일] AEONAHA</title>
