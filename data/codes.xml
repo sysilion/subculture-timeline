@@ -4,8 +4,26 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-11T09:00:00+09:00</updated>
+  <updated>2026-12-12T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[스타레일] REDVELVETFR1</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/REDVELVETFR1</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-12T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>REDVELVETFR1 — / 2026HYFXOXO 성옥*60 / 성옥*60
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] 2026HYFXOXO</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/2026HYFXOXO</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-12T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>2026HYFXOXO — 60 stellar jade
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
   <entry>
     <title>[스타레일] HT4DV8SBYFTB</title>
     <id>tag:bizu.is-a.dev,2026:code/starrail/HT4DV8SBYFTB</id>
