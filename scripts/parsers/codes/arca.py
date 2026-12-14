@@ -28,6 +28,19 @@ POSTS = {
     "aniimo":   "aniimo/183374082",
     "mongil":   "mongillstardive/167430462",
     "petitplanet": "petitplanet/191159319",
+    "nte":      "nevernesstoeverness/182931971",
+}
+
+# 코드만 한 줄씩 적는 글: 줄 전체가 토큰 하나면 짧거나 대소문자가 섞여도 코드로 본다
+# (이환 코드는 대소문자를 구별한다: RVRomance)
+LOOSE = {"nte"}
+
+# 버전마다 새 글을 올리는 채널: 검색 결과에서 제목이 맞는 가장 최근 글을 읽는다
+# 게임 id → (채널, 검색 쿼리, 제목 패턴)
+SEARCHES = {
+    "wuwa": ("wutheringwaves",
+             "category=%F0%9F%93%A2+&target=all&keyword=%EB%A6%AC%EB%94%A4%EC%BD%94%EB%93%9C",
+             re.compile(r'리딤\s*코드\s*모음')),
 }
 
 # 대문자·숫자로 된 5~24자, 글자와 숫자가 섞이거나 8자 이상 (LETS·PLAY 같은 짧은 단어 코드는 표에서만 받는다)
@@ -47,6 +60,8 @@ _KFULL = re.compile(r'~\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일')
 _LABEL_CODE = re.compile(r'^(?:교환|리딤|쿠폰)?\s*코드\s*[:：]\s*([A-Za-z0-9]+)\s*$')
 _LABEL_REWARD = re.compile(r'^(?:보상|내용)\s*[:：]?\s*(.+)$')
 _LABEL_UNTIL = re.compile(r'^(?:유효\s*)?(?:기간|기한)\s*[:：]')
+# 코드 목록 아래 따로 적는 기한 줄: "26년 12월 14일 1시까지", "~ 12월 14일까지"
+_UNTIL_LINE = re.compile(r'^[~\s]*(?:(\d{2,4})년\s*)?(\d{1,2})월\s*(\d{1,2})일[^A-Za-z]{0,20}까지$')
 _FOREVER = re.compile(r'상시|종료\s*미정|무기한')
 # 보상 문구에 섞여 들어오는 기간·추가일 표기
 _NOISE = re.compile(
@@ -91,9 +106,11 @@ def _expires(text: str, today: date) -> str:
     return ""
 
 
-def _is_code(tok: str, strict: bool) -> bool:
+def _is_code(tok: str, strict: bool, loose: bool = False) -> bool:
     if not _CODE.match(tok) or tok.upper() in _STOP:
         return False
+    if loose:
+        return any(c.isupper() for c in tok)
     if tok != tok.upper() and not any(c.isdigit() for c in tok):
         return False  # 소문자 섞인 낱말
     if strict:
@@ -130,13 +147,36 @@ def _units(body, today: date):
             yield line, False, [line], ""
 
 
+def _get(path: str):
+    proxy = os.environ.get("SYNC_PROXY", "").strip() or None
+    r = cr.get(f"https://arca.live/b/{path}", impersonate="chrome", timeout=30, proxy=proxy)
+    r.raise_for_status()
+    return r
+
+
+def _latest_post(board: str, query: str, title: re.Pattern) -> str | None:
+    """검색 결과에서 제목이 맞는 가장 최근 글의 '채널/번호'."""
+    sp = soup(_get(f"{board}?{query}").text)
+    found = []
+    for a in sp.select("a.vrow.column"):
+        t, when = a.select_one(".title"), a.select_one("time")
+        m = re.match(rf'/b/{re.escape(board)}/(\d+)', a.get("href", ""))
+        if m and t and when and title.search(t.get_text(" ", strip=True)):
+            found.append((when.get("datetime", ""), m.group(1)))
+    return f"{board}/{max(found)[1]}" if found else None
+
+
 def parse(game_id: str) -> list[dict]:
     post = POSTS.get(game_id)
+    if not post and game_id in SEARCHES:
+        post = _latest_post(*SEARCHES[game_id])
+        if not post:
+            raise ValueError("검색 결과에서 리딤코드 글을 찾지 못함")
+        print(f"  [{game_id}] {SOURCE}: 최신 글 {post}")
     if not post:
         return []
 
-    proxy = os.environ.get("SYNC_PROXY", "").strip() or None
-    r = cr.get(f"https://arca.live/b/{post}", impersonate="chrome", timeout=30, proxy=proxy)
+    r = _get(post)
     r.raise_for_status()
     sp = soup(r.text)
     body = sp.select_one(".article-body .fr-view") or sp.select_one(".article-body")
@@ -147,6 +187,7 @@ def parse(game_id: str) -> list[dict]:
     out: list[dict] = []
     seen: set[str] = set()
     pending: dict | None = None  # 코드 줄 다음 줄에 보상이 오는 형식
+    block = 0  # 아직 기한 줄을 만나지 않은 코드의 시작 위치
 
     def add(code: str, reward: str, text: str, until: str) -> dict:
         item = {
@@ -173,6 +214,21 @@ def parse(game_id: str) -> list[dict]:
             prev["expires"] = _expires(text, today) or prev["expires"]
             continue
 
+        # 코드 목록 아래 따로 적은 기한 줄은 그 위에 모인 코드(기한 없는 것) 전체에 붙인다
+        m = _UNTIL_LINE.match(text)
+        if m and not in_table:
+            y, mo, d = m.group(1), int(m.group(2)), int(m.group(3))
+            try:
+                until_line = (str(date(int(y) + (2000 if len(y) == 2 else 0), mo, d)) if y
+                              else str(_year_for(mo, d, today)))
+            except ValueError:
+                until_line = ""
+            for item in out[block:]:
+                if not item["expires"]:
+                    item["expires"] = until_line
+            block = len(out)
+            continue
+
         # 한 행에 코드만 여러 칸 늘어선 표 (방송 코드 3종 등)
         if in_table and len(cells) > 1 and all(_is_code(c, strict=False) for c in cells):
             for c in cells:
@@ -180,7 +236,8 @@ def parse(game_id: str) -> list[dict]:
                     add(c, "", text, until)
             continue
 
-        if _is_code(first, strict=not in_table) and first.upper() not in seen:
+        whole = game_id in LOOSE and not in_table and first == text
+        if _is_code(first, strict=not in_table, loose=whole) and first.upper() not in seen:
             rest = " ".join([_LEAD.sub("", cells[0])[len(first):]] + cells[1:])
             item = add(first, rest, text, until)
             # 줄글 목록은 코드 아래 "- 보상" 줄이 이어지므로 표가 아니면 계속 받는다
