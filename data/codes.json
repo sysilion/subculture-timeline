@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-14",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -86,7 +86,8 @@
           "reward": "/ 2026HYFXOXO 성옥*60 / 성옥*60",
           "source": "arca.live",
           "added": "2026-12-12",
-          "_auto": true
+          "_auto": true,
+          "expires": "2026-12-18"
         },
         {
           "code": "2026HYFXOXO",
@@ -201,6 +202,30 @@
     },
     "wuwa": {
       "codes": [
+        {
+          "code": "NEWFEDERATION",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
+        {
+          "code": "MECHREADY",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
+        {
+          "code": "CHAPTEROFTHEYEAR",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true,
+          "expires": "2026-12-14"
+        },
         {
           "code": "WUTHERINGGIFT",
           "reward": "two premium resonance potions, two medium revival inhalers, two medium energy bags, 10k shell credits, and 50 astrite",
@@ -327,16 +352,37 @@
     "nte": {
       "codes": [
         {
+          "code": "RVRomance",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true
+        },
+        {
+          "code": "FINALE1223",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true
+        },
+        {
+          "code": "CRAZYPUKALAND",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-14",
+          "_auto": true
+        },
+        {
           "code": "NTEGIFT",
           "reward": "50 annulith, five rising hunter guides, and five light dye",
-          "source": "pockettactics.com",
+          "source": "arca.live",
           "added": "2026-12-02",
           "_auto": true
         },
         {
           "code": "COMEBACK",
           "reward": "one fabricated dice",
-          "source": "pockettactics.com",
+          "source": "arca.live",
           "added": "2026-12-02",
           "_auto": true
         }

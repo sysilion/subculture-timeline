@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-13",
+    "lastUpdated": "2026-12-14",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-13"
+    "autoUpdated": "2026-12-14"
   },
   "games": [
     {
@@ -492,36 +492,6 @@
           "version": "",
           "tentative": false,
           "source": "paimon.moe",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "티바트 모험왕",
-          "start": "2026-08-28",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Great Expeditionist Challenge",
-          "start": "2026-08-28",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "paimon.moe",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "격투 모드: 임기응변",
-          "start": "2026-08-29",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
           "_auto": true
         },
         {
@@ -1526,16 +1496,6 @@
         },
         {
           "type": "event",
-          "title": "허구 비즈니스",
-          "start": "2026-08-03",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
           "title": "폭풍 소탕",
           "start": "2026-08-17",
           "end": "2026-09-29",
@@ -2445,17 +2405,6 @@
         },
         {
           "type": "event",
-          "title": "Tower of Adversity: Hazard Revisited",
-          "start": "2026-08-17",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/3128"
-        },
-        {
-          "type": "event",
           "title": "Gifts of Drifting Mist",
           "start": "2026-08-20",
           "end": "2026-09-29",
@@ -2532,16 +2481,6 @@
           "_auto": true,
           "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/5310",
           "description": "In this mode, you fight simulated battles from a top-down side view using Rover: Spectro or Rover: Havoc. Within a stage, Rover can obtain Resonance Factors of different Resonators, granting corresponding special enhancements to the basic skills or strengthening other combat abilities."
-        },
-        {
-          "type": "event",
-          "title": "Second Coming of Solaris: Coded Deception",
-          "start": "2026-08-27",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "game8.co",
-          "_auto": true
         },
         {
           "type": "event",
@@ -3389,16 +3328,6 @@
           "title": "모의 세계 섬멸전",
           "start": "2026-06-17",
           "end": "2026-10-21",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "딩동!\n견습 우체부 배달 중",
-          "start": "2026-08-28",
-          "end": "2026-09-14",
           "version": "",
           "tentative": false,
           "source": "api.ennead.cc",
@@ -4870,18 +4799,6 @@
         },
         {
           "type": "event",
-          "title": "Gold Clash",
-          "start": "2026-08-31",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/gold_clash.webp?v=3",
-          "description": "A two-week Version 1.3 boost event: Fons earned in Pink Paws Heist comes in at 2x efficiency for the whole window."
-        },
-        {
-          "type": "event",
           "title": "Runaway Echoes",
           "start": "2026-09-09",
           "end": "2026-09-30",
@@ -5588,30 +5505,6 @@
         },
         {
           "type": "banner",
-          "title": "Erika, Kirara, Tsubaki (Guide) +2",
-          "subtitle": "Pickup",
-          "rarity": 3,
-          "start": "2026-09-08",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "bluearchive.wiki",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "Pina (Guide), Umika, Tsubaki (Guide) +2",
-          "subtitle": "Pickup",
-          "rarity": 3,
-          "start": "2026-09-08",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "bluearchive.wiki",
-          "_auto": true
-        },
-        {
-          "type": "banner",
           "title": "Sumire (Part-Timer), Rei, Akari / Izumi / Haruka (New Year)",
           "start": "2026-09-15",
           "end": "2026-09-29",
@@ -5837,17 +5730,6 @@
           "tentative": false,
           "source": "bluearchive.wiki",
           "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Pray-Ball! Swing for the Grand Slam!",
-          "start": "2026-09-01",
-          "end": "2026-09-14",
-          "version": "",
-          "tentative": false,
-          "source": "bluearchive.wiki",
-          "_auto": true,
-          "image": "https://bluearchive.wiki/wiki/Special:FilePath/Event_Banner_845_Jp.png"
         },
         {
           "type": "event",
@@ -13460,6 +13342,19 @@
         },
         {
           "type": "event",
+          "title": "2nd Anniversary Celebration Missions, Part 3",
+          "start": "2026-12-15",
+          "end": "2027-01-06",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1216.webp",
+          "link": "https://umapyoi.net/news/1216?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Pisces Cup",
           "start": "2026-12-16",
           "end": "2026-12-24",
@@ -13819,8 +13714,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1226.webp",
-          "link": "https://umapyoi.net/news/1226?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1225.webp",
+          "link": "https://umapyoi.net/news/1225?lang=jp"
         },
         {
           "type": "event",
@@ -15168,6 +15063,19 @@
         },
         {
           "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 2: Tenno Sho (Spring)",
+          "start": "2027-01-18",
+          "end": "2027-01-24",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1279.webp",
+          "link": "https://umapyoi.net/news/1279?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
           "start": "2027-01-19",
           "end": "2027-02-01",
@@ -15488,8 +15396,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1282.webp",
-          "link": "https://umapyoi.net/news/1282?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1281.webp",
+          "link": "https://umapyoi.net/news/1281?lang=jp"
         },
         {
           "type": "event",
@@ -15593,8 +15501,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1281.webp",
-          "link": "https://umapyoi.net/news/1281?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1282.webp",
+          "link": "https://umapyoi.net/news/1282?lang=jp"
         },
         {
           "type": "event",
@@ -15895,6 +15803,19 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1280.webp",
           "link": "https://umapyoi.net/news/1280?lang=jp"
+        },
+        {
+          "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 2: Japanese Oaks",
+          "start": "2027-02-02",
+          "end": "2027-02-08",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/images/campaign/312.webp",
+          "link": "https://umapyoi.net/news/1279?lang=jp"
         },
         {
           "type": "event",
@@ -16272,8 +16193,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1380.webp",
-          "link": "https://umapyoi.net/news/1380?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1331.webp",
+          "link": "https://umapyoi.net/news/1331?lang=jp"
         },
         {
           "type": "event",
@@ -16671,6 +16592,19 @@
         },
         {
           "type": "event",
+          "title": "Campaign to add \"Training Reward\" piece",
+          "start": "2027-03-05",
+          "end": "2027-03-18",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1332.webp",
+          "link": "https://umapyoi.net/news/1332?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "League of Heroes",
           "start": "2027-03-06",
           "end": "2027-03-11",
@@ -16772,6 +16706,19 @@
           "subtitle": "story event",
           "image": "https://uma.moe/assets/images/story/07_summers_sunlight_fades_to_blue_banner.webp",
           "link": "https://umapyoi.net/news/1439?lang=jp"
+        },
+        {
+          "type": "event",
+          "title": "G1 Celebration Missions: Japan Dirt Derby",
+          "start": "2027-03-14",
+          "end": "2027-03-20",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/images/campaign/361.webp",
+          "link": "https://umapyoi.net/news/1379?lang=jp"
         },
         {
           "type": "event",
