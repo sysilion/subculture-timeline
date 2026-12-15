@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-14",
+    "lastUpdated": "2026-12-15",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-14"
+    "autoUpdated": "2026-12-15"
   },
   "games": [
     {
@@ -442,16 +442,6 @@
           "version": "",
           "tentative": false,
           "source": "paimon.moe",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "연월 나선",
-          "start": "2026-08-15",
-          "end": "2026-09-15",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
           "_auto": true
         },
         {
@@ -10024,19 +10014,6 @@
         },
         {
           "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 2: JBC Series",
-          "start": "2026-09-10",
-          "end": "2026-09-15",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/images/campaign/199.webp",
-          "link": "https://umapyoi.net/news/1001?lang=jp"
-        },
-        {
-          "type": "event",
           "title": "Intertwined Memories, Galloping Thoughts",
           "start": "2026-09-10",
           "end": "2026-09-20",
@@ -10086,19 +10063,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/images/campaign/200.webp",
           "link": "https://umapyoi.net/news/1001?lang=jp"
-        },
-        {
-          "type": "event",
-          "title": "Bonus Star Piece rewards in Career!",
-          "start": "2026-09-14",
-          "end": "2026-09-15",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1002.webp",
-          "link": "https://umapyoi.net/en/news/1002"
         },
         {
           "type": "event",

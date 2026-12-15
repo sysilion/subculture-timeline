@@ -4,31 +4,16 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-14T09:00:00+09:00</updated>
+  <updated>2026-12-15T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
   <entry>
-    <title>[명조] NEWFEDERATION</title>
-    <id>tag:bizu.is-a.dev,2026:code/wuwa/NEWFEDERATION</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-14T09:00:00+09:00</updated>
-    <category term="wuwa" label="명조"/>
-    <summary>NEWFEDERATION — ~2026-12-14</summary>
-  </entry>
-  <entry>
-    <title>[명조] MECHREADY</title>
-    <id>tag:bizu.is-a.dev,2026:code/wuwa/MECHREADY</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-14T09:00:00+09:00</updated>
-    <category term="wuwa" label="명조"/>
-    <summary>MECHREADY — ~2026-12-14</summary>
-  </entry>
-  <entry>
-    <title>[명조] CHAPTEROFTHEYEAR</title>
-    <id>tag:bizu.is-a.dev,2026:code/wuwa/CHAPTEROFTHEYEAR</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-14T09:00:00+09:00</updated>
-    <category term="wuwa" label="명조"/>
-    <summary>CHAPTEROFTHEYEAR — ~2026-12-14</summary>
+    <title>[원신] GS73YTAUWJ</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/GS73YTAUWJ</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-15T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>GS73YTAUWJ — 3만 모라, 영웅의 경험 3개, 정제용 마법 광물 5개
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
     <title>[이환] RVRomance</title>
@@ -70,33 +55,6 @@
     <updated>2026-12-12T09:00:00+09:00</updated>
     <category term="starrail" label="스타레일"/>
     <summary>2026HYFXOXO — 60 stellar jade
-교환: https://hsr.hoyoverse.com/gift</summary>
-  </entry>
-  <entry>
-    <title>[스타레일] HT4DV8SBYFTB</title>
-    <id>tag:bizu.is-a.dev,2026:code/starrail/HT4DV8SBYFTB</id>
-    <link href="https://hsr.hoyoverse.com/gift"/>
-    <updated>2026-12-11T09:00:00+09:00</updated>
-    <category term="starrail" label="스타레일"/>
-    <summary>HT4DV8SBYFTB — ~2026-12-14
-교환: https://hsr.hoyoverse.com/gift</summary>
-  </entry>
-  <entry>
-    <title>[스타레일] 7SLDDQTSZESF</title>
-    <id>tag:bizu.is-a.dev,2026:code/starrail/7SLDDQTSZESF</id>
-    <link href="https://hsr.hoyoverse.com/gift"/>
-    <updated>2026-12-11T09:00:00+09:00</updated>
-    <category term="starrail" label="스타레일"/>
-    <summary>7SLDDQTSZESF — ~2026-12-14
-교환: https://hsr.hoyoverse.com/gift</summary>
-  </entry>
-  <entry>
-    <title>[스타레일] 4A5DU8BBHXT3</title>
-    <id>tag:bizu.is-a.dev,2026:code/starrail/4A5DU8BBHXT3</id>
-    <link href="https://hsr.hoyoverse.com/gift"/>
-    <updated>2026-12-11T09:00:00+09:00</updated>
-    <category term="starrail" label="스타레일"/>
-    <summary>4A5DU8BBHXT3 — ~2026-12-14
 교환: https://hsr.hoyoverse.com/gift</summary>
   </entry>
   <entry>
