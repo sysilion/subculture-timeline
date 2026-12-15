@@ -285,6 +285,8 @@ const Timeline = (() => {
 
     // 코드 목록은 타임라인과 별개 파일이다. 실패해도 나머지는 그대로 그린다.
     await loadCodes();
+    // 드롭스도 별도 파일이다. 받아서 각 게임 일정에 'drop' 타입으로 끼워 넣는다.
+    await loadDrops();
 
     applyHashState();
     restoreOrder();
@@ -440,7 +442,7 @@ const Timeline = (() => {
   /* ── 화면에 그리는 일정 종류 ──
      버전 기간은 배너·이벤트와 축이 달라 행만 차지해 제외한다.
      데이터에는 남겨 두고 표시만 하지 않는다. */
-  const VISIBLE_TYPES = new Set(['banner', 'event']);
+  const VISIBLE_TYPES = new Set(['banner', 'event', 'drop']);
 
   function visibleEntries(game) {
     return (game.entries || []).filter(e => VISIBLE_TYPES.has(e.type));
@@ -785,10 +787,12 @@ function saveFilters() {
     // 타입별 분리 (버전 기간은 표시하지 않는다)
     const banners = game.entries.filter(e => e.type === 'banner');
     const events  = groupSamePeriod(game.entries.filter(e => e.type === 'event'), game);
+    const drops   = game.entries.filter(e => e.type === 'drop');
 
     const rows = [];
     if (banners.length > 0) rows.push({ kind: 'banners', items: banners });
     if (events.length > 0)  rows.push({ kind: 'events',  items: events });
+    if (drops.length > 0)   rows.push({ kind: 'drops',   items: drops });
 
     // 겹치는 일정을 레인으로 나누고, 그 결과로 행·라벨 높이를 정한다
     rows.forEach(r => {
@@ -877,7 +881,8 @@ function saveFilters() {
 
       // 행 타입 레이블
       const labelText = rowGroup.kind === 'versions' ? t('rowVersions', '버전')
-        : rowGroup.kind === 'banners' ? t('rowBanners', '배너') : t('rowEvents', '이벤트');
+        : rowGroup.kind === 'banners' ? t('rowBanners', '배너')
+        : rowGroup.kind === 'drops' ? t('rowDrops', '드롭스') : t('rowEvents', '이벤트');
       const label = document.createElement('div');
       label.className = `entry-row-label label-${rowGroup.kind}`;
       label.textContent = labelText;
@@ -1385,7 +1390,7 @@ function openDetail(game) {
   }
 
   // 타입 순서: version → banner → event, 같은 타입 내 시작일 오름차순
-  const typeOrder = { version: 0, banner: 1, event: 2 };
+  const typeOrder = { version: 0, banner: 1, event: 2, drop: 3 };
   const sorted = visibleEntries(game).sort((a, b) => {
     const ta = typeOrder[a.type] ?? 9;
     const tb = typeOrder[b.type] ?? 9;
@@ -1408,7 +1413,8 @@ function openDetail(game) {
     if (entry.type !== lastType) {
       const sep = document.createElement('div');
       const typeLabel = entry.type === 'version' ? t('rowVersions', '버전')
-        : entry.type === 'banner' ? t('legendBanner', '뽑기 배너') : t('rowEvents', '이벤트');
+        : entry.type === 'banner' ? t('legendBanner', '뽑기 배너')
+        : entry.type === 'drop' ? t('rowDrops', '드롭스') : t('rowEvents', '이벤트');
       sep.className = `detail-type-sep sep-${entry.type}`;
       sep.textContent = typeLabel;
       content.appendChild(sep);
@@ -1474,8 +1480,8 @@ function openEntryModal(game, entry) {
   const start = D.parse(entry.start);
   const end   = D.parse(entry.end);
   const status = entryStatus(entry, game);
-  const typeLabel = entry.type === 'banner'
-    ? t('legendBanner', '뽑기 배너') : t('legendEvent', '이벤트');
+  const typeLabel = entry.type === 'banner' ? t('legendBanner', '뽑기 배너')
+    : entry.type === 'drop' ? t('rowDrops', '드롭스') : t('legendEvent', '이벤트');
 
   const img = safeUrl(entry.image);
   const cover = img
@@ -1510,6 +1516,7 @@ function openEntryModal(game, entry) {
         return `<li>${l && l !== link ? `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name}</li>`;
       }).join('')}</ul>` : ''}
       ${entry.description ? `<div class="entry-modal-desc">${esc(entry.description)}</div>` : ''}
+      ${entry.drop ? buildDropRewards(entry.drop) : ''}
       <div class="entry-modal-links">
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t('entryMoreInfo', '자세히 보기'))} ↗</a>` : ''}
         ${entry.source ? `<span class="entry-modal-source">${esc(t('tooltipSource', '출처:'))} ${esc(entry.source)}</span>` : ''}
@@ -2135,6 +2142,58 @@ function setupDetailPanel() {
       console.warn('codes.json 로드 실패:', e);
       codesData = null;
     }
+  }
+
+  /* ── 드롭스 (drops.json) ──
+     scripts/update_drops.py 가 ttvdrops 에서 모은 Twitch·Kick·치지직 캠페인.
+     games.json 에는 쓰지 않고, 불러올 때 각 게임 entries 에 type 'drop' 으로 붙인다.
+     그래서 타임라인·상세 패널·목록·마감순·ICS 가 따로 손대지 않아도 드롭스를 다룬다. */
+  const DROP_PLATFORMS = { twitch: 'Twitch', kick: 'Kick', chzzk: 'CHZZK' };
+
+  async function loadDrops() {
+    let drops = null;
+    try {
+      const res = await fetch('data/drops.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      drops = await res.json();
+    } catch (e) {
+      console.warn('drops.json 로드 실패:', e);
+      return;
+    }
+    const byGame = (drops && drops.games) || {};
+    data.games.forEach(game => {
+      const list = byGame[game.id];
+      if (!Array.isArray(list)) return;
+      game.entries = (game.entries || []).concat(list.map(d => ({
+        type: 'drop',
+        id: `${game.id}|drop|${d.id}`,
+        title: d.name,
+        subtitle: DROP_PLATFORMS[d.platform] || d.platform,
+        start: d.start,
+        end: d.end,
+        endAt: d.endAt,
+        link: d.url,
+        image: d.image,
+        description: d.description,
+        source: drops.source,
+        drop: d,
+      })));
+    });
+  }
+
+  function buildDropRewards(d) {
+    if (!Array.isArray(d.rewards) || !d.rewards.length) return '';
+    const req = r => {
+      const parts = [];
+      if (r.minutes) parts.push(t('dropsWatchFmt', '{n}분 시청').replace('{n}', r.minutes));
+      if (r.subs) parts.push(t('dropsSubsFmt', '구독 {n}회').replace('{n}', r.subs));
+      return parts.join(' · ');
+    };
+    return `<div class="entry-modal-rewards">
+      <div class="entry-modal-rewards-title">${esc(t('dropsRewards', '보상'))} · ${d.rewards.length}</div>
+      <ul>${d.rewards.map(r => `<li><span class="reward-name">${esc(r.name)}</span>${
+        req(r) ? `<span class="reward-req">${esc(req(r))}</span>` : ''}</li>`).join('')}</ul>
+    </div>`;
   }
 
   function gameCodes(gameId) {

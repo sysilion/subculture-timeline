@@ -1,0 +1,662 @@
+{
+  "updated": "2026-12-15T15:13:46+09:00",
+  "source": "ttvdrops.lovinator.space",
+  "games": {
+    "genshin": [
+      {
+        "id": "twitch:9844bbb4-2a3f-4525-80a6-e1b7c314d50c",
+        "platform": "twitch",
+        "name": "V7.2 Genshin Impact Drops",
+        "start": "2026-11-04",
+        "end": "2026-11-24",
+        "startAt": "2026-11-04T12:00:00+09:00",
+        "endAt": "2026-11-24T12:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/9844bbb4-2a3f-4525-80a6-e1b7c314d50c/",
+        "description": "Genshin Impact Drops",
+        "rewards": [
+          {
+            "name": "Geodes of Replication*160",
+            "minutes": 15
+          },
+          {
+            "name": "Primogem*20",
+            "minutes": 30
+          },
+          {
+            "name": "Mora*20000",
+            "minutes": 45
+          },
+          {
+            "name": "Sanctifying Unction*4",
+            "minutes": 60
+          },
+          {
+            "name": "Hero's Wit*3",
+            "minutes": 90
+          }
+        ]
+      },
+      {
+        "id": "twitch:b088d7e5-c56f-4334-87fe-83bfc9e6cdf2",
+        "platform": "twitch",
+        "name": "V7.3 Genshin Impact Drops",
+        "start": "2026-12-16",
+        "end": "2027-01-05",
+        "startAt": "2026-12-16T12:00:00+09:00",
+        "endAt": "2027-01-05T12:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/b088d7e5-c56f-4334-87fe-83bfc9e6cdf2/",
+        "description": "Genshin Impact Drops",
+        "rewards": [
+          {
+            "name": "Geodes of Replication*160",
+            "minutes": 15
+          },
+          {
+            "name": "Primogem*20",
+            "minutes": 30
+          },
+          {
+            "name": "Mora*20000",
+            "minutes": 45
+          },
+          {
+            "name": "Sanctifying Unction*4",
+            "minutes": 60
+          },
+          {
+            "name": "Hero's Wit*3",
+            "minutes": 90
+          }
+        ]
+      }
+    ],
+    "starrail": [
+      {
+        "id": "twitch:a0a98fc0-ccc4-435c-bff4-877b5dc33902",
+        "platform": "twitch",
+        "name": "V4.7 Honkai: Star Rail",
+        "start": "2026-11-11",
+        "end": "2026-12-09",
+        "startAt": "2026-11-11T10:00:00+09:00",
+        "endAt": "2026-12-09T09:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/a0a98fc0-ccc4-435c-bff4-877b5dc33902/",
+        "description": "Honkai: Star Rail Drops Campaign",
+        "rewards": [
+          {
+            "name": "Credit*20000",
+            "minutes": 15
+          },
+          {
+            "name": "Lost Gold Fragment*4",
+            "minutes": 30
+          },
+          {
+            "name": "Condensed Aether*5",
+            "minutes": 45
+          },
+          {
+            "name": "Traveler's Guide*3",
+            "minutes": 60
+          },
+          {
+            "name": "Stellar Jade*30",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2041",
+        "platform": "chzzk",
+        "name": "붕괴: 스타레일 4.7버전 드롭스 이벤트",
+        "start": "2026-11-11",
+        "end": "2026-12-09",
+        "startAt": "2026-11-11T19:00:00+09:00",
+        "endAt": "2026-12-09T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2041/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjExMDVfODUg/MDAxNzkzODcxNTI3OTMz.r-PIf8vy2IUj9nZZz56TbI8Sy5oY1V6imkPTGIq6heog.kK74gCHcws5wQTuHttNtdgxdxcdsDNkr3gqdHzO0ZLgg.PNG/4.7%EB%B2%84%EC%A0%84-%EB%93%9C%EB%A1%AD%EC%8A%A4-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%B0%B0%EB%84%88_1080-1080.png",
+        "description": "붕괴: 스타레일 스트리밍을 즐겨 시청해 주시는 개척자님을 위한 드롭스 이벤트가 다시 돌아왔습니다\n이벤트 기간 동안 붕괴: 스타레일 스트리밍을 시청하고 다양한 보상을 받아가세요!\n\n[이벤트 기간] 11월11일(수) 10:00 - 12월8일(화) 23:59 (KST)\n[상세 정보] https://cafe.naver.com/honkaistarrail/822358",
+        "rewards": [
+          {
+            "name": "신용 포인트*20,000",
+            "minutes": 15
+          },
+          {
+            "name": "유실된 황금 파편*4",
+            "minutes": 30
+          },
+          {
+            "name": "응축한 에테르*5",
+            "minutes": 60
+          },
+          {
+            "name": "여행 가이드*3",
+            "minutes": 90
+          },
+          {
+            "name": "성옥*30",
+            "minutes": 120
+          }
+        ]
+      }
+    ],
+    "wuwa": [
+      {
+        "id": "twitch:21cf91ef-20d7-11f0-ac3d-0a58a9feac02",
+        "platform": "twitch",
+        "name": "V3.8 Wuthering Waves",
+        "start": "2026-11-12",
+        "end": "2026-12-10",
+        "startAt": "2026-11-12T12:00:00+09:00",
+        "endAt": "2026-12-10T11:58:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/21cf91ef-20d7-11f0-ac3d-0a58a9feac02/",
+        "description": "The V3.8 Wuthering Waves Twitch Drops event has commenced!  By streaming Wuthering Waves, you enable your viewers to claim multiple rewards, including the Astrite!  Hasten to broadcast Wuthering Waves, and bestow rewards upon your devoted audience!",
+        "rewards": [
+          {
+            "name": "Shell Credit*25000",
+            "minutes": 15
+          },
+          {
+            "name": "Medium Resonance Potion*5",
+            "minutes": 30
+          },
+          {
+            "name": "Advanced Energy Core*3",
+            "minutes": 60
+          },
+          {
+            "name": "Advanced Energy Bag*2",
+            "minutes": 90
+          },
+          {
+            "name": "Astrite*50",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2053",
+        "platform": "chzzk",
+        "name": "명조:워더링 웨이브 라이브 드롭스 이벤트",
+        "start": "2026-11-12",
+        "end": "2026-12-10",
+        "startAt": "2026-11-12T21:00:00+09:00",
+        "endAt": "2026-12-10T20:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2053/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjExMTFfMzQg/MDAxNzk0MzI2NTE3Mzgw.xvNctlFSsmldUlCzrvRFcSIDr7HYtxKOqitRRs8du-8g.tPjNAJYf9ebSdqR0X1e9KMUzLMoK4-xxDENcn-pRnywg.PNG/%E9%B8%A3%E6%BD%AEicon%E5%9C%86%E8%A7%92-%E6%97%A0%E6%96%87%E5%AD%97.png",
+        "rewards": [
+          {
+            "name": "별의 소리*50",
+            "minutes": 120
+          },
+          {
+            "name": "클램 코인*25,000",
+            "minutes": 15
+          },
+          {
+            "name": "중급 공명 촉진제*5",
+            "minutes": 30
+          },
+          {
+            "name": "고급 에너지 코어*3",
+            "minutes": 60
+          },
+          {
+            "name": "고급 에너지 주머니*2",
+            "minutes": 90
+          }
+        ]
+      }
+    ],
+    "zzz": [
+      {
+        "id": "twitch:01ea8f5f-9a33-4218-94cb-71169aeecf55",
+        "platform": "twitch",
+        "name": "V3.4 Zenless Zone Zero",
+        "start": "2026-12-02",
+        "end": "2026-12-24",
+        "startAt": "2026-12-02T11:00:00+09:00",
+        "endAt": "2026-12-24T00:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/01ea8f5f-9a33-4218-94cb-71169aeecf55/",
+        "description": "V3.4 Zenless Zone Zero",
+        "rewards": [
+          {
+            "name": "Denny*12000",
+            "minutes": 15
+          },
+          {
+            "name": "Senior Investigator Log*2",
+            "minutes": 30
+          },
+          {
+            "name": "W-Engine Energy Module*3",
+            "minutes": 45
+          },
+          {
+            "name": "Bangboo System Widget*2",
+            "minutes": 60
+          },
+          {
+            "name": "Polychrom*50",
+            "minutes": 120
+          }
+        ]
+      }
+    ],
+    "endfield": [
+      {
+        "id": "twitch:523c63f8-d18c-4cad-8ca6-ad2500fee934",
+        "platform": "twitch",
+        "name": "In The World o'Shrooms",
+        "start": "2026-11-25",
+        "end": "2026-12-23",
+        "startAt": "2026-11-25T11:00:00+09:00",
+        "endAt": "2026-12-23T10:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/523c63f8-d18c-4cad-8ca6-ad2500fee934/",
+        "description": "Join the Arknights: Endfield Twitch Drops event and treat your community to exclusive rewards just for watching!",
+        "rewards": [
+          {
+            "name": "T-Credit*10000",
+            "minutes": 15
+          },
+          {
+            "name": "I-Combat Record*15",
+            "minutes": 30
+          },
+          {
+            "name": "A-INSP Set*3",
+            "minutes": 60
+          },
+          {
+            "name": "E- Cognitive Carrier*10",
+            "minutes": 90
+          },
+          {
+            "name": "Oroberyl*150",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2129",
+        "platform": "chzzk",
+        "name": "「명일방주: 엔드필드」 치지직 드롭스 이벤트",
+        "start": "2026-11-25",
+        "end": "2026-12-23",
+        "startAt": "2026-11-25T20:00:00+09:00",
+        "endAt": "2026-12-23T19:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2129/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjExMjRfNTgg/MDAxNzk1NTA3NDg5Mzc4.OxJ0mO5-NDMK7zsKDTrS-ias7VVaCOelqdfXEqTCTXkg.xVaaHGIOd4i-v0pX6Dw8RSa8IxZzq-EB6B4VoFRXvxUg.PNG/%EB%9C%BB%EB%B0%96%EC%9D%98_%EB%A7%8C%EB%82%A8%2C_%EB%B2%84%EC%84%AF_%EB%8F%99%EC%82%B0_%EB%8C%80%EB%AA%A8%ED%97%98.png",
+        "description": "「명일방주: 엔드필드」  라이브 스트리밍을 시청하고 특별 보상을 획득하세요!",
+        "rewards": [
+          {
+            "name": "탈로시안 화폐*10000",
+            "minutes": 15
+          },
+          {
+            "name": "중급 작전 기록*15",
+            "minutes": 30
+          },
+          {
+            "name": "초급 인지 매개체*10",
+            "minutes": 90
+          },
+          {
+            "name": "오로베릴*150",
+            "minutes": 120
+          },
+          {
+            "name": "무기 점검 세트*3",
+            "minutes": 60
+          }
+        ]
+      }
+    ],
+    "nte": [
+      {
+        "id": "twitch:3dd46351-a277-4276-8702-01f02882dbcc",
+        "platform": "twitch",
+        "name": "NTE Twitch Drops Event",
+        "start": "2026-11-11",
+        "end": "2026-11-25",
+        "startAt": "2026-11-11T11:00:00+09:00",
+        "endAt": "2026-11-25T00:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/3dd46351-a277-4276-8702-01f02882dbcc/",
+        "description": "Link your NTE game account with your Twitch account on this page. Once linked, watch any stream under the \"Neverness to Everness\" category to make progress toward watch-time goals. Each goal you hit counts as a completed task. Reward delivery may be delayed — to check your status, go to My Rewards and refresh your progress.",
+        "rewards": [
+          {
+            "name": "Beetle Coin ×50,000",
+            "minutes": 15
+          },
+          {
+            "name": "Fons ×30,000",
+            "minutes": 30
+          },
+          {
+            "name": "Eternal Shell Song ×1",
+            "minutes": 60
+          },
+          {
+            "name": "De-noise Solution ×1",
+            "minutes": 90
+          },
+          {
+            "name": "Annulith ×50",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2022",
+        "platform": "chzzk",
+        "name": "「지금 거신 번호는」 드롭스 이벤트",
+        "start": "2026-11-11",
+        "end": "2026-11-25",
+        "startAt": "2026-11-11T20:00:00+09:00",
+        "endAt": "2026-11-25T09:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2022/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEwMzBfMTk5/MDAxNzkzMzU2MzEwOTM4.FiU29gfXZ2TJ-QjgireLIdVTBarzhrEfAIkvJT9bJVkg.oJwcx5PDDc8tFTZo7wt9kDyAYZcIWVojzATJOX9KPT4g.JPEG/160X160.jpg",
+        "description": "<이환> 1.5 버전 「지금 거신 번호는」오픈! 신규 한정 S급 캐릭터 「엘림」등장!\n이환 라이브 방송을 시청하고 시청 시간을 누적해 인게임 보상을 획득해 보세요!\n\n*리워드 지급 관련 문의사항이 있으시면 이환 고객센터로 문의해 주세요.",
+        "rewards": [
+          {
+            "name": "비틀 코인×50,000",
+            "minutes": 15
+          },
+          {
+            "name": "폰즈 ×30,000",
+            "minutes": 30
+          },
+          {
+            "name": "환석×50",
+            "minutes": 120
+          },
+          {
+            "name": "영원의 소라×1",
+            "minutes": 60
+          },
+          {
+            "name": "노이즈 제거액×1",
+            "minutes": 90
+          }
+        ]
+      }
+    ],
+    "nikke": [
+      {
+        "id": "twitch:3fbad26b-3224-4246-ad9d-0a2c56e39d2b",
+        "platform": "twitch",
+        "name": "NIKKE 4th Anniv. Drops",
+        "start": "2026-10-29",
+        "end": "2026-11-18",
+        "startAt": "2026-10-29T00:00:00+09:00",
+        "endAt": "2026-11-18T23:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/3fbad26b-3224-4246-ad9d-0a2c56e39d2b/",
+        "rewards": [
+          {
+            "name": "Ultra Boost Module ×20",
+            "minutes": 30
+          },
+          {
+            "name": "Gems ×150",
+            "minutes": 60
+          },
+          {
+            "name": "Gem150&2HBattle Data Case",
+            "minutes": 90
+          },
+          {
+            "name": "Gem300&2H Core Dust Case",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:1989",
+        "platform": "chzzk",
+        "name": "승리의 여신: 니케 4주년 기념 드롭스 이벤트",
+        "start": "2026-10-29",
+        "end": "2026-11-19",
+        "startAt": "2026-10-29T09:00:00+09:00",
+        "endAt": "2026-11-19T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/1989/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEwMjJfNTIg/MDAxNzkyNjM5ODQzMTM4.KrL2nUD0TbnHIhZQvT6oh_ZNK4l2L_AErlz1bk3on-4g.znJD_JSbND98S-66zu61PmC19DBJJTH8ZHLJ-lV-DDYg.JPEG/1000%281%29.jpg",
+        "description": "「승리의 여신: 니케」4주년 기념 드롭스 이벤트 진행 중!\n이벤트 기간동안 승리의 여신: 니케 카테고리 스트리밍을 시청하고 드롭스 선물 받아가세요!\n자세한 내용은 이벤트 페이지를 통해 확인해주세요. \n[이벤트 페이지 바로가기] https://nikke-kr.com/act/a2025chzzkdrops/index.html",
+        "rewards": [
+          {
+            "name": "쥬얼 * 150",
+            "minutes": 60
+          },
+          {
+            "name": "쥬얼 * 150, 배틀 데이터 셋 케이스 2H  * 1",
+            "minutes": 90
+          },
+          {
+            "name": "쥬얼 * 300, 코어 더스트 케이스 2H * 1",
+            "minutes": 120
+          },
+          {
+            "name": "모듈 하이 부스트 * 20",
+            "minutes": 30
+          }
+        ]
+      }
+    ],
+    "aniimo": [
+      {
+        "id": "twitch:eea83e12-6255-4b41-8aba-87982834200d",
+        "platform": "twitch",
+        "name": "Aniimo Season 2",
+        "start": "2026-12-10",
+        "end": "2027-01-07",
+        "startAt": "2026-12-10T16:00:00+09:00",
+        "endAt": "2027-01-07T15:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/eea83e12-6255-4b41-8aba-87982834200d/",
+        "description": "Aniimo is a free-to-play creature-catching open-world RPG. For our Season 2, Twitch fans can gain exclusive in-game rewards to help them explore the open world of Aniimo. See you in Idyll!",
+        "rewards": [
+          {
+            "name": "Glimmer",
+            "minutes": 15
+          },
+          {
+            "name": "Tumbler",
+            "minutes": 30
+          },
+          {
+            "name": "Vein Essence",
+            "minutes": 60
+          },
+          {
+            "name": "Avatar Frame",
+            "minutes": 90
+          },
+          {
+            "name": "Wonder Egg",
+            "minutes": 120
+          }
+        ]
+      }
+    ],
+    "azurpromilia": [
+      {
+        "id": "chzzk:2100",
+        "platform": "chzzk",
+        "name": "아주르 프로밀리아 정식 출시 프리뷰 방송 기념 드롭스!",
+        "start": "2026-11-21",
+        "end": "2026-11-21",
+        "startAt": "2026-11-21T04:30:00+09:00",
+        "endAt": "2026-11-21T06:30:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2100/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjExMjBfMjY4/MDAxNzk1MTM4NjY2NTA2.2cvzQ36ABCsYbpBsUOXJfXQ_SzpjI_dy-Qb_0lW2gGIg.WRCwZI-kwzg1SyI3Z02oZyzlZmXXn9MFFYncLIMStA8g.PNG/%E9%98%BF%E6%AF%94.png",
+        "description": "누적 시청 시간을 채운 모든 분께 ‘특별 게임 쿠폰‘과 ‘네이버 페이 포인트 추첨권’을 드립니다!",
+        "rewards": [
+          {
+            "name": "정식 출시 프리뷰 방송 특별 쿠폰",
+            "minutes": 30
+          },
+          {
+            "name": "(추첨권) 네이버페이 포인 5,000원 - 300명 한정",
+            "minutes": 60
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2135",
+        "platform": "chzzk",
+        "name": "[아주르 프로밀리아] 프로밀리아 페스티벌 드롭스!",
+        "start": "2026-11-26",
+        "end": "2026-12-03",
+        "startAt": "2026-11-26T20:00:00+09:00",
+        "endAt": "2026-12-03T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2135/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjExMjZfMTc2/MDAxNzk1NjIyMDAwODIz._dK03EUysu3YCzHS4Q8myZ2ukP65BKEKbOB9nUgTFpkg.SOg-1zpvGXEiS6CB2naWYzjacqQCmK_gzF3QnQM_9PYg.PNG/%E9%98%BF%E6%AF%94.png",
+        "description": "[아주르 프로밀리아] 정식 출시 기념, 프로밀리아 페스티벌 드롭스!\n\n성림자님 만나서 반가워요! 지금 프로밀리아 대륙의 여정을 지원해 드립니다!\n지금 아주르 프로밀리아 시청하고 드롭스 보상을 받으세요!\n\n[이벤트 기간] 11월 26일(목) - 12월2일(수) 23:59 (KST)",
+        "rewards": [
+          {
+            "name": "별빛 야로다 (치지직 전용 색상)",
+            "minutes": 30
+          },
+          {
+            "name": "3,000 유니",
+            "minutes": 60
+          },
+          {
+            "name": "평범한 성맥결정 x 10개",
+            "minutes": 90
+          },
+          {
+            "name": "진귀한 스타링크 카드 x 3장",
+            "minutes": 150
+          },
+          {
+            "name": "정교한 스타링크 카드 x 3장",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2175",
+        "platform": "chzzk",
+        "name": "아주르 프로밀리아 N커넥트 크루 전용 드롭스",
+        "start": "2026-12-03",
+        "end": "2026-12-10",
+        "startAt": "2026-12-03T09:00:00+09:00",
+        "endAt": "2026-12-10T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2175/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEyMDJfMTk5/MDAxNzk2MTk2NjY5MDIy.jQu8joZKEqQDhnJgayHat5RL9K-Gut41L8Gphm-ApRgg.Y5GliJJoKeYyHL2J7Q5XpRZdZsa1cvVvX69P7s1V5gAg.JPEG/%EC%95%84%EC%A3%BC%EB%A5%B4_%EB%A1%9C%EA%B3%A0.jpg",
+        "description": "N커넥트 크루 크리에이터의 방송에서만 지원되는 드롭스입니다. 전용 드롭스 대상 방송을 30분 이상 시청하고 혜택을 받아보세요!\n* 넥슨X네이버 로그인 회원에 한해 보상을 지급해 드립니다.",
+        "rewards": [
+          {
+            "name": "Google Play 기프트코드 5,000원",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2186",
+        "platform": "chzzk",
+        "name": "아주르 프로밀리아 N커넥트 크루 전용 드롭스",
+        "start": "2026-12-10",
+        "end": "2026-12-17",
+        "startAt": "2026-12-10T09:00:00+09:00",
+        "endAt": "2026-12-17T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2186/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEyMDhfMjI1/MDAxNzk2NzAyNjU4OTk0.ObVodGxRDxmS4qDanqo1e7w17wkihc2ZMFY1grv1PSsg.egkbW6KDSjiZPHwRCPRJASohxWCmnv7IIlratQTSAcog.JPEG/%EC%95%84%EC%A3%BC%EB%A5%B4_%EB%A1%9C%EA%B3%A0.jpg",
+        "description": "N커넥트 크루 크리에이터의 방송에서만 지원되는 드롭스입니다. 전용 드롭스 대상 방송을 30분 이상 시청하고 혜택을 받아보세요!\n* 넥슨X네이버 로그인 회원에 한해 보상을 지급해 드립니다.",
+        "rewards": [
+          {
+            "name": "Google Play 기프트코드 5,000원",
+            "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2201",
+        "platform": "chzzk",
+        "name": "치지직 N커넥터 전용 드롭스 시즌1 (4회차)",
+        "start": "2026-12-11",
+        "end": "2026-12-14",
+        "startAt": "2026-12-11T21:00:00+09:00",
+        "endAt": "2026-12-14T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2201/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEyMTBfMjQ3/MDAxNzk2ODkwMjE4OTI4.PZtJrDpCTwpwYlj4eFr49aH84xzX8qiJNJ8ZOGK1XwUg.ArsbHrG_CeJhI1nha5B5v7tVK_VSOfF7RFam6OM-reEg.PNG/%EC%B9%98%EC%A7%80%EC%A7%81_%EA%B3%B5%EC%8B%9D_%ED%94%84%EB%A1%9C%ED%95%84.png",
+        "description": "N커넥터 전용 드롭스가 진행됩니다. 선정된 N커넥터가 참여할 전용 드롭스 대상 방송을 30분 이상 시청하고, 넥슨캐시 혜택을 받아보세요!\n* 넥슨X네이버 로그인 회원에 한해 넥슨캐시를 지급해 드립니다.",
+        "rewards": [
+          {
+            "name": "넥슨캐시 3,000원",
+            "minutes": 30
+          }
+        ]
+      }
+    ],
+    "petitplanet": [
+      {
+        "id": "twitch:508cb653-09d9-4ef9-b036-a25faf637461",
+        "platform": "twitch",
+        "name": "Petit Planet Drops",
+        "start": "2026-12-11",
+        "end": "2027-01-07",
+        "startAt": "2026-12-11T17:00:00+09:00",
+        "endAt": "2027-01-07T00:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/508cb653-09d9-4ef9-b036-a25faf637461/",
+        "description": "Watch streams, earn rewards! Participate in Twitch Drops to unlock exclusive viewer rewards!",
+        "rewards": [
+          {
+            "name": "Broken Wood*5",
+            "minutes": 15
+          },
+          {
+            "name": "Raw Timber*2",
+            "minutes": 30
+          },
+          {
+            "name": "Broken Seashell*3",
+            "minutes": 45
+          },
+          {
+            "name": "Iron Ore*2",
+            "minutes": 60
+          },
+          {
+            "name": "Lucasprout*20",
+            "minutes": 120
+          }
+        ]
+      }
+    ],
+    "silverpalace": [
+      {
+        "id": "twitch:466d2ef6-d90d-4831-a997-84d0e1ff8945",
+        "platform": "twitch",
+        "name": "V1.0 Silver Palace",
+        "start": "2026-12-14",
+        "end": "2027-01-04",
+        "startAt": "2026-12-14T12:00:00+09:00",
+        "endAt": "2027-01-04T12:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/466d2ef6-d90d-4831-a997-84d0e1ff8945/",
+        "image": "https://static-cdn.jtvnw.net/twitch-quests-assets/CAMPAIGN/6a5ff629-6984-4f14-967d-666e444a95fa.jpeg",
+        "description": "Silver Palace Version 1.0 Twitch Drops event",
+        "rewards": [
+          {
+            "name": "Ounce",
+            "minutes": 15
+          },
+          {
+            "name": "The Science of All Things",
+            "minutes": 30
+          },
+          {
+            "name": "Steel Bookmark of Deceit",
+            "minutes": 60
+          },
+          {
+            "name": "Threads of the Narrative",
+            "minutes": 90
+          },
+          {
+            "name": "Reactor Crystal",
+            "minutes": 120
+          }
+        ]
+      }
+    ]
+  }
+}

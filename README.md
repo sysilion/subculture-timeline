@@ -87,6 +87,28 @@ npx serve .
 python3 scripts/update_codes.py      # 코드만 갱신
 ```
 
+## 드롭스
+
+Twitch·Kick·치지직에서 진행하는 드롭스 캠페인을 게임마다 `드롭스` 행에 보라색 띠 바로 그린다.
+바를 누르면 보상 목록과 시청 조건(`15분 시청` 등)이 모달에 뜬다. 상세 패널·목록·마감순·ICS에도 같이 들어간다.
+
+데이터는 `data/drops.json`이고 `scripts/update_drops.py`가 갱신한다.
+[ttvdrops.lovinator.space](https://ttvdrops.lovinator.space)의 공개 MCP 서버(`/mcp`, 인증 없음)에
+JSON-RPC로 `search_drops`·`get_drop`을 직접 호출한다.
+
+- 게임 매칭은 `nameEn`·`nameKo`·`name`을 검색어로 쓰고 서버가 부분 일치로 찾는다.
+  치지직은 `명조:워더링 웨이브`처럼 띄어쓰기가 달라 짧은 이름까지 넣는다.
+  엉뚱한 게임이 걸리면 그 게임에 `"dropsNames": ["..."]`를 두어 검색어를 덮어쓴다.
+- 끝난 캠페인은 30일까지 남긴다. 이미 받아 둔 보상은 다시 묻지 않는다.
+- `games.json`에는 쓰지 않는다. 화면이 불러올 때 각 게임 `entries`에 `type: "drop"`으로 붙인다.
+- 커버 이미지는 치지직 배너(외부 https)만 쓴다. Twitch 캠페인 이미지는 ttvdrops 서버의
+  160px 기본 아이콘인 경우가 많아 뺐다.
+- 소스가 응답하지 않으면 기존 `drops.json`을 그대로 두고 워크플로우에 경고만 남긴다.
+
+```bash
+python3 scripts/update_drops.py      # 드롭스만 갱신
+```
+
 ## 자동 데이터 갱신
 
 GitHub Actions가 매일 UTC 00:00 (KST 09:00)에 실행되어 배너·이벤트 일정과 리딤 코드를 갱신합니다.

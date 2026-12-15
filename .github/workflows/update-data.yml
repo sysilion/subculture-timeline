@@ -1,4 +1,4 @@
-name: Auto-update Banner, Event & Redeem Code Data
+name: Auto-update Banner, Event, Redeem Code & Drops Data
 
 on:
   schedule:
@@ -96,6 +96,13 @@ jobs:
           SYNC_PROXY: ${{ steps.tailscale.outcome == 'success' && secrets.SYNC_PROXY || '' }}
         run: python scripts/update_codes.py
 
+      # Twitch·Kick·치지직 드롭스 캠페인 (ttvdrops 공개 MCP 서버).
+      # 소스가 죽으면 기존 drops.json을 그대로 두고 경고만 남긴다.
+      - name: Collect drops campaigns
+        id: drops
+        continue-on-error: true
+        run: python scripts/update_drops.py
+
       # 직전 커밋과 비교해 새 코드를 알리고 Atom 피드(data/codes.xml)를 다시 쓴다.
       # 커밋 전에 돌려야 HEAD가 '이전 상태'다. 채널은 설정된 것만 쓴다.
       #   secrets.DISCORD_WEBHOOK_URL / secrets.TELEGRAM_BOT_TOKEN + secrets.TELEGRAM_CHAT_ID
@@ -114,8 +121,8 @@ jobs:
         id: auto-commit
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
-          commit_message: "chore: auto-update banner/event schedule and redeem codes"
-          file_pattern: "data/games.json data/codes.json data/codes.xml"
+          commit_message: "chore: auto-update banner/event schedule, redeem codes and drops"
+          file_pattern: "data/games.json data/codes.json data/codes.xml data/drops.json"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
 
@@ -144,6 +151,11 @@ jobs:
           CODES_FAILED: ${{ steps.codes.outputs.codes_failed }}
         run: |
           echo "::warning::리딤 코드 소스 응답 없음: ${CODES_FAILED}"
+
+      - name: Warn if drops source failed
+        if: steps.drops.outputs.drops_failed == '1'
+        run: |
+          echo "::warning::ttvdrops 응답 없음 — 드롭스 목록은 이전 상태로 남았습니다."
 
       - name: Warn if a notification channel failed
         if: steps.notify.outputs.notify_failed != ''

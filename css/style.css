@@ -25,6 +25,7 @@
 
   --type-banner: #7c8cff;
   --type-event: #4cc38a;
+  --type-drop: #a970ff;
   --type-version: #6b8796;
 
   --tooltip-bg: #181c2b;
@@ -327,6 +328,7 @@ select option { background: var(--surface); color: var(--text); }
 /* 바와 같은 어법으로 보여야 한다: 채움=배너, 윤곽선=이벤트, 점선=미확정 */
 .legend-dot.type-banner  { background: var(--type-banner); }
 .legend-dot.type-event   { background: rgba(76, 195, 138, 0.15); border: 1px solid rgba(76, 195, 138, 0.85); }
+.legend-dot.type-drop    { background: rgba(169, 112, 255, 0.18); border: 1px solid rgba(169, 112, 255, 0.5); box-shadow: inset 3px 0 0 var(--type-drop); }
 .legend-dot.type-version { background: #37474f; border: 1px solid #546e7a; }
 .legend-dot.tentative    { background: rgba(255, 255, 255, 0.05); border: 1.5px dashed rgba(255, 255, 255, 0.6); }
 .legend-today {
@@ -835,6 +837,7 @@ select option { background: var(--surface); color: var(--text); }
 .entry-row-versions { box-shadow: inset 2px 0 0 rgba(107, 135, 150, 0.45); }
 .entry-row-banners  { box-shadow: inset 2px 0 0 rgba(124, 140, 255, 0.5); }
 .entry-row-events   { box-shadow: inset 2px 0 0 rgba(76, 195, 138, 0.45); }
+.entry-row-drops    { box-shadow: inset 2px 0 0 rgba(169, 112, 255, 0.5); }
 
 /* ── 행 타입 레이블 ── */
 .entry-row-label {
@@ -854,6 +857,7 @@ select option { background: var(--surface); color: var(--text); }
 .entry-row-label.label-versions { color: #9fb6c2; background: rgba(107, 135, 150, 0.2); }
 .entry-row-label.label-banners  { color: #b4beff; background: rgba(124, 140, 255, 0.16); }
 .entry-row-label.label-events   { color: #8fdcb5; background: rgba(76, 195, 138, 0.15); }
+.entry-row-label.label-drops    { color: #cfb3ff; background: rgba(169, 112, 255, 0.16); }
 
 /* ── 일정 바 ── */
 .entry-bar {
@@ -894,6 +898,15 @@ select option { background: var(--surface); color: var(--text); }
   background: color-mix(in srgb, var(--bar-color, #4cc38a) 16%, rgba(11, 13, 19, 0.66));
   border: 1px solid color-mix(in srgb, var(--bar-color, #4cc38a) 55%, transparent);
   color: color-mix(in srgb, var(--bar-color, #4cc38a) 40%, white);
+}
+/* 드롭스는 이벤트와 같은 반투명 바에 왼쪽 보라 띠를 둔다.
+   점선은 미확정 표시라 쓰지 않는다. */
+.entry-bar.type-drop {
+  height: calc(var(--bar-h, 28px) - 6px);
+  background: color-mix(in srgb, var(--bar-color, #a970ff) 14%, rgba(11, 13, 19, 0.72));
+  border: 1px solid rgba(169, 112, 255, 0.45);
+  box-shadow: inset 3px 0 0 var(--type-drop);
+  color: color-mix(in srgb, var(--bar-color, #a970ff) 35%, white);
 }
 .entry-bar.type-version {
   height: 20px;
@@ -1460,6 +1473,11 @@ select option { background: var(--surface); color: var(--text); }
   background-image: linear-gradient(to right, rgba(76, 195, 138, 0.13), transparent 60%);
   box-shadow: inset 3px 0 0 rgba(76, 195, 138, 0.6);
 }
+.detail-type-sep.sep-drop {
+  color: #cfb3ff;
+  background-image: linear-gradient(to right, rgba(169, 112, 255, 0.14), transparent 60%);
+  box-shadow: inset 3px 0 0 rgba(169, 112, 255, 0.6);
+}
 .detail-type-sep.sep-codes {
   color: #ffc46b;
   background-image: linear-gradient(to right, rgba(245, 165, 36, 0.13), transparent 60%);
@@ -1491,6 +1509,7 @@ select option { background: var(--surface); color: var(--text); }
 }
 .detail-entry-bar-indicator.type-banner  { background: var(--type-banner); }
 .detail-entry-bar-indicator.type-event   { background: var(--type-event); }
+.detail-entry-bar-indicator.type-drop    { background: var(--type-drop); }
 .detail-entry-bar-indicator.type-version { background: var(--type-version); }
 .detail-entry-bar-indicator.tentative {
   background: none;
@@ -1723,6 +1742,7 @@ select option { background: var(--surface); color: var(--text); }
 }
 .entry-modal-badge.type-banner     { background: rgba(124, 140, 255, 0.18); color: #b4beff; }
 .entry-modal-badge.type-event      { background: rgba(76, 195, 138, 0.16);  color: #8fdcb5; }
+.entry-modal-badge.type-drop       { background: rgba(169, 112, 255, 0.18); color: #cfb3ff; }
 .entry-modal-badge.status-active   { background: rgba(76, 195, 138, 0.16);  color: var(--ok); }
 .entry-modal-badge.status-upcoming { background: rgba(245, 165, 36, 0.16);  color: var(--warn); }
 .entry-modal-badge.status-ended    { background: rgba(255, 255, 255, 0.06); color: var(--text-dim); }
@@ -2139,4 +2159,27 @@ select option { background: var(--surface); color: var(--text); }
     scroll-behavior: auto !important;
   }
   .skeleton-row { animation: none; background: var(--surface2); }
+}
+
+/* ── 드롭스 보상 목록 (일정 상세 모달) ── */
+.entry-modal-rewards { margin-top: 12px; }
+.entry-modal-rewards-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cfb3ff;
+  margin-bottom: 6px;
+}
+.entry-modal-rewards ul { list-style: none; margin: 0; padding: 0; }
+.entry-modal-rewards li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.entry-modal-rewards .reward-req {
+  flex-shrink: 0;
+  color: var(--text-muted, #8a90a0);
+  font-size: 12px;
 }
