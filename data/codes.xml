@@ -4,8 +4,26 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-15T09:00:00+09:00</updated>
+  <updated>2026-12-16T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[원신] TSARITSASCALLTOARMS</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/TSARITSASCALLTOARMS</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-16T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>TSARITSASCALLTOARMS — Primogem ×40 · Mora ×20000 · Hero's Wit ×3
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
+  <entry>
+    <title>[원신] AMONGSNEZHNAYA</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/AMONGSNEZHNAYA</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-16T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>AMONGSNEZHNAYA — Mora ×20000 · Hero's Wit ×3 · Rimecurrant Ice Cream · Mint Jelly
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[원신] GS73YTAUWJ</title>
     <id>tag:bizu.is-a.dev,2026:code/genshin/GS73YTAUWJ</id>
