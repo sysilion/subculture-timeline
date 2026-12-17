@@ -4,8 +4,33 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-16T09:00:00+09:00</updated>
+  <updated>2026-12-17T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[몬길] PAKUPAKU</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/PAKUPAKU</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-17T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>PAKUPAKU — 홀리데이 라이브 특별 배경 12.23 업데이트 이후 사용 가능</summary>
+  </entry>
+  <entry>
+    <title>[몬길] HOLIDAYUPDATE</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/HOLIDAYUPDATE</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-17T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>HOLIDAYUPDATE — 열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3 · ~2026-12-23</summary>
+  </entry>
+  <entry>
+    <title>[원신] ULBBS93Q1I7R</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/ULBBS93Q1I7R</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-17T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>ULBBS93Q1I7R
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[원신] TSARITSASCALLTOARMS</title>
     <id>tag:bizu.is-a.dev,2026:code/genshin/TSARITSASCALLTOARMS</id>

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-17",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-16"
+    "autoUpdated": "2026-12-17"
   },
   "games": [
     {
@@ -548,26 +548,6 @@
           "title": "Imaginarium Theater",
           "start": "2026-09-01",
           "end": "2026-10-01",
-          "version": "",
-          "tentative": false,
-          "source": "paimon.moe",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "모의 방어전",
-          "start": "2026-09-07",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Trial of the Bastion",
-          "start": "2026-09-07",
-          "end": "2026-09-17",
           "version": "",
           "tentative": false,
           "source": "paimon.moe",
@@ -5850,17 +5830,6 @@
           "type": "banner",
           "title": "Special Recruit",
           "subtitle": "",
-          "start": "2026-09-03",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "Special Recruit",
-          "subtitle": "",
           "start": "2026-09-17",
           "end": "2026-10-08",
           "version": "",
@@ -5936,36 +5905,6 @@
           "title": "Event",
           "start": "2026-06-30",
           "end": "2026-09-22",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "GREAT VILLAIN UNION",
-          "start": "2026-09-03",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "Archives - ARCANE ARCHIVE",
-          "start": "2026-09-03",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "nikke.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
-          "title": "7-Day Login Event - DAILY EVIL DEED",
-          "start": "2026-09-03",
-          "end": "2026-09-17",
           "version": "",
           "tentative": false,
           "source": "nikke.gg",
@@ -10078,19 +10017,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1002.webp",
           "link": "https://umapyoi.net/news/1002?lang=jp"
-        },
-        {
-          "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 2: JBC Series",
-          "start": "2026-09-11",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/images/campaign/199.webp",
-          "link": "https://umapyoi.net/en/news/1001"
         },
         {
           "type": "event",
@@ -16979,16 +16905,6 @@
           "version": "S7",
           "tentative": true,
           "source": "limbuscompany.wiki.gg"
-        },
-        {
-          "type": "event",
-          "title": "Daily Check-in",
-          "start": "2026-08-20",
-          "end": "2026-09-17",
-          "version": "",
-          "tentative": false,
-          "source": "limbuscompany.wiki.gg",
-          "_auto": true
         },
         {
           "type": "event",

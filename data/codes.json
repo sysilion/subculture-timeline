@@ -1,11 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-17",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "ULBBS93Q1I7R",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-17",
+          "_auto": true
+        },
         {
           "code": "TSARITSASCALLTOARMS",
           "reward": "Primogem ×40 · Mora ×20000 · Hero's Wit ×3",
@@ -363,6 +370,21 @@
     },
     "mongil": {
       "codes": [
+        {
+          "code": "PAKUPAKU",
+          "reward": "홀리데이 라이브 특별 배경 12.23 업데이트 이후 사용 가능",
+          "source": "arca.live",
+          "added": "2026-12-17",
+          "_auto": true
+        },
+        {
+          "code": "HOLIDAYUPDATE",
+          "reward": "열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3",
+          "source": "arca.live",
+          "added": "2026-12-17",
+          "_auto": true,
+          "expires": "2026-12-23"
+        },
         {
           "code": "PLAYMONGIL",
           "reward": "몬스터링 1종 (슬라링)",
