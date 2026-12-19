@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18",
+    "lastUpdated": "2026-12-19",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-18"
+    "autoUpdated": "2026-12-19"
   },
   "games": [
     {
@@ -6221,20 +6221,6 @@
           "image": "https://uma.moe/assets/images/character/banner/2022_30124.webp",
           "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=char#30124",
           "description": "픽업: Tamamo Cross, Inari One",
-          "rarity": 3
-        },
-        {
-          "type": "banner",
-          "title": "Yaeno Muteki + 1 more",
-          "start": "2026-09-10",
-          "end": "2026-09-19",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "standard pickup",
-          "image": "https://uma.moe/assets/images/support/banner/2022_30125.webp",
-          "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=sup#30125",
           "rarity": 3
         },
         {
@@ -13542,6 +13528,19 @@
         },
         {
           "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 1: Takamatsunomiya Kinen",
+          "start": "2026-12-23",
+          "end": "2026-12-29",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1224.webp",
+          "link": "https://umapyoi.net/news/1224?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
           "start": "2026-12-24",
           "end": "2027-01-06",
@@ -13851,6 +13850,19 @@
           "subtitle": "champions meeting",
           "image": "https://uma.moe/assets/timeline-images/events/champions-meeting/1214.webp",
           "link": "https://umapyoi.net/news/1214?lang=jp"
+        },
+        {
+          "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 1: Osaka Hai",
+          "start": "2026-12-30",
+          "end": "2027-01-05",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/images/campaign/305.webp",
+          "link": "https://umapyoi.net/news/1224?lang=jp"
         },
         {
           "type": "event",
@@ -14246,6 +14258,19 @@
         },
         {
           "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 1: Oka Sho",
+          "start": "2027-01-06",
+          "end": "2027-01-12",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/images/campaign/306.webp",
+          "link": "https://umapyoi.net/news/1224?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
           "start": "2027-01-07",
           "end": "2027-01-20",
@@ -14677,6 +14702,19 @@
         },
         {
           "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 1: Satsuki Sho",
+          "start": "2027-01-13",
+          "end": "2027-01-19",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/images/campaign/307.webp",
+          "link": "https://umapyoi.net/news/1224?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
           "start": "2027-01-14",
           "end": "2027-01-27",
@@ -14805,6 +14843,19 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/images/campaign/311.webp",
           "link": "https://umapyoi.net/news/1279?lang=jp"
+        },
+        {
+          "type": "event",
+          "title": "Campaign to add \"Training Reward\" piece",
+          "start": "2027-01-15",
+          "end": "2027-01-28",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1228.webp",
+          "link": "https://umapyoi.net/news/1228?lang=jp"
         },
         {
           "type": "event",
@@ -15159,6 +15210,19 @@
         },
         {
           "type": "event",
+          "title": "Spring G1 Celebration Missions, Part 2: Tenno Sho (Spring)",
+          "start": "2027-01-21",
+          "end": "2027-01-27",
+          "version": "",
+          "tentative": true,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "campaign",
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1279.webp",
+          "link": "https://umapyoi.net/news/1279?lang=jp"
+        },
+        {
+          "type": "event",
           "title": "Spring G1 Celebration Missions, Part 2: Victoria Mile",
           "start": "2027-01-22",
           "end": "2027-01-28",
@@ -15428,8 +15492,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1329.webp",
-          "link": "https://umapyoi.net/news/1329?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1281.webp",
+          "link": "https://umapyoi.net/news/1281?lang=jp"
         },
         {
           "type": "event",
@@ -15519,8 +15583,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/1329.webp",
-          "link": "https://umapyoi.net/news/1329?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/campaign/1282.webp",
+          "link": "https://umapyoi.net/news/1282?lang=jp"
         },
         {
           "type": "event",

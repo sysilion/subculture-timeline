@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T15:13:46+09:00",
+  "updated": "2026-12-19T12:18:14+09:00",
   "source": "ttvdrops.lovinator.space",
   "games": {
     "genshin": [
@@ -380,66 +380,6 @@
         ]
       }
     ],
-    "nikke": [
-      {
-        "id": "twitch:3fbad26b-3224-4246-ad9d-0a2c56e39d2b",
-        "platform": "twitch",
-        "name": "NIKKE 4th Anniv. Drops",
-        "start": "2026-10-29",
-        "end": "2026-11-18",
-        "startAt": "2026-10-29T00:00:00+09:00",
-        "endAt": "2026-11-18T23:59:59+09:00",
-        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/3fbad26b-3224-4246-ad9d-0a2c56e39d2b/",
-        "rewards": [
-          {
-            "name": "Ultra Boost Module ×20",
-            "minutes": 30
-          },
-          {
-            "name": "Gems ×150",
-            "minutes": 60
-          },
-          {
-            "name": "Gem150&2HBattle Data Case",
-            "minutes": 90
-          },
-          {
-            "name": "Gem300&2H Core Dust Case",
-            "minutes": 120
-          }
-        ]
-      },
-      {
-        "id": "chzzk:1989",
-        "platform": "chzzk",
-        "name": "승리의 여신: 니케 4주년 기념 드롭스 이벤트",
-        "start": "2026-10-29",
-        "end": "2026-11-19",
-        "startAt": "2026-10-29T09:00:00+09:00",
-        "endAt": "2026-11-19T08:59:00+09:00",
-        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/1989/",
-        "image": "https://nng-phinf.pstatic.net/MjAyNjEwMjJfNTIg/MDAxNzkyNjM5ODQzMTM4.KrL2nUD0TbnHIhZQvT6oh_ZNK4l2L_AErlz1bk3on-4g.znJD_JSbND98S-66zu61PmC19DBJJTH8ZHLJ-lV-DDYg.JPEG/1000%281%29.jpg",
-        "description": "「승리의 여신: 니케」4주년 기념 드롭스 이벤트 진행 중!\n이벤트 기간동안 승리의 여신: 니케 카테고리 스트리밍을 시청하고 드롭스 선물 받아가세요!\n자세한 내용은 이벤트 페이지를 통해 확인해주세요. \n[이벤트 페이지 바로가기] https://nikke-kr.com/act/a2025chzzkdrops/index.html",
-        "rewards": [
-          {
-            "name": "쥬얼 * 150",
-            "minutes": 60
-          },
-          {
-            "name": "쥬얼 * 150, 배틀 데이터 셋 케이스 2H  * 1",
-            "minutes": 90
-          },
-          {
-            "name": "쥬얼 * 300, 코어 더스트 케이스 2H * 1",
-            "minutes": 120
-          },
-          {
-            "name": "모듈 하이 부스트 * 20",
-            "minutes": 30
-          }
-        ]
-      }
-    ],
     "aniimo": [
       {
         "id": "twitch:eea83e12-6255-4b41-8aba-87982834200d",
@@ -583,6 +523,36 @@
           {
             "name": "넥슨캐시 3,000원",
             "minutes": 30
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2247",
+        "platform": "chzzk",
+        "name": "[아주르 프로밀리아] ‘미나모토 치요’ 업데이트 드롭스",
+        "start": "2026-12-17",
+        "end": "2027-01-05",
+        "startAt": "2026-12-17T22:00:00+09:00",
+        "endAt": "2027-01-05T08:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2247/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEyMTZfMjY3/MDAxNzk3NDI0MzYzNTcx.JaOmSpxbJnNiSfwrwYuwIv0sTbEMfmKO4zf4MLRnKLYg.nmMCbUbPRljf8FSMs7X75HF7SEIHw0s9cn-tqVIBwFYg.PNG/%E9%98%BF%E6%AF%94.png",
+        "description": "[아주르 프로밀리아] 신규 캐릭터 '미나모토 치요' 업데이트 드롭스!\n\n신규 캐릭터 '미나모노 치요' 등장!\n지금 프로밀리아 대륙의 여정을 지원해 드립니다!\n\n아주르 프로밀리아 시청하고 드롭스 보상을 받으세요!\n\n[이벤트 기간] 12월 17일(목) - 1월 4일(월) 23:59 (KST)",
+        "rewards": [
+          {
+            "name": "3,000 유니",
+            "minutes": 30
+          },
+          {
+            "name": "평범한 성맥결정 x 10개",
+            "minutes": 60
+          },
+          {
+            "name": "정교한 스타링크 카드 x 3장",
+            "minutes": 90
+          },
+          {
+            "name": "진귀한 스타링크 카드 x 3장",
+            "minutes": 120
           }
         ]
       }
