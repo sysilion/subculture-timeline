@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-20",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-19"
+    "autoUpdated": "2026-12-20"
   },
   "games": [
     {
@@ -6210,21 +6210,6 @@
         },
         {
           "type": "banner",
-          "title": "Tamamo Cross + 1 more",
-          "start": "2026-09-10",
-          "end": "2026-09-20",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "standard pickup",
-          "image": "https://uma.moe/assets/images/character/banner/2022_30124.webp",
-          "link": "https://gametora.com/umamusume/gacha/history?server=ja&year=2022&type=char#30124",
-          "description": "픽업: Tamamo Cross, Inari One",
-          "rarity": 3
-        },
-        {
-          "type": "banner",
           "title": "Nakayama Festa",
           "start": "2026-09-16",
           "end": "2026-09-22",
@@ -9924,19 +9909,6 @@
         },
         {
           "type": "event",
-          "title": "Campaign to add \"Training Reward\" piece",
-          "start": "2026-09-07",
-          "end": "2026-09-20",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/timeline-images/events/campaign/952.webp",
-          "link": "https://umapyoi.net/news/952?lang=jp"
-        },
-        {
-          "type": "event",
           "title": "Fall G1 Celebration Missions, Part 2: Tenno Sho (Autumn)",
           "start": "2026-09-09",
           "end": "2026-10-15",
@@ -9947,19 +9919,6 @@
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1001.webp",
           "link": "https://umapyoi.net/en/news/1001"
-        },
-        {
-          "type": "event",
-          "title": "Intertwined Memories, Galloping Thoughts",
-          "start": "2026-09-10",
-          "end": "2026-09-20",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "story event",
-          "image": "https://uma.moe/assets/images/story/10_intertwined_memories_banner.webp",
-          "link": "https://umapyoi.net/news/1023?lang=jp"
         },
         {
           "type": "event",
