@@ -45,6 +45,7 @@ COLLECTORS = {
     "mongil":      [ARCA, PT],
     "trickcal":    [ARCA],
     "petitplanet": [ARCA],
+    "silverpalace": [ARCA],
 }
 
 # pockettactics.com이 데이터센터 IP를 막을 경우를 대비해 프록시 유무를 기록해 둔다.
