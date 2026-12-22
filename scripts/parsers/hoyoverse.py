@@ -1,7 +1,7 @@
 """HoYoverse 파서 — api.ennead.cc 비공식 API (원신·스타레일·ZZZ)"""
 import json
 from datetime import date, datetime, timezone, timedelta
-from .base import fetch, proxies
+from .base import PartialFailure, fetch, proxies
 
 BASE = "https://api.ennead.cc/mihoyo"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
@@ -156,4 +156,8 @@ def parse(game_id: str) -> list[dict]:
     banners = sum(1 for e in entries if e["type"] == "banner")
     events  = sum(1 for e in entries if e["type"] == "event")
     print(f"  [{game_id}] 배너 {banners}개, 이벤트 {events}개")
+    # 도전 콘텐츠도 event 로 넣으므로 이벤트 목록만 비면 호출한 쪽에서는 알아챌 수 없다
+    if data.get("challenges") and not data.get("events"):
+        print(f"  [{game_id}] 이벤트 목록이 비어 있음")
+        raise PartialFailure(entries, ["event"])
     return entries

@@ -143,7 +143,8 @@ jobs:
       #   vars.NTFY_TOPIC (공개 토픽이라 시크릿일 필요가 없다)
       - name: Notify new redeem codes
         id: notify
-        if: steps.auto-commit.outputs.changes_detected == 'true'
+        # 배포 트리거가 실패해도 알린다. 다음 실행에서는 이미 '이전 코드'라 다시 알릴 기회가 없다.
+        if: ${{ !cancelled() && steps.auto-commit.outcome == 'success' && steps.auto-commit.outputs.changes_detected == 'true' }}
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

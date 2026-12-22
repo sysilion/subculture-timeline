@@ -165,7 +165,7 @@ def drop_fallback_duplicates(entries: list) -> list:
     return [e for e in entries if id(e) not in drop]
 
 
-def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
+def merge_entries(existing: list, fresh: list, broken: list | None = None) -> tuple[list, int]:
     """
     기존 entries와 새로 파싱한 entries를 병합.
     - 수동 작성(_auto 없는) 항목 보존
@@ -173,9 +173,11 @@ def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
     - 응답한 소스의 결과에서 사라진 예측·미종료 항목 제거 (is_stale)
     - 1차 소스와 겹치는 fallback 소스 항목 제거 (drop_fallback_duplicates)
     - 90일 이상 지난 자동 항목 제거
+
+    broken: 이번에 일부만 읽힌 유형. 결과가 있어도 전체 목록이 아니므로 사라진 항목을 판단하지 않는다
     """
     today = today_kst()
-    answered = {_group(e) for e in fresh}
+    answered = {_group(e) for e in fresh if e.get("type", "event") not in (broken or [])}
     # fresh 항목 위생화
     for e in fresh:
         if "title" in e:
@@ -231,15 +233,19 @@ def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
 
 
 def missing_types(existing: list, fresh: list) -> list[str]:
-    """직전에는 진행 중·예정 항목이 있었는데 같은 소스가 이번에 하나도 주지 않은 유형."""
+    """직전에는 있었는데 같은 소스가 이번에 하나도 주지 않은 유형.
+
+    이벤트는 한동안 없을 수 있어 진행 중·예정 항목이 있었을 때만 본다.
+    배너는 늘 열려 있으므로 끝난 것(90일 보관)만 남았어도 센다. 그래야 파서를 고칠 때까지 경고가 이어진다.
+    """
     today = today_kst()
-    sources = {e.get("source") for e in fresh} - INCOMPLETE_SOURCES
+    sources = {e.get("source") for e in fresh}
     answered = {_group(e) for e in fresh}
     lost = set()
     for e in existing:
         span = _span(e)
         if (e.get("_auto") and e.get("source") in sources and _group(e) not in answered
-                and span and span[1] > today):
+                and span and (e.get("type") == "banner" or span[1] > today)):
             lost.add(e.get("type", "event"))
     return sorted(lost)
 
@@ -368,7 +374,7 @@ def run():
         broken = sorted(set(broken) | set(missing_types(game.get("entries", []), fresh)))
         partial_games += [f"{gid}:{name}" for name in broken]
 
-        new_entries, new_count = merge_entries(game.get("entries", []), fresh)
+        new_entries, new_count = merge_entries(game.get("entries", []), fresh, broken)
         # 항목 수가 같아도 내용(이미지·설명 등)이 바뀌었을 수 있다
         if new_entries != game.get("entries", []):
             game["entries"] = new_entries

@@ -1,12 +1,12 @@
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
 import clean_games
 import update_data as ud
-from parsers import bluearchive, endfield, umamusume
+from parsers import bluearchive, endfield, hoyoverse, umamusume
 from parsers.base import PartialFailure
 
 TODAY = date(2026, 12, 22)
@@ -178,8 +178,25 @@ def test_run_warns_when_a_type_vanishes(monkeypatch, tmp_path):
     ev = entry("E", 1, 10, source="w", type="event")
     _, out = run_with(monkeypatch, tmp_path, [entry("A", 1, 10, source="w")], lambda: [ev])
     assert out["partial"] == "bluearchive:banner"
+    # 배너가 모두 끝난 뒤에도 파서를 고칠 때까지 경고가 이어진다
     _, out = run_with(monkeypatch, tmp_path, [entry("A", -9, -1, source="w")], lambda: [ev])
-    assert out["partial_count"] == "0"   # 이미 끝난 배너뿐이었다면 정상이다
+    assert out["partial"] == "bluearchive:banner"
+    # 이벤트는 한동안 없을 수 있다
+    _, out = run_with(monkeypatch, tmp_path, [entry("E", -9, -1, source="w", type="event")],
+                      lambda: [entry("A", 1, 10, source="w")])
+    assert out["partial_count"] == "0"
+
+
+def test_hoyoverse_empty_event_list_keeps_events(monkeypatch):
+    ts = lambda days: int((datetime.now(timezone.utc) + timedelta(days=days)).timestamp())
+    payload = {"banners": [], "events": [],
+               "challenges": [{"name": "나선", "start_time": ts(-1), "end_time": ts(9)}]}
+    monkeypatch.setattr(hoyoverse, "fetch", lambda *a, **k: json.dumps(payload))
+    with pytest.raises(PartialFailure) as e:
+        hoyoverse.parse("genshin")
+    assert e.value.failed == ["event"] and len(e.value.entries) == 1
+    running = entry("이벤트", -1, 10, source="api.ennead.cc", type="event")
+    assert running in ud.merge_entries([running], e.value.entries, e.value.failed)[0]
 
 
 def test_run_total_failure(monkeypatch, tmp_path):
