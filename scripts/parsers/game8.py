@@ -33,6 +33,39 @@ def _parse_date(s: str, ref_year: int) -> date | None:
             return date(ref_year, mo, day)
     return None
 
+_HAS_YEAR = re.compile(r'20\d{2}')
+
+
+def _with_year(d: date, year: int) -> date | None:
+    try:
+        return d.replace(year=year)
+    except ValueError:   # 2월 29일
+        return None
+
+
+def _parse_range(start_s: str, end_s: str, ref_year: int) -> tuple[date | None, date | None]:
+    """시작·종료 문자열을 함께 해석한다. 연도가 없는 쪽만 해를 넘기도록 맞춘다."""
+    start, end = _parse_date(start_s, ref_year), _parse_date(end_s, ref_year)
+    if not start or not end:
+        return start, end
+    start_fixed, end_fixed = bool(_HAS_YEAR.search(start_s)), bool(_HAS_YEAR.search(end_s))
+    if start_fixed and not end_fixed:
+        end = _with_year(end, start.year)
+        if end and end < start:
+            end = _with_year(end, end.year + 1)
+    elif end_fixed and not start_fixed:
+        start = _with_year(start, end.year)
+        if start and end < start:
+            start = _with_year(start, start.year - 1)
+    elif not start_fixed and end < start:
+        # 12/20 - 01/10: 새해가 되면 페이지의 기준 연도가 종료일 쪽으로 넘어간다
+        if (start - date.today()).days > 183:
+            start = _with_year(start, start.year - 1)
+        else:
+            end = _with_year(end, end.year + 1)
+    return start, end
+
+
 def _infer_year(html: str) -> int:
     import datetime as dt
     from collections import Counter
@@ -62,6 +95,9 @@ def _is_banner(name: str) -> bool:
 
 def _add_entry(entries, seen, game_id, name, start, end, version_hint):
     if not start or not end:
+        return
+    if end < start:
+        print(f"  [{game_id}] 종료일이 시작일보다 빨라 버림: {name[:40]} {start} ~ {end}")
         return
     if (date.today() - end).days > 90:
         return
@@ -116,7 +152,7 @@ def parse(game_id: str, urls: list[str], version_hint: str = "") -> list[dict]:
             elif re.search(r'permanent|ongoing|tbd', end_s, re.I):
                 end = (start + timedelta(days=180)) if start else None
             else:
-                end = _parse_date(end_s, ref_year)
+                start, end = _parse_range(parts[0], end_s, ref_year)
             _add_entry(all_entries, seen, game_id, name_raw, start, end, version_hint)
 
         # ── 패턴 B: [이름, Start, 날짜] ... [End, 날짜] ──
@@ -131,7 +167,8 @@ def parse(game_id: str, urls: list[str], version_hint: str = "") -> list[dict]:
                 if i + 1 < len(rows):
                     next_cells = [c.get_text(separator=" ", strip=True) for c in rows[i+1].find_all(["td","th"])]
                     if next_cells and next_cells[0].lower() in ("end","종료"):
-                        end = _parse_date(next_cells[1] if len(next_cells) > 1 else next_cells[0], ref_year)
+                        end_s = next_cells[1] if len(next_cells) > 1 else next_cells[0]
+                        start, end = _parse_range(cells[2], end_s, ref_year)
                         i += 1
                 _add_entry(all_entries, seen, game_id, name_raw, start, end, version_hint)
             # [이름, Duration, 날짜범위] 또는 [Duration, 날짜범위]
@@ -185,12 +222,15 @@ def parse(game_id: str, urls: list[str], version_hint: str = "") -> list[dict]:
             )
             if m:
                 s_str, e_str = m[1], m[2]
-                # 연도 없는 시작일에 종료일의 연도 적용
-                if not re.search(r'20\d{2}', s_str):
-                    yr = re.search(r'(20\d{2})', e_str)
-                    if yr: s_str += ', ' + yr[1]
-                start = _parse_date(s_str, ref_year)
-                end = _parse_date(e_str, ref_year)
+                # "Dec 20 - Jan 10, 2027" 의 시작일은 종료일의 전년이다
+                if not _HAS_YEAR.search(s_str):
+                    yr = _HAS_YEAR.search(e_str)
+                    end = _parse_date(e_str, ref_year)
+                    start = _parse_date(f"{s_str}, {yr[0]}", ref_year)
+                    if start and end and end < start:
+                        start = _with_year(start, start.year - 1)
+                else:
+                    start, end = _parse_range(s_str, e_str, ref_year)
                 _add_entry(all_entries, seen, game_id, name_raw, start, end, version_hint)
 
         # ── 패턴 E: 셀 텍스트에 '이름 MM/DD/YY -' 포함 — endfield 스타일 ──
