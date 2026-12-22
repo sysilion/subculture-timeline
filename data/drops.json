@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T12:21:03+09:00",
+  "updated": "2026-12-22T13:59:03+09:00",
   "source": "ttvdrops.lovinator.space",
   "games": {
     "genshin": [
@@ -205,6 +205,72 @@
             "minutes": 90
           }
         ]
+      },
+      {
+        "id": "twitch:f0a3ce36-0994-4e5e-8000-23d003174903",
+        "platform": "twitch",
+        "name": "V4.0 Wuthering Waves ",
+        "start": "2026-12-22",
+        "end": "2027-01-19",
+        "startAt": "2026-12-22T12:00:00+09:00",
+        "endAt": "2027-01-19T11:58:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/f0a3ce36-0994-4e5e-8000-23d003174903/",
+        "description": "The V4.0 Wuthering Waves Twitch Drops event has commenced!  By streaming Wuthering Waves, you enable your viewers to claim multiple rewards, including the Astrite!  Hasten to broadcast Wuthering Waves, and bestow rewards upon your devoted audience!",
+        "rewards": [
+          {
+            "name": "Shell Credit*25000",
+            "minutes": 15
+          },
+          {
+            "name": "Medium Resonance Potion*5",
+            "minutes": 30
+          },
+          {
+            "name": "Advanced Energy Core*3",
+            "minutes": 60
+          },
+          {
+            "name": "Advanced Energy Bag*2",
+            "minutes": 90
+          },
+          {
+            "name": "Astrite*50",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "chzzk:2257",
+        "platform": "chzzk",
+        "name": "명조:워더링 웨이브 라이브 드롭스 이벤트",
+        "start": "2026-12-22",
+        "end": "2027-01-19",
+        "startAt": "2026-12-22T21:00:00+09:00",
+        "endAt": "2027-01-19T20:59:00+09:00",
+        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2257/",
+        "image": "https://nng-phinf.pstatic.net/MjAyNjEyMjBfMjI0/MDAxNzk3NzcxNDU0MDYz.jkJgFkzxwTm8JIfrwpFNzbc-SuLseEybcaH2MvJ3Hvsg.QTSULoPaAg3z83kdWyrnghXk6Bhs3Jx-1AdMgvwo5Sgg.PNG/%E9%B8%A3%E6%BD%AEicon%E5%9C%86%E8%A7%92-%E6%97%A0%E6%96%87%E5%AD%97.png",
+        "rewards": [
+          {
+            "name": "중급 공명 촉진제*5",
+            "minutes": 30
+          },
+          {
+            "name": "고급 에너지 코어*3",
+            "minutes": 60
+          },
+          {
+            "name": "고급 에너지 주머니*2",
+            "minutes": 90
+          },
+          {
+            "name": "별의 소리*50",
+            "minutes": 120
+          },
+          {
+            "name": "클램 코인*25,000",
+            "minutes": 15
+          }
+        ]
       }
     ],
     "zzz": [
@@ -376,6 +442,41 @@
           {
             "name": "노이즈 제거액×1",
             "minutes": 90
+          }
+        ]
+      }
+    ],
+    "umamusume": [
+      {
+        "id": "twitch:df184672-1da5-4611-8aed-bee2a7cc79f8",
+        "platform": "twitch",
+        "name": "4.5週年賽馬娘繁體中文版掉寶",
+        "start": "2026-12-21",
+        "end": "2027-01-12",
+        "startAt": "2026-12-21T13:00:00+09:00",
+        "endAt": "2027-01-12T05:59:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/df184672-1da5-4611-8aed-bee2a7cc79f8/",
+        "description": "啟動Twitch掉寶後，觀看任何Twitch「Umamusume: Pretty Derby」分類内《賽馬娘Pretty Derby》繁體中文版相關內容的實況達指定時間，即可領取掉寶獎勵。",
+        "rewards": [
+          {
+            "name": "胡蘿蔔果凍（小）x5",
+            "minutes": 15
+          },
+          {
+            "name": "金幣x20000",
+            "minutes": 30
+          },
+          {
+            "name": "鬧鐘*10",
+            "minutes": 60
+          },
+          {
+            "name": "幹勁UP甜點x10",
+            "minutes": 90
+          },
+          {
+            "name": "寶石X150",
+            "minutes": 120
           }
         ]
       }

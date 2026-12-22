@@ -4,8 +4,40 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-17T09:00:00+09:00</updated>
+  <updated>2026-12-22T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[실버 팰리스] SP888</title>
+    <id>tag:bizu.is-a.dev,2026:code/silverpalace/SP888</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-22T09:00:00+09:00</updated>
+    <category term="silverpalace" label="실버 팰리스"/>
+    <summary>SP888 — 경험치 책 ×2 무기 경험치 ×2 온스 ×20000</summary>
+  </entry>
+  <entry>
+    <title>[실버 팰리스] SP777</title>
+    <id>tag:bizu.is-a.dev,2026:code/silverpalace/SP777</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-22T09:00:00+09:00</updated>
+    <category term="silverpalace" label="실버 팰리스"/>
+    <summary>SP777 — 경험치 책 ×2 무기 경험치 ×2 온스 ×20000</summary>
+  </entry>
+  <entry>
+    <title>[실버 팰리스] SP1214</title>
+    <id>tag:bizu.is-a.dev,2026:code/silverpalace/SP1214</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-22T09:00:00+09:00</updated>
+    <category term="silverpalace" label="실버 팰리스"/>
+    <summary>SP1214 — 경험치 책 ×2 무기 경험치 ×2 온스 ×20000</summary>
+  </entry>
+  <entry>
+    <title>[실버 팰리스] SILVERGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/silverpalace/SILVERGIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-22T09:00:00+09:00</updated>
+    <category term="silverpalace" label="실버 팰리스"/>
+    <summary>SILVERGIFT — 경험치 책 ×2 무기 경험치 ×2 온스 ×20000</summary>
+  </entry>
   <entry>
     <title>[몬길] PAKUPAKU</title>
     <id>tag:bizu.is-a.dev,2026:code/mongil/PAKUPAKU</id>
