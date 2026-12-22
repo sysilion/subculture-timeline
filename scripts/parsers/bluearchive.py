@@ -6,7 +6,7 @@
 from datetime import date
 from urllib.parse import quote
 
-from .base import cargo_query, wiki_datetime
+from .base import cargo_query, parse_sections, wiki_datetime
 
 API = "https://bluearchive.wiki/w/api.php"
 # 위키는 파일명만 주므로 표준 파일 경로로 이미지 URL을 만든다
@@ -127,12 +127,7 @@ def _parse_events() -> list[dict]:
 
 
 def parse() -> list[dict]:
-    entries: list[dict] = []
-    for label, fn in (("배너", _parse_banners), ("이벤트", _parse_events)):
-        try:
-            got = fn()
-            entries.extend(got)
-            print(f"  [bluearchive] {label} {len(got)}개")
-        except Exception as e:
-            print(f"  [bluearchive] {label} 파싱 실패: {e}")
-    return entries
+    return parse_sections("bluearchive", [
+        ("배너", "banner", _parse_banners),
+        ("이벤트", "event", _parse_events),
+    ])

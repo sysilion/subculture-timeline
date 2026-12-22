@@ -62,6 +62,32 @@ def fetch(url: str, timeout=20, retries=2, headers: dict | None = None,
                 use_proxy=use_proxy).text
 
 
+class PartialFailure(Exception):
+    """섹션 일부만 읽은 결과. 읽은 것(entries)은 쓰되 실패(failed)는 드러내야 한다."""
+
+    def __init__(self, entries: list[dict], failed: list[str]):
+        super().__init__(f"일부 섹션 실패: {', '.join(failed)}")
+        self.entries = entries
+        self.failed = failed
+
+
+def parse_sections(game_id: str, sections: list[tuple]) -> list[dict]:
+    """(이름, 유형, 파서) 목록을 차례로 돌린다. 하나라도 실패하면 PartialFailure 를 던진다."""
+    entries: list[dict] = []
+    failed: list[str] = []
+    for label, etype, fn in sections:
+        try:
+            got = fn()
+            entries.extend(got)
+            print(f"  [{game_id}] {label} {len(got)}개")
+        except Exception as e:
+            print(f"  [{game_id}] {label} 파싱 실패: {e}")
+            failed.append(etype)
+    if failed:
+        raise PartialFailure(entries, failed)
+    return entries
+
+
 def soup(html: str) -> BeautifulSoup:
     return BeautifulSoup(html, "lxml")
 
