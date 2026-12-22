@@ -48,6 +48,12 @@ COLLECTORS = {
     "silverpalace": [ARCA],
 }
 
+# 코드가 있던 소스가 갑자기 0건(또는 대부분 누락)을 주면 전부 만료됐다기보다 파서가 깨졌을
+# 가능성이 크다. 이만큼의 날 동안 계속 같은 결과일 때만 만료로 받아들인다.
+HOLD_DAYS = 7
+# 코드가 이만큼은 있던 소스에서 절반 넘게 사라졌을 때도 같은 방식으로 보류한다.
+BULK_MIN = 5
+
 # pockettactics.com이 데이터센터 IP를 막을 경우를 대비해 프록시 유무를 기록해 둔다.
 PROXY = os.environ.get("SYNC_PROXY", "").strip()
 
@@ -67,10 +73,10 @@ def save_codes(data: dict) -> None:
     os.replace(tmp, CODES_FILE)
 
 
-def collect(game_id: str) -> tuple[list[dict], set[str]]:
-    """게임 하나의 코드를 모은다. (코드 목록, 이번에 응답한 소스 이름)"""
+def collect(game_id: str) -> tuple[list[dict], dict[str, int]]:
+    """게임 하나의 코드를 모은다. (코드 목록, 이번에 응답한 소스 → 건수)"""
     merged: dict[str, dict] = {}
-    answered: set[str] = set()
+    answered: dict[str, int] = {}
 
     for source, fn in COLLECTORS.get(game_id, []):
         try:
@@ -78,7 +84,7 @@ def collect(game_id: str) -> tuple[list[dict], set[str]]:
         except Exception as e:
             print(f"  [{game_id}] {source} 실패: {e}")
             continue
-        answered.add(source)
+        answered[source] = len(got)
         for item in got:
             key = item["code"].upper()
             # 먼저 들어온 소스를 신뢰한다. 보상·기한이 비어 있을 때만 뒷 소스로 채운다.
@@ -90,6 +96,33 @@ def collect(game_id: str) -> tuple[list[dict], set[str]]:
             merged[key] = dict(item)
 
     return list(merged.values()), answered
+
+
+def hold_sources(existing: list, fresh: list, answered: dict[str, int],
+                 state: dict, now: str) -> tuple[set[str], dict]:
+    """코드가 의심스럽게 사라져 삭제를 보류할 소스와, 다음 실행에 넘길 보류 기록.
+
+    기록은 {소스: {"days": 그런 결과를 본 날 수, "last": 마지막으로 본 날}} 이다.
+    소스가 응답조차 하지 않은 날은 판단할 근거가 없으므로 기록을 그대로 둔다.
+    """
+    seen = {c["code"].upper() for c in fresh}
+    held: set[str] = set()
+    next_state: dict = {k: v for k, v in state.items() if k not in answered}
+
+    for source, count in answered.items():
+        had = [c for c in existing if c.get("source") == source and not c.get("expires")]
+        lost = [c for c in had if c.get("code", "").upper() not in seen]
+        bulk = len(had) >= BULK_MIN and len(lost) * 2 > len(had)
+        if not lost or not (count == 0 or bulk):
+            continue
+        prev = state.get(source, {})
+        # 하루에 여러 번 돌려도 하루로 센다
+        days = prev.get("days", 0) + (prev.get("last") != now)
+        if days > HOLD_DAYS:
+            continue
+        held.add(source)
+        next_state[source] = {"days": days, "last": now}
+    return held, next_state
 
 
 def merge(existing: list, fresh: list, today: str, answered: set[str]) -> list[dict]:
@@ -138,19 +171,23 @@ def merge(existing: list, fresh: list, today: str, answered: set[str]) -> list[d
     return out
 
 
-def report(failed: list, empty: list, counts: dict) -> None:
+def report(failed: list, empty: list, counts: dict, emptied: list) -> None:
+    """failed: 응답이 없거나 삭제를 보류한 소스, emptied: 코드가 있다가 이번에 비게 된 게임"""
     total = sum(counts.values())
     print(f"\n수집 완료: {len(counts)}개 게임, 코드 {total}개")
     if empty:
         print(f"코드 없음: {', '.join(empty)}")
     if failed:
-        print(f"⚠ 소스 응답 없음 ({len(failed)}개): {', '.join(failed)}")
+        print(f"⚠ 소스 응답 없음·이상 ({len(failed)}개): {', '.join(failed)}")
+    if emptied:
+        print(f"⚠ 코드가 모두 사라짐: {', '.join(emptied)}")
 
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"codes_failed={','.join(failed)}\n")
             f.write(f"codes_failed_count={len(failed)}\n")
+            f.write(f"codes_emptied={','.join(emptied)}\n")
             f.write(f"codes_total={total}\n")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -161,7 +198,9 @@ def report(failed: list, empty: list, counts: dict) -> None:
             if empty:
                 f.write(f"- 코드 없음: {', '.join(empty)}\n")
             if failed:
-                f.write(f"- ⚠ 소스 응답 없음: **{', '.join(failed)}**\n")
+                f.write(f"- ⚠ 소스 응답 없음·이상: **{', '.join(failed)}**\n")
+            if emptied:
+                f.write(f"- ⚠ 코드가 모두 사라짐: **{', '.join(emptied)}**\n")
 
 
 def run() -> bool:
@@ -175,9 +214,10 @@ def run() -> bool:
 
     # 첫 수집에서는 전부 오늘 처음 본 코드가 되어 화면이 NEW 배지로 뒤덮인다.
     # 기준이 될 이전 목록이 없으면 수집일을 비워 두고, 다음 실행부터 기록한다.
-    today = str(date.today()) if prev_games else ""
+    now = str(date.today())
+    today = now if prev_games else ""
     result: dict[str, dict] = {}
-    failed, empty, counts = [], [], {}
+    failed, empty, emptied, counts = [], [], [], {}
 
     for game in games.get("games", []):
         gid = game["id"]
@@ -198,19 +238,28 @@ def run() -> bool:
                 result[gid] = prev_games[gid]
             continue
 
-        codes = merge(existing, fresh, today, answered)
+        held, state = hold_sources(existing, fresh, answered,
+                                   prev_games.get(gid, {}).get("held", {}), now)
+        for source in sorted(held):
+            print(f"  [{gid}] {source}: 있던 코드가 대부분 사라져 삭제를 보류한다"
+                  f" ({state[source]['days']}/{HOLD_DAYS}일)")
+            failed.append(f"{gid}:{source}")
+
+        codes = merge(existing, fresh, today, set(answered) - held)
         if not codes:
-            empty.append(gid)
+            (emptied if existing else empty).append(gid)
             continue
 
         entry = {"codes": codes}
+        if state:
+            entry["held"] = state
         url = REDEEM_URLS.get(gid)
         if url:
             entry["redeemUrl"] = url
         result[gid] = entry
         counts[gid] = len(codes)
 
-    report(failed, empty, counts)
+    report(failed, empty, counts, emptied)
 
     data = {
         "meta": {
