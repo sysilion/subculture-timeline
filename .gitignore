@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 shot_final.png
 SECURITY_REVIEW.md
+.pytest_cache/
+_site/
