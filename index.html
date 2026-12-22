@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- 외부에서 수집한 문자열이 이스케이프를 빠져나가도 스크립트로 실행되지 않게 하는 2차 방어선.
+       인라인 스크립트와 on* 속성은 막힌다. style 속성은 화면 곳곳에서 쓰므로 허용한다. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>서브컬쳐 게임 타임라인</title>
   <meta name="description" content="원신·스타레일·명조·젠레스·엔드필드·이환·몬길 등 서브컬쳐 게임 배너·이벤트 일정을 한눈에 비교하는 타임라인 사이트" />

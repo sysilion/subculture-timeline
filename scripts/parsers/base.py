@@ -36,8 +36,8 @@ def proxies() -> dict | None:
     return {"http": p, "https": p} if p else None
 
 
-def fetch(url: str, timeout=20, retries=2, headers: dict | None = None,
-          use_proxy: bool = True) -> str:
+def _get(url: str, params: dict | None = None, timeout=20, retries=2,
+         headers: dict | None = None, use_proxy: bool = True) -> requests.Response:
     """브라우저 유사 헤더로 GET. 일시적 실패는 지수 백오프로 재시도한다."""
     hdr = dict(BROWSER_HEADERS)
     if headers:
@@ -46,14 +46,47 @@ def fetch(url: str, timeout=20, retries=2, headers: dict | None = None,
     last_err = None
     for attempt in range(retries + 1):
         try:
-            r = requests.get(url, headers=hdr, timeout=timeout, proxies=prox)
+            r = requests.get(url, headers=hdr, params=params, timeout=timeout, proxies=prox)
             r.raise_for_status()
-            return r.text
+            return r
         except Exception as e:
             last_err = e
             if attempt < retries:
                 time.sleep(1.5 * (attempt + 1))
     raise last_err
+
+
+def fetch(url: str, timeout=20, retries=2, headers: dict | None = None,
+          use_proxy: bool = True) -> str:
+    return _get(url, timeout=timeout, retries=retries, headers=headers,
+                use_proxy=use_proxy).text
+
+
+class PartialFailure(Exception):
+    """섹션 일부만 읽은 결과. 읽은 것(entries)은 쓰되 실패(failed)는 드러내야 한다."""
+
+    def __init__(self, entries: list[dict], failed: list[str]):
+        super().__init__(f"일부 섹션 실패: {', '.join(failed)}")
+        self.entries = entries
+        self.failed = failed
+
+
+def parse_sections(game_id: str, sections: list[tuple]) -> list[dict]:
+    """(이름, 유형, 파서) 목록을 차례로 돌린다. 하나라도 실패하면 PartialFailure 를 던진다."""
+    entries: list[dict] = []
+    failed: list[str] = []
+    for label, etype, fn in sections:
+        try:
+            got = fn()
+            entries.extend(got)
+            print(f"  [{game_id}] {label} {len(got)}개")
+        except Exception as e:
+            print(f"  [{game_id}] {label} 파싱 실패: {e}")
+            failed.append(etype)
+    if failed:
+        raise PartialFailure(entries, failed)
+    return entries
+
 
 def soup(html: str) -> BeautifulSoup:
     return BeautifulSoup(html, "lxml")
@@ -108,10 +141,7 @@ def cargo_query(api: str, tables: str, fields: str, where: str = "",
     if order_by:
         params["order_by"] = order_by
 
-    r = requests.get(api, headers=BROWSER_HEADERS, timeout=20, params=params,
-                     proxies=proxies())
-    r.raise_for_status()
-    data = r.json()
+    data = _get(api, params=params).json()
     if "error" in data:
         raise RuntimeError(data["error"].get("info", "cargo error"))
     return [row.get("title", {}) for row in data.get("cargoquery", [])]
@@ -143,15 +173,13 @@ def wiki_parse_html(api: str, page: str) -> str:
 
     Cargo가 없는 위키(DPL 등 서버 렌더 확장을 쓰는 곳)에서 표를 읽을 때 사용한다.
     """
-    r = requests.get(api, headers=BROWSER_HEADERS, timeout=25, params={
+    data = _get(api, timeout=25, params={
         "action": "parse",
         "page": page,
         "prop": "text",
         "format": "json",
         "formatversion": "2",
-    })
-    r.raise_for_status()
-    data = r.json()
+    }).json()
     if "error" in data:
         raise RuntimeError(data["error"].get("info", "parse error"))
     return data["parse"]["text"]
@@ -173,106 +201,3 @@ def within_window(start: date | None, end: date | None, past_days: int = 90,
     if future_days is not None and (start - today).days > future_days:
         return False
     return True
-
-def parse_date(s: str, ref_year: int | None = None) -> date | None:
-    """다양한 날짜 형식을 date 객체로 변환."""
-    s = s.strip()
-    # 2026-06-01 or 2026/06/01
-    m = re.match(r'(20\d{2})[/-](\d{1,2})[/-](\d{1,2})', s)
-    if m:
-        return date(int(m[1]), int(m[2]), int(m[3]))
-    # Jun. 01, 2026 or June 1, 2026
-    m = re.match(r'([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(20\d{2})', s)
-    if m:
-        mo = MONTH_MAP.get(m[1][:3].lower())
-        if mo:
-            return date(int(m[3]), mo, int(m[2]))
-    # 06/01/2026
-    m = re.match(r'(\d{1,2})/(\d{1,2})/(20\d{2})', s)
-    if m:
-        return date(int(m[3]), int(m[1]), int(m[2]))
-    # 06/01 (연도 추론)
-    if ref_year:
-        m = re.match(r'^(\d{1,2})/(\d{1,2})$', s)
-        if m:
-            return date(ref_year, int(m[1]), int(m[2]))
-    return None
-
-def infer_year(html: str) -> int:
-    """HTML에서 4자리 연도를 추론."""
-    years = re.findall(r'\b(20\d{2})\b', html)
-    if years:
-        from collections import Counter
-        return int(Counter(years).most_common(1)[0][0])
-    return datetime.now().year
-
-def parse_game8_table(url: str, game_id: str, version_hint: str = "") -> list[dict]:
-    """
-    Game8 배너/이벤트 페이지를 파싱해 entries 목록 반환.
-    테이블 형식: [날짜범위, 이벤트명] 패턴
-    """
-    try:
-        html = fetch(url)
-    except Exception as e:
-        print(f"  [{game_id}] fetch 실패: {e}")
-        return []
-
-    ref_year = infer_year(html)
-    sp = soup(html)
-    entries = []
-    seen = set()
-
-    for row in sp.select("tr"):
-        cells = [td.get_text(separator=" ", strip=True) for td in row.find_all(["td", "th"])]
-        if len(cells) < 2:
-            continue
-
-        # 날짜 범위 셀 찾기
-        date_cell = cells[0]
-        name_cell = cells[1] if len(cells) > 1 else ""
-
-        # "MM/DD - MM/DD" 또는 "Jun. 01 - Jul. 15" 형식
-        date_range = re.split(r'\s*[~–—-]\s*', date_cell)
-        if len(date_range) < 2:
-            continue
-
-        start = parse_date(date_range[0].strip(), ref_year)
-        end_s = date_range[1].strip()
-        # "End of X.X" 처리
-        if re.match(r'^End of', end_s, re.I):
-            end = start + timedelta(days=42) if start else None
-        else:
-            end = parse_date(end_s, ref_year)
-
-        if not start or not end:
-            continue
-
-        # 90일 이전 종료된 항목 제외
-        if (date.today() - end).days > 90:
-            continue
-
-        # 이름 정제
-        name = re.sub(r'^[◆●・\-\s]+', '', name_cell).strip()
-        name = re.sub(r'\s+', ' ', name)[:120]
-        if not name or name in seen:
-            continue
-        seen.add(name)
-
-        # banner/event 판별
-        entry_type = "event"
-        if any(kw in name.lower() for kw in ["banner","warp","wish","pickup","resonator","standard","limited"]):
-            entry_type = "banner"
-
-        entries.append({
-            "type": entry_type,
-            "title": name,
-            "start": str(start),
-            "end": str(end),
-            "version": version_hint,
-            "tentative": False,
-            "source": "game8.co",
-            "_auto": True,
-        })
-
-    print(f"  [{game_id}] Game8 파싱 완료: {len(entries)}개")
-    return entries

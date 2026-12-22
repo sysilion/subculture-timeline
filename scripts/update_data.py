@@ -4,11 +4,11 @@
 매일 GitHub Actions cron에서 실행 (UTC 00:00 = KST 09:00)
 
 실행 방법:
-  pip install requests beautifulsoup4 lxml
+  pip install -r scripts/requirements.txt
   python scripts/update_data.py
 """
 import json, sys, os, re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -22,6 +22,9 @@ from parsers import (
     limbus as limbus_parser, wuwa as wuwa_parser,
     nte as nte_parser,
 )
+from parsers.base import PartialFailure
+
+KST = timezone(timedelta(hours=9))
 
 # GitHub Actions의 데이터센터 IP에서는 아래 소스가 차단되어 항상 0건이 된다.
 # (game8은 2KB짜리 차단 페이지, nikke.gg는 429) 자동 갱신 대상에서 빼두고,
@@ -35,6 +38,13 @@ CI_BLOCKED = {
 # SYNC_PROXY(주거/사설망 출구)가 있으면 다시 뚫리는 소스.
 # game8은 프록시를 거쳐도 202 Cloudflare 챌린지를 돌려주므로 제외 대상에 남긴다.
 PROXY_UNBLOCKS = {"wuwa", "nikke"}
+
+# 전체 일정이 아니라 일부(최근 패치노트 몇 편, 페이지별 표)만 읽는 소스.
+# 이번 결과에 없다고 해서 취소되거나 날짜가 바뀐 일정이라고 볼 수 없다.
+INCOMPLETE_SOURCES = {"nikke.gg", "game8.co"}
+
+# 1차 소스가 죽었을 때만 쓰는 소스. 제목 표기가 달라 병합 키로는 중복이 걸러지지 않는다.
+FALLBACK_SOURCES = {"paimon.moe", "game8.co"}
 
 FORCE_ALL = os.environ.get("UPDATE_ALL") == "1"
 
@@ -71,13 +81,103 @@ def sanitize_text(s: str) -> str:
     return re.sub(r'<[^>]+>', '', s).strip()
 
 
-def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
+def today_kst() -> date:
+    """일정 날짜는 KST 기준이다. 러너의 UTC 날짜로 비교하면 하루 어긋난다."""
+    return datetime.now(KST).date()
+
+
+def _group(e: dict) -> tuple:
+    """소스가 '응답했다'고 볼 단위. 배너만 실패한 날 배너까지 지우지 않도록 유형을 나눈다."""
+    return e.get("source", ""), e.get("type", "event")
+
+
+def is_stale(e: dict, answered: set, today: date) -> bool:
+    """소스가 응답했는데 이번 결과에 없는 자동 항목 e 를 버려도 되는지.
+
+    예측 일정은 날짜가 바뀔 때마다 새 키로 들어오므로 옛 날짜가 유령으로 남는다.
+    - 미확정(tentative): 끝난 것으로 보여도 실제로 열린 적이 없는 예측이므로 버린다
+    - 확정: 아직 끝나지 않았는데 사라졌다면 날짜가 바뀌었거나 취소된 것이다.
+      끝나는 날에는 소스가 먼저 내리기도 하므로 종료 당일부터는 지난 일정으로 보고 남긴다
+    """
+    if e.get("source") in INCOMPLETE_SOURCES or _group(e) not in answered:
+        return False
+    if e.get("tentative"):
+        return True
+    try:
+        return date.fromisoformat(e.get("end", "")) > today
+    except (TypeError, ValueError):
+        return True
+
+
+def _span(e: dict) -> tuple | None:
+    try:
+        return date.fromisoformat(e["start"]), date.fromisoformat(e["end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _is_banner(e: dict) -> bool:
+    # paimon.moe 타임라인은 배너도 "… - Flins Banner" 라는 이벤트로 한 번 더 준다
+    return e.get("type") == "banner" or e.get("title", "").endswith(" Banner")
+
+
+def _norm_title(e: dict) -> str:
+    return re.sub(r"[\W_]+", "", e.get("title", "").lower())
+
+
+def drop_fallback_duplicates(entries: list) -> list:
+    """1차 소스가 이미 담은 일정을 fallback 소스가 다른 제목으로 한 번 더 넣은 것을 뺀다.
+
+    확실한 것만 뺀다.
+    - 배너: 1차 소스에 같은 기간(±1일)의 배너가 있다
+    - 이벤트: 기간(±1일)이 같고 한쪽 제목이 다른 쪽에 들어 있다
+    - 언어가 달라 제목을 비교할 수 없으면, 기간이 똑같은 1차 이벤트가 fallback 이벤트보다
+      적지 않을 때만 (적으면 1차 소스에 없는 이벤트가 섞여 있다)
+    """
+    auto = [e for e in entries if e.get("_auto") and _span(e)]
+    primary = [e for e in auto if e.get("source") not in FALLBACK_SOURCES]
+    fallback = [e for e in auto if e.get("source") in FALLBACK_SOURCES]
+    if not primary or not fallback:
+        return entries
+
+    hangul = lambda e: bool(re.search(r"[가-힣]", e.get("title", "")))
+
+    def near(a: dict, b: dict) -> bool:
+        (s1, e1), (s2, e2) = _span(a), _span(b)
+        return abs((s1 - s2).days) <= 1 and abs((e1 - e2).days) <= 1
+
+    def covered(f: dict) -> bool:
+        if _is_banner(f):
+            return any(_is_banner(p) and near(f, p) for p in primary)
+        events = [p for p in primary if not _is_banner(p)]
+        name = _norm_title(f)
+        for p in events:
+            other = _norm_title(p)
+            if near(f, p) and name and other and (name in other or other in name):
+                return True
+        same = [p for p in events if _span(p) == _span(f)]
+        if not same or any(hangul(p) == hangul(f) for p in same):
+            return False
+        rivals = [x for x in fallback if not _is_banner(x) and _span(x) == _span(f)]
+        return len(rivals) <= len(same)
+
+    drop = {id(f) for f in fallback if covered(f)}
+    return [e for e in entries if id(e) not in drop]
+
+
+def merge_entries(existing: list, fresh: list, broken: list | None = None) -> tuple[list, int]:
     """
     기존 entries와 새로 파싱한 entries를 병합.
     - 수동 작성(_auto 없는) 항목 보존
     - 자동 항목은 title+start 키로 dedupe, 새 것으로 교체
+    - 응답한 소스의 결과에서 사라진 예측·미종료 항목 제거 (is_stale)
+    - 1차 소스와 겹치는 fallback 소스 항목 제거 (drop_fallback_duplicates)
     - 90일 이상 지난 자동 항목 제거
+
+    broken: 이번에 일부만 읽힌 유형. 결과가 있어도 전체 목록이 아니므로 사라진 항목을 판단하지 않는다
     """
+    today = today_kst()
+    answered = {_group(e) for e in fresh if e.get("type", "event") not in (broken or [])}
     # fresh 항목 위생화
     for e in fresh:
         if "title" in e:
@@ -109,17 +209,21 @@ def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
         if key in auto_fresh:
             kept.append(auto_fresh.pop(key))  # 갱신
         else:
+            if is_stale(e, answered, today):
+                continue
             # 오래된 자동 항목 제거 (90일 초과)
             try:
                 end = date.fromisoformat(e.get("end", ""))
-                if (date.today() - end).days <= 90:
+                if (today - end).days <= 90:
                     kept.append(e)
             except Exception:
                 pass
 
     # 새로 발견된 항목 추가
-    new_count = len(auto_fresh)
-    kept.extend(auto_fresh.values())
+    added = list(auto_fresh.values())
+    kept = drop_fallback_duplicates(kept + added)
+    kept_ids = {id(e) for e in kept}
+    new_count = sum(1 for e in added if id(e) in kept_ids)
 
     # 타입 순서 정렬: version → banner → event
     order = {"version": 0, "banner": 1, "event": 2}
@@ -128,14 +232,35 @@ def merge_entries(existing: list, fresh: list) -> tuple[list, int]:
     return kept, new_count
 
 
+def missing_types(existing: list, fresh: list) -> list[str]:
+    """직전에는 있었는데 같은 소스가 이번에 하나도 주지 않은 유형.
+
+    이벤트는 한동안 없을 수 있어 진행 중·예정 항목이 있었을 때만 본다.
+    배너는 늘 열려 있으므로 끝난 것(90일 보관)만 남았어도 센다. 그래야 파서를 고칠 때까지 경고가 이어진다.
+    """
+    today = today_kst()
+    sources = {e.get("source") for e in fresh}
+    answered = {_group(e) for e in fresh}
+    lost = set()
+    for e in existing:
+        span = _span(e)
+        if (e.get("_auto") and e.get("source") in sources and _group(e) not in answered
+                and span and (e.get("type") == "banner" or span[1] > today)):
+            lost.add(e.get("type", "event"))
+    return sorted(lost)
+
+
 def report(attempted: list, failed: list, updated: list, total_new: int,
-           skipped: list | None = None) -> None:
+           skipped: list | None = None, partial: list | None = None) -> None:
     """실행 결과를 콘솔과 GitHub Actions(output/summary)에 남긴다.
 
     파서가 조용히 0건을 반환해도 워크플로우가 초록불로 끝나던 문제를 막기 위해,
     실패 목록을 후속 스텝이 읽을 수 있는 형태로 내보낸다.
     """
     skipped = skipped or []
+    partial = partial or []
+    if partial:
+        print(f"\n⚠ 일부 섹션 실패 ({len(partial)}개): {', '.join(partial)}")
     if skipped:
         print(f"\n자동 갱신 제외 ({len(skipped)}개): {', '.join(skipped)}")
     if failed:
@@ -149,6 +274,8 @@ def report(attempted: list, failed: list, updated: list, total_new: int,
             f.write(f"failed={','.join(failed)}\n")
             f.write(f"failed_count={len(failed)}\n")
             f.write(f"attempted_count={len(attempted)}\n")
+            f.write(f"partial={','.join(partial)}\n")
+            f.write(f"partial_count={len(partial)}\n")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
@@ -158,6 +285,8 @@ def report(attempted: list, failed: list, updated: list, total_new: int,
             f.write(f"- 갱신된 게임: **{len(updated)}개** (신규 {total_new}건)\n")
             if skipped:
                 f.write(f"- 제외(소스 차단): {', '.join(skipped)}\n")
+            if partial:
+                f.write(f"- ⚠ 일부 섹션 실패: **{', '.join(partial)}**\n")
             if failed:
                 f.write(f"- ⚠ 결과 없음: **{', '.join(failed)}**\n")
             else:
@@ -178,6 +307,7 @@ def run():
     failed_games = []
     attempted_games = []
     skipped_games = []
+    partial_games = []   # "게임:섹션" — 일부만 실패해 나머지로 갱신한 것
 
     for game in data["games"]:
         gid = game["id"]
@@ -188,6 +318,7 @@ def run():
             continue
 
         print(f"\n[{gid}] 파싱 중...")
+        broken = []
 
         try:
             if gid == "genshin":
@@ -227,6 +358,9 @@ def run():
                 print(f"  [{gid}] 파서 없음, 건너뜀")
                 continue
             attempted_games.append(gid)
+        except PartialFailure as e:
+            attempted_games.append(gid)
+            fresh, broken = e.entries, e.failed
         except Exception as e:
             print(f"  [{gid}] 파서 예외: {e}")
             failed_games.append(gid)
@@ -237,7 +371,10 @@ def run():
             failed_games.append(gid)
             continue
 
-        new_entries, new_count = merge_entries(game.get("entries", []), fresh)
+        broken = sorted(set(broken) | set(missing_types(game.get("entries", []), fresh)))
+        partial_games += [f"{gid}:{name}" for name in broken]
+
+        new_entries, new_count = merge_entries(game.get("entries", []), fresh, broken)
         # 항목 수가 같아도 내용(이미지·설명 등)이 바뀌었을 수 있다
         if new_entries != game.get("entries", []):
             game["entries"] = new_entries
@@ -245,7 +382,7 @@ def run():
             total_new += new_count
             print(f"  [{gid}] 항목 갱신: 총 {len(new_entries)}개 (+{new_count} 신규)")
 
-    report(attempted_games, failed_games, updated_games, total_new, skipped_games)
+    report(attempted_games, failed_games, updated_games, total_new, skipped_games, partial_games)
 
     if not updated_games:
         print("\n변경 없음. 종료.")

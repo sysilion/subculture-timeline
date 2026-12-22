@@ -3,7 +3,7 @@
 game8 HTML 스크래핑은 CI(데이터센터 IP)에서 차단되므로 위키 API로 받는다.
 아시아 서버(AsiaStartTime/AsiaEndTime) 기준 = 한국 서버 일정.
 """
-from .base import cargo_query, wiki_datetime, within_window
+from .base import cargo_query, parse_sections, wiki_datetime, within_window
 
 API = "https://endfield.wiki.gg/api.php"
 
@@ -71,12 +71,7 @@ def _parse_events() -> list[dict]:
 
 
 def parse() -> list[dict]:
-    entries: list[dict] = []
-    for label, fn in (("배너", _parse_banners), ("이벤트", _parse_events)):
-        try:
-            got = fn()
-            entries.extend(got)
-            print(f"  [endfield] {label} {len(got)}개")
-        except Exception as e:
-            print(f"  [endfield] {label} 파싱 실패: {e}")
-    return entries
+    return parse_sections("endfield", [
+        ("배너", "banner", _parse_banners),
+        ("이벤트", "event", _parse_events),
+    ])

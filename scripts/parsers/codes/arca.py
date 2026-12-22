@@ -29,6 +29,7 @@ POSTS = {
     "mongil":   "mongillstardive/167430462",
     "petitplanet": "petitplanet/191159319",
     "nte":      "nevernesstoeverness/182931971",
+    "silverpalace": "silverpalace/191323098",
 }
 
 # 코드만 한 줄씩 적는 글: 줄 전체가 토큰 하나면 짧거나 대소문자가 섞여도 코드로 본다
@@ -47,7 +48,8 @@ SEARCHES = {
 _CODE = re.compile(r'^[A-Za-z0-9]{4,24}$')
 _LEAD = re.compile(r'^\s*(?:\d+\s*[.)]\s*)?')
 # 코드처럼 생겼지만 코드가 아닌 낱말
-_STOP = {"HTTPS", "HTTP", "LINK", "CODE", "PC", "MOBILE", "NEW", "GIFT", "TWITCH", "YOUTUBE", "DISCORD"}
+_STOP = {"HTTPS", "HTTP", "LINK", "CODE", "PC", "MOBILE", "NEW", "GIFT", "TWITCH", "YOUTUBE", "DISCORD",
+         "CASE", "FILE", "FILES", "CLOSED", "REDEEM", "CODES", "COUPON"}
 # 만료·종료 목록 제목
 _DEAD = re.compile(r'만료|종료된|지난\s*코드|사용\s*불가|expired', re.I)
 # 기한: 물결 뒤의 월.일 / 월/일 / 년/월/일
@@ -69,6 +71,8 @@ _NOISE = re.compile(
     r'|\([\d./~ ]+\)'                   # (9.12~)
     r'|\b\d{2}[./]\d{1,2}[./]\d{1,2}일?'  # 23.04.27, 26/12/31일
     r'|\(?종료\s*미정\)?|상시|무기한'
+    r'|^\s*사용\s*가능'                    # 표의 상태 칸 ("SP777 사용 가능")
+    r'|\b\d{1,2}[./]\d{1,2}\s*출시\s*후'   # 12.14 출시 후
     r'|\b\d{1,2}:\d{2}\b')
 
 

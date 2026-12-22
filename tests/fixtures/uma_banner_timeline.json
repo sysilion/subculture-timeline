@@ -1,0 +1,98 @@
+{
+ "events": [
+  {
+   "banner_duration_days": 10,
+   "card_type": "character",
+   "estimated_end_date": "2026-12-02T22:00:00Z",
+   "gacha_id": 30148,
+   "gacha_type": 3,
+   "gacha_type_name": "standard_pickup",
+   "gametora_url": "https://gametora.com/umamusume/gacha/history?server=ja&year=2023&type=char#30148",
+   "global_release_date": "2026-11-21T22:00:00Z",
+   "id": "banner-2023_30148",
+   "image": "2023_30148.webp",
+   "image_path": "assets/images/character/banner/2023_30148.webp",
+   "is_confirmed": true,
+   "jp_release_date": "2023-02-13T03:00:00Z",
+   "pickup_card_ids": [
+    104301
+   ],
+   "planner_data_available": true,
+   "prediction": {
+    "kind": "confirmed"
+   },
+   "related_characters": [
+    "Shinko Windy"
+   ],
+   "source": "character",
+   "tags": [
+    "character-banner"
+   ],
+   "title": "Shinko Windy",
+   "type": "character_banner",
+   "umapyoi_url": "https://umapyoi.net/en/news/1173",
+   "year": 2023
+  },
+  {
+   "banner_duration_days": 45,
+   "description": "11 limited-time missions",
+   "estimated_end_date": "2027-01-06T14:59:59Z",
+   "global_mission_event_id": 301,
+   "global_release_date": "2026-11-21T22:00:00Z",
+   "id": "campaign-301",
+   "image": "https://prd-info-umamusume.akamaized.net/announce/1182/Thumbnail/banner_27400001.png?c=20230209143742",
+   "image_path": "assets/timeline-images/events/campaign/1182.webp",
+   "is_confirmed": true,
+   "jp_release_date": "2023-02-14T03:00:00Z",
+   "planner_data_available": true,
+   "planner_reward_available": true,
+   "prediction": {
+    "kind": "confirmed"
+   },
+   "source": "campaign",
+   "tags": [
+    "mission campaign"
+   ],
+   "title": "2nd Anniversary Celebration Missions, Part 1",
+   "type": "campaign",
+   "umapyoi_url": "https://umapyoi.net/en/news/1182"
+  },
+  {
+   "banner_duration_days": 14,
+   "description": "Starting at 12:00 on March 20, the \"2nd Anniversary Campaign Vol. 4\" is underway! For details of the campaign, please check below.",
+   "estimated_end_date": "2027-01-03T22:00:00Z",
+   "global_release_date": "2026-12-20T22:00:00Z",
+   "id": "news-event-campaign-1230",
+   "image": "https://prd-info-umamusume.akamaized.net/announce/1230/Thumbnail/banner_27700001.png?c=20230316201952",
+   "image_path": "assets/timeline-images/events/campaign/1230.webp",
+   "is_confirmed": false,
+   "jp_release_date": "2023-03-20T03:00:00Z",
+   "planner_data_available": true,
+   "prediction": {
+    "acceleration_rate": 1.311,
+    "anchor_global_date": "2026-12-20T22:00:00Z",
+    "anchor_jp_date": "2023-03-20T00:00:00Z",
+    "calendar_likelihood": {
+     "day_of_month": 20,
+     "day_of_month_probability": 0.0467,
+     "month_character_banner_count": 4,
+     "month_character_banner_count_probability": 0.6111,
+     "score": 0.1831,
+     "weekday": "sunday",
+     "weekday_probability": 0.215
+    },
+    "kind": "interpolated",
+    "schedule_adjustment_days": 0
+   },
+   "source": "campaign_news",
+   "tags": [
+    "event",
+    "campaign",
+    "umapyoi-news"
+   ],
+   "title": "2nd Anniversary Campaign Vol. 4",
+   "type": "campaign",
+   "umapyoi_url": "https://umapyoi.net/news/1230?lang=jp"
+  }
+ ]
+}

@@ -25,11 +25,20 @@ npx serve .
 │   └── i18n.js             # 언어 지원 (한국어/영어)
 ├── data/
 │   ├── games.json          # 📝 게임·배너 일정 데이터 (여기만 편집)
+│   ├── codes.json          # 리딤 코드 (자동)
+│   ├── codes.xml           # 새 리딤 코드 Atom 피드 (자동)
+│   ├── drops.json          # 드롭스 캠페인 (자동)
 │   └── i18n/               # 번역 JSON 파일
 ├── scripts/
 │   ├── update_data.py      # 배너/이벤트 자동 갱신 스크립트
+│   ├── update_codes.py     # 리딤 코드 수집 → codes.json
+│   ├── update_drops.py     # 드롭스 캠페인 수집 → drops.json
+│   ├── notify_codes.py     # 새 코드 알림(Discord·Telegram·ntfy) + codes.xml 피드
 │   ├── import_schedule.py  # 일정 이미지 → games.json 수동 반영 임포터
-│   ├── requirements.txt    # Python 의존성
+│   ├── clean_games.py      # games.json 유령 중복 일괄 정리 (필요할 때만 수동)
+│   ├── make_icons.py       # 파비콘·앱 아이콘 생성
+│   ├── requirements.in     # 직접 쓰는 Python 의존성 (여기를 고친다)
+│   ├── requirements.txt    # 위에서 만든 잠금 파일 (requirements-dev.* 는 테스트용)
 │   └── parsers/
 │       ├── base.py         # 공통 HTTP·날짜·위키 API 유틸리티
 │       ├── hoyoverse.py    # 원신·스타레일·젠레스 (api.ennead.cc, 한국어)
@@ -39,15 +48,38 @@ npx serve .
 │       ├── nte.py          # 이환 (ntebuild.com schema.org Event)
 │       ├── umamusume.py    # 우마무스메 (uma.moe 리소스 API)
 │       ├── wuwa.py         # 명조 (wuwatracker RSC 페이로드)
+│       ├── nikke.py        # 니케 (nikke.gg 패치노트)
 │       ├── genshin.py      # 원신 paimon.moe 폴백 (vm 샌드박스 평가)
 │       ├── game8.py        # Game8 범용 파서 (CI에서는 차단됨)
 │       └── codes/          # 리딤 코드 수집기
+│           ├── arca.py            # 아카라이브 채널의 '리딤코드 모음' 글 (arca.live)
 │           ├── hoyo.py            # 원신·스타레일·젠레스 (hoyo-codes.seria.moe)
 │           └── pockettactics.py   # 나머지 게임 범용 (pockettactics.com)
-├── .github/workflows/
-│   ├── update-data.yml     # 매일 자동 데이터·코드 갱신 (cron)
-│   └── deploy.yml          # GitHub Pages 배포
+├── tests/                  # pytest (네트워크·알림 없이 픽스처로만)
+├── .github/
+│   ├── dependabot.yml      # 의존성·액션 월간 갱신 PR
+│   └── workflows/
+│       ├── update-data.yml # 매일 자동 데이터·코드 갱신 (cron)
+│       ├── test.yml        # push·PR 테스트
+│       └── deploy.yml      # GitHub Pages 배포 (index.html·assets·css·data·js 만)
 └── README.md
+```
+
+새 게임을 자동 수집에 넣을 때 고치는 곳:
+
+- 일정 — `scripts/parsers/`에 파서를 두고 `scripts/update_data.py`의 `run()`에 분기를 추가
+- 리딤 코드 — `scripts/update_codes.py`의 `COLLECTORS`와 `scripts/parsers/codes/`의 소스별 표(`POSTS`·`URLS`·`SLUG`)
+- 드롭스 — 게임 이름으로 찾으므로 보통 고칠 것이 없다 (`dropsNames`로 덮어쓰기)
+
+### 테스트와 의존성
+
+```bash
+pip install -r scripts/requirements-dev.txt
+python -m pytest tests
+
+# 의존성을 바꿀 때 (Python 3.12, scripts/ 안에서)
+pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
+pip-compile --generate-hashes --strip-extras --output-file=requirements-dev.txt requirements-dev.in
 ```
 
 ## 기능
@@ -69,7 +101,7 @@ npx serve .
 
 | 소스 | 대상 | 비고 |
 |------|------|------|
-| arca.live 채널 공지 | 원신 · 스타레일 · 젠레스 · 니케 · 애니모 · 몬길 · 트릭컬 | 유저가 관리하는 '리딤코드 모음' 글. 보상이 한국어이고 기한(`expires`)이 적혀 있다. Cloudflare 때문에 `curl_cffi`로 브라우저 TLS 지문을 흉내 낸다 |
+| arca.live 채널 공지 | 원신 · 스타레일 · 젠레스 · 명조 · 니케 · 이환 · 애니모 · 몬길 · 트릭컬 · 쁘띠플래닛 · 실버 팰리스 | 유저가 관리하는 '리딤코드 모음' 글. 보상이 한국어이고 기한(`expires`)이 적혀 있다. Cloudflare 때문에 `curl_cffi`로 브라우저 TLS 지문을 흉내 낸다 |
 | hoyo-codes.seria.moe | 원신 · 스타레일 · 젠레스 | 보상 항목까지 구조화된 JSON |
 | pockettactics.com | 위 3종 + 명조 · 니케 · 블루 아카이브 · 엔드필드 · 이환 · 애니모 · 몬길 · 우마무스메 | 본문 첫 목록의 `코드 - 보상` 줄을 읽는다 |
 
@@ -78,6 +110,8 @@ npx serve .
 - 우마무스메는 페이지는 있으나 글로벌 서버에 배포된 코드가 아직 없다.
 - **소스에서 사라진 자동 코드는 만료로 보고 지운다.** 단, 그 소스가 이번 실행에서 응답하지
   않았다면 판단을 미루고 그대로 둔다. 소스 한 곳이 잠깐 죽었다고 코드가 통째로 날아가면 안 된다.
+- **있던 코드가 갑자기 0건이 되거나 5건 이상 중 절반 넘게 사라지면** 파서가 깨진 것으로 보고 지우지 않고
+  경고만 남긴다. 7일 동안 계속 같은 결과면 그때 만료로 받아들인다. 진행 상황은 `codes.json`의 `held`에 적힌다.
 - **기한(`expires`)이 있는 코드는 그 날짜까지 남고, 지나면 출처와 상관없이 지운다.**
 - 기한이 없는 코드는 손으로 넣은 것이라도 `source` 가 응답했는데 목록에서 빠지면 지운다.
   `source` 없이 손으로 넣은 코드만 소스와 무관하게 유지된다.
@@ -103,7 +137,7 @@ JSON-RPC로 `search_drops`·`get_drop`을 직접 호출한다.
 - `games.json`에는 쓰지 않는다. 화면이 불러올 때 각 게임 `entries`에 `type: "drop"`으로 붙인다.
 - 커버 이미지는 치지직 배너(외부 https)만 쓴다. Twitch 캠페인 이미지는 ttvdrops 서버의
   160px 기본 아이콘인 경우가 많아 뺐다.
-- 소스가 응답하지 않으면 기존 `drops.json`을 그대로 두고 워크플로우에 경고만 남긴다.
+- 소스가 응답하지 않거나, 응답 형식이 바뀌었거나, 보여 줄 캠페인이 남았는데 0건을 주면 기존 `drops.json`을 그대로 두고 워크플로우에 경고만 남긴다.
 
 ```bash
 python3 scripts/update_drops.py      # 드롭스만 갱신
@@ -112,7 +146,14 @@ python3 scripts/update_drops.py      # 드롭스만 갱신
 ## 자동 데이터 갱신
 
 GitHub Actions가 매일 UTC 00:00 (KST 09:00)에 실행되어 배너·이벤트 일정과 리딤 코드를 갱신합니다.
-어느 파서든 결과가 0건이면 워크플로우가 실패로 끝나므로, 소스가 조용히 깨져도 바로 드러납니다.
+어느 파서든 결과가 0건이면 워크플로우가 실패로 끝나고, 배너·이벤트 중 한쪽만 비면 경고가 남습니다.
+
+소스가 응답했는데 이번 결과에 없는 자동 항목은 이렇게 다룹니다(`merge_entries`).
+
+- 미확정(예측) 일정은 버립니다. 날짜가 바뀔 때마다 옛 날짜가 유령으로 남기 때문입니다.
+- 확정 일정은 아직 끝나지 않았을 때만 버리고, 끝난 것은 90일 동안 남깁니다.
+- 일부만 읽는 소스(nikke.gg, game8.co)와 이번에 비어 온 유형은 판단하지 않고 그대로 둡니다.
+- fallback 소스(paimon.moe, game8.co)가 1차 소스와 같은 일정을 넣으면 1차 소스 쪽만 남깁니다.
 
 ### 소스 현황
 
@@ -216,36 +257,28 @@ python3 scripts/import_schedule.py staging.json             # 실제 병합
 
 임포트한 항목에는 `_auto`가 붙지 않으므로 자동 갱신이 덮어쓰거나 90일 뒤 지우지 않습니다.
 
-## 수록 게임 (2026-06-02 기준)
+## 수록 게임
 
-| 게임 | 버전 | 데이터 출처 |
-|------|------|------------|
-| 원신 임팩트 | 6.6 ~ 6.7 | earlygg.com |
-| 붕괴: 스타레일 | 4.3 ~ 4.4 | game8.co / lootbar.com |
-| 명조: 워더링 웨이브 | 3.3 ~ 3.4 | pcgamesn.com |
-| 젠레스 존 제로 | 2.8 ~ 3.0 | game8.co / icy-veins.com |
-| 명일방주: 엔드필드 | 1.2 ~ 1.3 | game8.co / buffhub.com |
-| 이환 (NTE) | 1.0 ~ 1.2 | buffhub.com / neverness.gg |
-| 몬길: STAR DIVE | 1.0 ~ 1.2 | mongilstardive.wiki |
-| 애니모 (Aniimo) | 1.0 | aniimo.com 공식 일정 이미지 |
-| 아주르 프로밀리아 | 1.0 | azurpromilia.nexon.com 공지 |
-| 쁘띠플래닛 | 1.0 | planet.hoyoverse.com 공지 |
-| 실버 팰리스 | 1.0 (12/14 출시 예정) | 출시 보도 |
-| 무한대 ANANTA | 1.0 (2027/1/15 출시 예정) | 출시 보도 |
+목록의 기준은 `data/games.json`의 `games`이고, 항목마다 `source`에 출처가 적혀 있습니다.
+
+| 게임 | 일정 | 리딤 코드 |
+|------|------|-----------|
+| 원신 · 스타레일 · 젠레스 | 자동 | 자동 |
+| 명조 · 니케 | 자동 (프록시 필요) | 자동 |
+| 엔드필드 · 이환 · 블루 아카이브 · 우마무스메 | 자동 | 자동 |
+| 림버스 컴퍼니 | 자동 | — |
+| 몬길 · 트릭컬 · 애니모 · 쁘띠플래닛 · 실버 팰리스 | 수동 | 자동 |
+| 아주르 프로밀리아 · 무한대 | 수동 | — |
 
 > ⚠ 미확정(tentative) 일정은 커뮤니티 추적/리크 기반이며 변동될 수 있습니다.
 
 ## 추가 후보 게임
 
-아래 게임은 `games.json`의 `candidates` 배열에 메타만 있습니다.
-데이터 추가 시 `games` 배열로 이동하세요.
+아직 수록하지 않은 후보입니다. `scripts/import_schedule.py`로 새 게임을 추가하면 `games.json`의
+`candidates`에서 자동으로 빠집니다.
 
-- 블루 아카이브 (Nexon / Yostar)
-- 승리의 여신: 니케 (Shift Up)
 - 소녀전선 2: 망명 (Sunborn)
 - 리버스: 1999 (Bluepoch)
-- 림버스 컴퍼니 (Project Moon)
-- 트릭컬 RE:VIVE (Dexter Studio)
 - 스텔라 소라 (Papaya Studio)
 - 러브 앤 딥스페이스 (Infold Games)
 

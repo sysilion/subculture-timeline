@@ -422,6 +422,15 @@ const Timeline = (() => {
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  /* ── 못 불러온 이미지 정리 ──
+     CSP가 인라인 onerror를 막으므로 한곳에서 받는다. error는 버블링하지 않아 캡처로 듣는다. */
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.dataset.imgFallback === 'remove') img.remove();
+    else if (img.dataset.imgFallback === 'hide') img.style.display = 'none';
+  }, true);
+
   /* ── 언어별 게임 이름 (nameEn/nameKo가 없으면 name으로 폴백) ── */
   function curLang() {
     return (typeof I18n !== 'undefined') ? I18n.current() : 'ko';
@@ -502,7 +511,7 @@ function buildFilters() {
     chip.style.setProperty('--chip-color', game.color);
 
     const iconHtml = game.iconUrl
-      ? `<img class="chip-icon-img" src="${esc(game.iconUrl)}" alt="${esc(gameName(game))}" onerror="this.style.display='none'">`
+      ? `<img class="chip-icon-img" src="${esc(game.iconUrl)}" alt="${esc(gameName(game))}" data-img-fallback="hide">`
       : `<span class="chip-icon">${esc(game.icon)}</span>`;
 
     const entryCount = visibleEntries(game).length;
@@ -835,7 +844,7 @@ function saveFilters() {
       `linear-gradient(160deg, ${game.color}2e, transparent 62%)`;
 
     const iconHtml = /^https:\/\//.test(game.iconUrl || '')
-      ? `<img class="game-label-icon-img" src="${esc(game.iconUrl)}" alt="" onerror="this.remove()">`
+      ? `<img class="game-label-icon-img" src="${esc(game.iconUrl)}" alt="" data-img-fallback="remove">`
       : '';
 
     label.innerHTML = `
@@ -1485,10 +1494,10 @@ function openEntryModal(game, entry) {
 
   const img = safeUrl(entry.image);
   const cover = img
-    ? `<img class="entry-modal-cover" src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`
+    ? `<img class="entry-modal-cover" src="${esc(img)}" alt="" loading="lazy" data-img-fallback="remove">`
     : '';
   const icon = game.iconUrl
-    ? `<img src="${esc(game.iconUrl)}" alt="" onerror="this.remove()">`
+    ? `<img src="${esc(game.iconUrl)}" alt="" data-img-fallback="remove">`
     : `<span>${esc(game.icon || '')}</span>`;
   const link = safeUrl(entry.link);
 
@@ -1890,7 +1899,7 @@ function setupDetailPanel() {
     }
 
     const iconHtml = game.iconUrl
-      ? `<img class="chip-icon-img" src="${esc(game.iconUrl)}" alt="" onerror="this.style.display='none'">`
+      ? `<img class="chip-icon-img" src="${esc(game.iconUrl)}" alt="" data-img-fallback="hide">`
       : `<span class="chip-icon">${esc(game.icon || '')}</span>`;
 
     const item = document.createElement('div');
@@ -2332,7 +2341,7 @@ function setupDetailPanel() {
       b.className = 'codes-nav-chip';
       b.style.setProperty('--game-color', game.color || 'var(--text-muted)');
       const icon = game.iconUrl
-        ? `<img src="${esc(game.iconUrl)}" alt="" onerror="this.remove()">`
+        ? `<img src="${esc(game.iconUrl)}" alt="" data-img-fallback="remove">`
         : `<span>${esc(game.icon || '')}</span>`;
       b.innerHTML = `${icon}${esc(gameName(game))}<span class="codes-nav-count">${info.codes.length}</span>${
         hasFreshCodes(game.id, info) ? '<span class="codes-nav-dot" aria-hidden="true"></span>' : ''}`;
