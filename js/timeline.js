@@ -1276,11 +1276,15 @@ function buildBar(entry, game) {
       const icon = status.cls === 'status-ended' ? '⏹' : status.cls === 'status-upcoming' ? '🔜' : '▶';
       const statusText = `<div class="tooltip-status ${status.cls}">${icon} ${esc(status.label)}</div>`;
 
+      const gameIcon = game.iconUrl
+        ? `<img class="game-icon" src="${esc(game.iconUrl)}" alt="" data-img-fallback="remove">`
+        : esc(game.icon || '');
+
       const html = `
         <div class="tooltip-inner">
           <div class="tooltip-game">
             <span class="tooltip-color-dot" style="background:${esc(game.color)}"></span>
-            ${esc(game.icon)} ${esc(gameFullName(game))}
+            ${gameIcon} ${esc(gameFullName(game))}
           </div>
           <div class="tooltip-title">${esc(entry.title)}</div>
           ${entry.subtitle ? `<div class="tooltip-subtitle">${esc(entry.subtitle)}</div>` : ''}

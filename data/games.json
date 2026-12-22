@@ -4272,7 +4272,7 @@
           "_auto": true
         }
       ],
-      "iconUrl": "https://web.hycdn.cn/favicon.ico",
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/ec/0b/9bec0b72-3d0e-893b-2a13-beec7705436d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "bgUrl": "https://web.hycdn.cn/upload/image/20260522/a3eb56b3e62d48fdcce71b841441e904.jpg",
       "nameKo": "명일방주: 엔드필드",
       "nameEn": "Arknights: Endfield"
@@ -5335,6 +5335,7 @@
       "developer": "Nexon Games / Yostar",
       "enabled": true,
       "resetHour": 4,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/be/b7/56beb7f8-3f84-e4e7-56cc-7fe0302d6dfa/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "banner",
@@ -5718,6 +5719,7 @@
       "developer": "Shift Up / Level Infinite",
       "enabled": true,
       "resetHour": 5,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/f1/f9/55f1f9a2-6d2a-6702-9521-3e55226df1d7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "banner",
@@ -6023,6 +6025,7 @@
       "developer": "Cygames / Kakao Games",
       "enabled": true,
       "resetHour": 5,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/22/b5/88/22b58819-8f49-7584-b6c3-8e6beb62ffd4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "banner",
@@ -8659,6 +8662,7 @@
       "developer": "Project Moon",
       "enabled": true,
       "resetHour": 6,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9d/48/129d48e8-ac31-b4e0-b07b-c0f3bce9e537/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "version",
@@ -8700,6 +8704,7 @@
       "developer": "Epidgames",
       "enabled": true,
       "resetHour": 4,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d1/9f/f9/d19ff926-3f93-ab15-4a66-ee8714192475/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "banner",
@@ -9268,6 +9273,7 @@
       "developer": "Elementa",
       "enabled": true,
       "resetHour": 5,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/53/2d/ab532d4c-7950-9ce0-b6f6-2814953d8805/AppIcon-0-0-1x_U007emarketing-0-4-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "version",
@@ -9304,6 +9310,7 @@
       "developer": "NetEase / Naked Rain",
       "enabled": true,
       "resetHour": 5,
+      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1e/50/63/1e50633e-4457-3c25-56d9-d3fd4a1f8135/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
       "entries": [
         {
           "type": "version",
