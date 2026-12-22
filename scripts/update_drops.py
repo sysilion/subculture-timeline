@@ -144,7 +144,30 @@ def load_json(path: Path) -> dict:
         return json.load(f)
 
 
+def save_drops(payload: dict) -> None:
+    """임시 파일에 쓴 뒤 교체 — 도중에 끊겨도 drops.json이 깨지지 않는다."""
+    tmp = DROPS_FILE.with_name(DROPS_FILE.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, DROPS_FILE)
+
+
 def main() -> int:
+    try:
+        return collect()
+    except Exception as e:
+        # 서버가 죽은 것이든 응답 형식이 바뀐 것이든 기존 파일을 그대로 두고 드러낸다.
+        # 빈 목록으로 덮으면 화면에서 통째로 사라진다.
+        print(f"드롭스 수집 실패 — 기존 drops.json 유지: {type(e).__name__}: {e}", file=sys.stderr)
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a", encoding="utf-8") as f:
+                f.write("drops_failed=1\n")
+        return 1
+
+
+def collect() -> int:
     games = load_json(GAMES_FILE).get("games", [])
     old = load_json(DROPS_FILE)
     old_by_id = {d["id"]: d for lst in old.get("games", {}).values() for d in lst}
@@ -154,49 +177,45 @@ def main() -> int:
 
     result: dict[str, list] = {}
     claimed: set[str] = set()   # 한 캠페인이 두 게임에 붙지 않게
-    try:
-        for g in games:
-            found: dict[str, dict] = {}
-            for n in name_candidates(g):
-                res = call_tool("search_drops", {"game": n, "ends_after": since, "limit": 100})
-                for it in res["items"]:
-                    key = f"{it['platform']}:{it['id']}"
-                    if key not in claimed:
-                        found[key] = it
-            entries = []
-            for key, it in found.items():
-                prev = old_by_id.get(key)
-                ended = (parse_iso(it.get("ends_at")) or now) < now
-                # 끝난 캠페인은 보상이 더 바뀌지 않는다. 이미 받아 둔 상세를 쓴다.
-                if ended and prev and "rewards" in prev:
-                    detail = None
-                    entry = to_entry(it, None)
-                    if entry:
-                        for k in ("image", "description", "rewards"):
-                            if k in prev:
-                                entry[k] = prev[k]
-                else:
-                    try:
-                        detail = call_tool("get_drop", {"platform": it["platform"], "id": it["id"]})
-                    except ValueError as e:
-                        print(f"  ! {key} 상세 실패: {e}", file=sys.stderr)
-                        detail = None
-                    entry = to_entry(it, detail)
+    for g in games:
+        found: dict[str, dict] = {}
+        for n in name_candidates(g):
+            res = call_tool("search_drops", {"game": n, "ends_after": since, "limit": 100})
+            for it in res["items"]:
+                key = f"{it['platform']}:{it['id']}"
+                if key not in claimed:
+                    found[key] = it
+        entries = []
+        for key, it in found.items():
+            prev = old_by_id.get(key)
+            ended = (parse_iso(it.get("ends_at")) or now) < now
+            # 끝난 캠페인은 보상이 더 바뀌지 않는다. 이미 받아 둔 상세를 쓴다.
+            if ended and prev and "rewards" in prev:
+                detail = None
+                entry = to_entry(it, None)
                 if entry:
-                    entries.append(entry)
-                    claimed.add(key)
-            entries.sort(key=lambda d: (d["startAt"], d["name"]))
-            if entries:
-                result[g["id"]] = entries
-            print(f"{g['id']:14s} {len(entries)}건")
-    except SourceDown as e:
-        # 소스가 죽었으면 기존 파일을 그대로 둔다. 빈 목록으로 덮으면 화면에서 통째로 사라진다.
-        print(f"ttvdrops 응답 없음 — 기존 drops.json 유지: {e}", file=sys.stderr)
-        out = os.environ.get("GITHUB_OUTPUT")
-        if out:
-            with open(out, "a") as f:
-                f.write("drops_failed=1\n")
-        return 1
+                    for k in ("image", "description", "rewards"):
+                        if k in prev:
+                            entry[k] = prev[k]
+            else:
+                try:
+                    detail = call_tool("get_drop", {"platform": it["platform"], "id": it["id"]})
+                except ValueError as e:
+                    print(f"  ! {key} 상세 실패: {e}", file=sys.stderr)
+                    detail = None
+                entry = to_entry(it, detail)
+            if entry:
+                entries.append(entry)
+                claimed.add(key)
+        entries.sort(key=lambda d: (d["startAt"], d["name"]))
+        if entries:
+            result[g["id"]] = entries
+        print(f"{g['id']:14s} {len(entries)}건")
+
+    # 0건인데 아직 보여 줄 캠페인이 남아 있다면 검색이 깨진 것이다.
+    # 남은 것이 모두 보관 기간을 넘겼다면 정말로 비게 된 것이므로 그대로 비운다.
+    if not result and any(d.get("end", "") > since for d in old_by_id.values()):
+        raise SourceDown("검색 결과가 0건")
 
     payload = {
         "updated": now.astimezone(KST).isoformat(timespec="seconds"),
@@ -207,9 +226,7 @@ def main() -> int:
     if old.get("games") == result:
         print("변경 없음")
         return 0
-    with open(DROPS_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    save_drops(payload)
     print(f"저장: {DROPS_FILE.relative_to(ROOT)} ({sum(map(len, result.values()))}건)")
     return 0
 
