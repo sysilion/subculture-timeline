@@ -2,8 +2,9 @@
 """
 새 리딤 코드 알림 + Atom 피드 생성
 
-update_codes.py 다음에, 커밋 전에 실행한다.
-직전 커밋의 data/codes.json 과 작업 트리의 것을 비교해 새로 생긴 코드를 찾는다.
+비교 기준 커밋의 data/codes.json 과 작업 트리의 것을 비교해 새로 생긴 코드를 찾는다.
+워크플로우에서는 두 번 나눠 돌린다. 커밋이 실패했는데 알림만 나가면 다음 실행에서
+같은 코드가 또 발송되므로, 피드는 커밋 전에 쓰고 알림은 푸시가 끝난 뒤에 보낸다.
 
   - data/codes.xml : Atom 피드. 코드 변경 여부와 상관없이 매번 다시 쓴다.
   - 알림 채널 (설정된 것만 보낸다. 하나도 없으면 피드만 만든다)
@@ -14,8 +15,10 @@ update_codes.py 다음에, 커밋 전에 실행한다.
 실행:
   python scripts/notify_codes.py            # 비교 기준: git HEAD
   python scripts/notify_codes.py --dry-run  # 보내지 않고 메시지만 출력
+  python scripts/notify_codes.py --feed-only     # 피드만 쓴다 (커밋 전)
+  python scripts/notify_codes.py --base <커밋>   # 피드는 두고 <커밋> 이후의 새 코드만 알린다
 """
-import json, os, subprocess, sys
+import argparse, json, os, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -38,11 +41,11 @@ def load(path: Path) -> dict:
         return json.load(f)
 
 
-def load_previous() -> dict | None:
-    """직전 커밋의 codes.json. 없으면 None (첫 수집으로 보고 알리지 않는다)."""
+def load_previous(base: str = "HEAD") -> dict | None:
+    """비교 기준 커밋의 codes.json. 없으면 None (첫 수집으로 보고 알리지 않는다)."""
     try:
         out = subprocess.run(
-            ["git", "show", "HEAD:data/codes.json"],
+            ["git", "show", f"{base}:data/codes.json"],
             cwd=ROOT, capture_output=True, check=True,
         ).stdout
         return json.loads(out)
@@ -223,16 +226,25 @@ def write_feed(cur: dict, names: dict) -> None:
 
 
 def main() -> int:
-    dry = "--dry-run" in sys.argv
+    ap = argparse.ArgumentParser(description="새 리딤 코드 알림 + Atom 피드 생성")
+    ap.add_argument("--dry-run", action="store_true", help="보내지 않고 메시지만 출력")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--feed-only", action="store_true", help="피드만 쓰고 알리지 않는다")
+    mode.add_argument("--base", help="이 커밋과 비교해 알리기만 한다 (피드는 쓰지 않는다)")
+    args = ap.parse_args()
+
     if not CODES_FILE.exists():
         print("codes.json 없음. 종료.")
         return 0
 
     cur = load(CODES_FILE)
     names = game_names()
-    write_feed(cur, names)
+    if not args.base:
+        write_feed(cur, names)
+    if args.feed_only:
+        return 0
 
-    prev = load_previous()
+    prev = load_previous(args.base or "HEAD")
     if not prev or not prev.get("games"):
         print("비교할 이전 codes.json 없음 — 알림 생략")
         return 0
@@ -241,7 +253,7 @@ def main() -> int:
     total = sum(len(v) for v in new.values())
     print(f"새 코드 {total}개")
 
-    failed = notify(new, names, cur, dry) if new else []
+    failed = notify(new, names, cur, args.dry_run) if new else []
 
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
