@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -112,14 +112,14 @@
         {
           "code": "7B4VU9SSYEVT",
           "reward": "50 stellar jade and 10k credits",
-          "source": "hoyo-codes.seria.moe",
+          "source": "pockettactics.com",
           "added": "2026-12-02",
           "_auto": true
         },
         {
-          "code": "AEONAHA",
+          "code": "AeonAha",
           "reward": "two aeon balloons and three traveler's guides",
-          "source": "hoyo-codes.seria.moe",
+          "source": "pockettactics.com",
           "added": "2026-11-12",
           "_auto": true
         },
@@ -202,6 +202,13 @@
     },
     "zzz": {
       "codes": [
+        {
+          "code": "SUNBRINGERBANGBOO34",
+          "reward": "북미, 유럽한정",
+          "source": "arca.live",
+          "added": "2026-12-23",
+          "_auto": true
+        },
         {
           "code": "RETURN2ZZZ",
           "reward": "Polychrome ×60 · Denny ×6,666",
