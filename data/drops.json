@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T13:12:28+09:00",
+  "updated": "2026-12-24T13:19:25+09:00",
   "source": "ttvdrops.lovinator.space",
   "games": {
     "genshin": [
@@ -134,6 +134,39 @@
           },
           {
             "name": "성옥*30",
+            "minutes": 120
+          }
+        ]
+      },
+      {
+        "id": "twitch:3c16e53c-747b-4e89-9ceb-0c947abc618a",
+        "platform": "twitch",
+        "name": "V4.8 Honkai: Star Rail",
+        "start": "2026-12-23",
+        "end": "2027-01-20",
+        "startAt": "2026-12-23T17:35:00+09:00",
+        "endAt": "2027-01-20T17:34:59+09:00",
+        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/3c16e53c-747b-4e89-9ceb-0c947abc618a/",
+        "description": "Honkai: Star Rail Drops Campaign",
+        "rewards": [
+          {
+            "name": "Credit*20000",
+            "minutes": 15
+          },
+          {
+            "name": "Lost Gold Fragment*4",
+            "minutes": 30
+          },
+          {
+            "name": "Condensed Aether*5",
+            "minutes": 45
+          },
+          {
+            "name": "Traveler's Guide*3",
+            "minutes": 60
+          },
+          {
+            "name": "Stellar Jade*30",
             "minutes": 120
           }
         ]

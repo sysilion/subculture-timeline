@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -102,6 +102,13 @@
     },
     "starrail": {
       "codes": [
+        {
+          "code": "STARRAILZZZERO",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-24",
+          "_auto": true
+        },
         {
           "code": "2026HYFXOXO",
           "reward": "60 stellar jade",
@@ -324,6 +331,13 @@
     "nte": {
       "codes": [
         {
+          "code": "WINTERGIFTNTE",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-24",
+          "_auto": true
+        },
+        {
           "code": "NTEGIFT",
           "reward": "50 annulith, five rising hunter guides, and five light dye",
           "source": "arca.live",
@@ -347,14 +361,6 @@
           "source": "arca.live",
           "added": "2026-12-17",
           "_auto": true
-        },
-        {
-          "code": "HOLIDAYUPDATE",
-          "reward": "열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3",
-          "source": "arca.live",
-          "added": "2026-12-17",
-          "_auto": true,
-          "expires": "2026-12-23"
         },
         {
           "code": "PLAYMONGIL",
@@ -1105,6 +1111,13 @@
     },
     "silverpalace": {
       "codes": [
+        {
+          "code": "SHIBUYA",
+          "reward": "경험치 책 ×2 무기 경험치 ×2 온스 ×20000",
+          "source": "arca.live",
+          "added": "2026-12-24",
+          "_auto": true
+        },
         {
           "code": "SP888",
           "reward": "경험치 책 ×2 무기 경험치 ×2 온스 ×20000",

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-23"
+    "autoUpdated": "2026-12-24"
   },
   "games": [
     {
@@ -4876,18 +4876,6 @@
         },
         {
           "type": "event",
-          "title": "Beyond the Rails — Rotation (Sep 10)",
-          "start": "2026-09-10",
-          "end": "2026-09-24",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/beyond_the_rails.webp",
-          "description": "The Version 1.3 rotation of Beyond the Rails opening September 10, on the mode's standing 14-day cycle. Hotta names each circle as it goes live."
-        },
-        {
-          "type": "event",
           "title": "Breezy Tour",
           "start": "2026-09-17",
           "end": "2026-09-30",
@@ -5232,7 +5220,7 @@
           "source": "ntebuild.com",
           "_auto": true,
           "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
-          "description": "Anomaly Rumble is NTE's Version 1.6 auto-battler: pick an Anomaly, fill its inventory grid from a shop, then watch it fight. It runs until February 3, 2027, 05:59 (UTC+8), and wins pay Dazzling Cards for the Event Shop."
+          "description": "Anomaly Rumble is NTE's Version 1.6 auto-battler: pick an Anomaly, fill its inventory grid from a shop, then watch it fight. It runs until February 3, 2027, 05:59 (UTC+8), and wins pay Dazzling Cards for the Rivalry Shop."
         },
         {
           "type": "event",
@@ -5244,7 +5232,7 @@
           "source": "ntebuild.com",
           "_auto": true,
           "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
-          "description": "Shadows of the Past is NTE's Version 1.6 boss rush: six bosses a round, two minutes per team, and as many teams as your roster allows. It runs until February 3, 2027, 05:59 (UTC+8)."
+          "description": "Shadows of the Past is NTE's Version 1.6 boss rush: six bosses a round, two minutes per team, and as many teams as your roster allows. The score track pays 400 Annulith. It runs until February 3, 2027, 05:59 (UTC+8)."
         },
         {
           "type": "event",
@@ -5291,7 +5279,7 @@
           "tentative": false,
           "source": "ntebuild.com",
           "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/stamina_recharge.webp",
+          "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
           "description": "City Stamina counts double in Hethereau Hobbies activities, from December 28, 05:00 to January 11, 04:59 (server time)."
         },
         {
@@ -5305,6 +5293,54 @@
           "_auto": true,
           "image": "https://www.ntebuild.com/images/events/zeros_companion.webp?v=3",
           "description": "Companion Quests earn points that raise your Companion Level, for Annulith, Fons, Elite Hunter Guides, Colorless Dye and Beetle Coins. From December 31, 05:00 to February 3, 05:59 (UTC+8)."
+        },
+        {
+          "type": "event",
+          "title": "Beyond the Rails: Muted Circle",
+          "start": "2026-12-31",
+          "end": "2027-01-14",
+          "version": "",
+          "tentative": false,
+          "source": "ntebuild.com",
+          "_auto": true,
+          "image": "https://www.ntebuild.com/images/events/beyond_the_rails.webp",
+          "description": "The first Beyond the Rails route on the Version 1.6 schedule. From season 17 the terminal station splits into an upper, a middle and a lower stage, each with its own team and timer, pays better rewards than before, and every fast travel tier jumps two stations further."
+        },
+        {
+          "type": "event",
+          "title": "Dvořák Super Cup",
+          "start": "2027-01-13",
+          "end": "2027-02-03",
+          "version": "",
+          "tentative": false,
+          "source": "ntebuild.com",
+          "_auto": true,
+          "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
+          "description": "A bicycle race over several courses: follow the route, pick up Super Cup coins and cross the line before the timer runs out. You can invite a companion to ride on the back."
+        },
+        {
+          "type": "event",
+          "title": "Pixel Surge",
+          "start": "2027-01-18",
+          "end": "2027-01-25",
+          "version": "",
+          "tentative": false,
+          "source": "ntebuild.com",
+          "_auto": true,
+          "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
+          "description": "One week of double rewards for Character Pixels spent in Houdinii's Magic Stage, Houdinii's Schemes, Bubble Can Factory and Rabbit Hole, from January 18, 05:00 to January 25, 04:59 (server time)."
+        },
+        {
+          "type": "event",
+          "title": "Teatime Treasure Hunt",
+          "start": "2027-01-21",
+          "end": "2027-02-03",
+          "version": "",
+          "tentative": false,
+          "source": "ntebuild.com",
+          "_auto": true,
+          "image": "https://www.ntebuild.com/images/articles/official-launch.webp",
+          "description": "The last event to open in Version 1.6: a treasure hunt among pastries, from January 21 to February 3."
         }
       ],
       "iconUrl": "https://nte.perfectworld.com/public/images/icon.png",
@@ -7469,19 +7505,6 @@
         },
         {
           "type": "event",
-          "title": "Scorpio Cup",
-          "start": "2026-09-16",
-          "end": "2026-09-24",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "champions meeting",
-          "image": "https://uma.moe/assets/timeline-images/events/champions-meeting/global-1050.webp",
-          "link": "https://umapyoi.net/en/news/1050"
-        },
-        {
-          "type": "event",
           "title": "Bonus Star Piece rewards in Career!",
           "start": "2026-09-16",
           "end": "2026-09-29",
@@ -8128,8 +8151,8 @@
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "champions meeting",
-          "image": "https://uma.moe/assets/timeline-images/events/champions-meeting/1214.webp",
-          "link": "https://umapyoi.net/news/1214?lang=jp"
+          "image": "https://uma.moe/assets/timeline-images/events/champions-meeting/global-1214.webp",
+          "link": "https://umapyoi.net/en/news/1214"
         },
         {
           "type": "event",
@@ -8142,46 +8165,46 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1216.webp",
-          "link": "https://umapyoi.net/news/1216?lang=jp"
+          "link": "https://umapyoi.net/en/news/1216"
         },
         {
           "type": "event",
-          "title": "White Day Campaign",
-          "start": "2026-12-19",
-          "end": "2027-01-01",
+          "title": "An Increased Bond Points event is here!",
+          "start": "2026-12-15",
+          "end": "2026-12-28",
           "version": "",
-          "tentative": true,
+          "tentative": false,
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1211.webp",
-          "link": "https://umapyoi.net/news/1211?lang=jp"
+          "link": "https://umapyoi.net/en/news/1211"
         },
         {
           "type": "event",
-          "title": "Agnes Tachyon's Factor Research",
-          "start": "2026-12-21",
-          "end": "2026-12-29",
-          "version": "",
-          "tentative": true,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "factor research",
-          "image": "https://uma.moe/assets/timeline-images/events/factor-research/1233.webp",
-          "link": "https://umapyoi.net/news/1233?lang=jp"
-        },
-        {
-          "type": "event",
-          "title": "2nd Anniversary Campaign Vol. 4",
+          "title": "2nd Anniversary Celebration Part 4 now available!",
           "start": "2026-12-21",
           "end": "2027-01-03",
           "version": "",
-          "tentative": true,
+          "tentative": false,
           "source": "uma.moe",
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1230.webp",
-          "link": "https://umapyoi.net/news/1230?lang=jp"
+          "link": "https://umapyoi.net/en/news/1230"
+        },
+        {
+          "type": "event",
+          "title": "Agnes Tachyon's Sparks for Science now available!",
+          "start": "2026-12-21",
+          "end": "2026-12-29",
+          "version": "",
+          "tentative": false,
+          "source": "uma.moe",
+          "_auto": true,
+          "subtitle": "factor research",
+          "image": "https://uma.moe/assets/timeline-images/events/factor-research/1233.webp",
+          "link": "https://umapyoi.net/en/news/1233"
         },
         {
           "type": "event",
@@ -8194,7 +8217,7 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1224.webp",
-          "link": "https://umapyoi.net/news/1224?lang=jp"
+          "link": "https://umapyoi.net/en/news/1224"
         },
         {
           "type": "event",
@@ -8233,7 +8256,7 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/images/campaign/305.webp",
-          "link": "https://umapyoi.net/news/1224?lang=jp"
+          "link": "https://umapyoi.net/en/news/1224"
         },
         {
           "type": "event",
@@ -8285,7 +8308,7 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/images/campaign/306.webp",
-          "link": "https://umapyoi.net/news/1224?lang=jp"
+          "link": "https://umapyoi.net/en/news/1224"
         },
         {
           "type": "event",
@@ -8337,7 +8360,7 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/images/campaign/307.webp",
-          "link": "https://umapyoi.net/news/1224?lang=jp"
+          "link": "https://umapyoi.net/en/news/1224"
         },
         {
           "type": "event",
@@ -8356,8 +8379,8 @@
         {
           "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
-          "start": "2027-01-15",
-          "end": "2027-01-28",
+          "start": "2027-01-14",
+          "end": "2027-01-27",
           "version": "",
           "tentative": true,
           "source": "uma.moe",
@@ -8447,8 +8470,8 @@
         {
           "type": "event",
           "title": "Spring G1 Celebration Missions, Part 2: Tenno Sho (Spring)",
-          "start": "2027-01-21",
-          "end": "2027-01-27",
+          "start": "2027-01-20",
+          "end": "2027-01-26",
           "version": "",
           "tentative": true,
           "source": "uma.moe",
@@ -8460,8 +8483,8 @@
         {
           "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
-          "start": "2027-01-28",
-          "end": "2027-02-10",
+          "start": "2027-01-27",
+          "end": "2027-02-09",
           "version": "",
           "tentative": true,
           "source": "uma.moe",
@@ -8486,8 +8509,8 @@
         {
           "type": "event",
           "title": "Campaign to add \"Training Reward\" piece",
-          "start": "2027-01-30",
-          "end": "2027-02-12",
+          "start": "2027-01-29",
+          "end": "2027-02-11",
           "version": "",
           "tentative": true,
           "source": "uma.moe",

@@ -4,8 +4,33 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-23T09:00:00+09:00</updated>
+  <updated>2026-12-24T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[스타레일] STARRAILZZZERO</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/STARRAILZZZERO</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-24T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>STARRAILZZZERO
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[실버 팰리스] SHIBUYA</title>
+    <id>tag:bizu.is-a.dev,2026:code/silverpalace/SHIBUYA</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-24T09:00:00+09:00</updated>
+    <category term="silverpalace" label="실버 팰리스"/>
+    <summary>SHIBUYA — 경험치 책 ×2 무기 경험치 ×2 온스 ×20000</summary>
+  </entry>
+  <entry>
+    <title>[이환] WINTERGIFTNTE</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/WINTERGIFTNTE</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-24T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>WINTERGIFTNTE</summary>
+  </entry>
   <entry>
     <title>[젠레스] SUNBRINGERBANGBOO34</title>
     <id>tag:bizu.is-a.dev,2026:code/zzz/SUNBRINGERBANGBOO34</id>
@@ -54,14 +79,6 @@
     <updated>2026-12-17T09:00:00+09:00</updated>
     <category term="mongil" label="몬길"/>
     <summary>PAKUPAKU — 홀리데이 라이브 특별 배경 12.23 업데이트 이후 사용 가능</summary>
-  </entry>
-  <entry>
-    <title>[몬길] HOLIDAYUPDATE</title>
-    <id>tag:bizu.is-a.dev,2026:code/mongil/HOLIDAYUPDATE</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-17T09:00:00+09:00</updated>
-    <category term="mongil" label="몬길"/>
-    <summary>HOLIDAYUPDATE — 열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3 · ~2026-12-23</summary>
   </entry>
   <entry>
     <title>[원신] ULBBS93Q1I7R</title>
