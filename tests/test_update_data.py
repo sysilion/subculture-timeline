@@ -205,3 +205,49 @@ def test_run_total_failure(monkeypatch, tmp_path):
     banner = entry("A", 1, 10, source="w")
     entries, out = run_with(monkeypatch, tmp_path, [banner], parse)
     assert entries == [banner] and out["failed"] == "bluearchive"
+
+
+def test_localized_titles_do_not_duplicate_old_english_entries():
+    titles = {"Whimpering Wastes": "폐허", "X Anna Banner": ["밤", "안나"]}
+    old = [entry("Whimpering Wastes", -1, 10, type="event"), entry("X Anna Banner", 0, 9)]
+    fresh = [dict(e) for e in old]
+    ud.localize(old, titles)
+    ud.localize(fresh, titles)
+    ud.localize(fresh, titles)   # 두 번 돌려도 원래 제목이 남는다
+    got = merged(old, fresh)
+    assert [(e["title"], e.get("subtitle"), e["titleEn"]) for e in got] == [
+        ("밤", "안나", "X Anna Banner"), ("폐허", None, "Whimpering Wastes")]
+
+
+def test_manual_titles_are_not_localized():
+    e = entry("A", 0, 1, auto=False)
+    ud.localize([e], {"A": "가"})
+    assert e["title"] == "A" and "titleEn" not in e
+
+
+def test_punctuation_variants_collapse_into_one():
+    titles = {"Star — Rin": "별", "Star: Rin": "별"}
+    old = [entry("Star — Rin", -9, -1), entry("Star: Rin", -9, -1), entry("Star: Rin", 5, 9)]
+    ud.localize(old, titles)
+    assert [e["titleEn"] for e in ud.drop_repeated_auto(old)] == ["Star — Rin", "Star: Rin"]
+
+
+def test_different_titles_do_not_share_a_translation():
+    """같은 날 시작하는 다른 일정이 같은 이름이 되면 하나가 사라진다. 같은 이름은 표기만 다른 경우뿐이다."""
+    norm = lambda t: ud._norm_title({"title": t.split(" — Version")[0]}).replace("banner", "")
+    for table in ud.load_titles().values():
+        by_ko = {}
+        for en, ko in table.items():
+            by_ko.setdefault(str(ko), set()).add(norm(en))
+        assert [k for k, v in by_ko.items() if len(v) > 1] == []
+
+
+def test_games_without_schedule():
+    games = [
+        {"id": "ended", "entries": [entry("A", -10, -1)]},
+        {"id": "version_only", "entries": [entry("A", -10, 10, type="version")]},
+        {"id": "running", "entries": [entry("A", -10, 0)]},
+        {"id": "upcoming", "entries": [entry("A", 5, 9)]},
+        {"id": "off", "enabled": False, "entries": []},
+    ]
+    assert ud.games_without_schedule(games) == ["ended", "version_only"]

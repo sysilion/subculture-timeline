@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "games.json"
+TITLES_FILE = Path(__file__).parent / "titles_ko.json"
 
 sys.path.insert(0, str(Path(__file__).parent))
 from parsers import (
@@ -20,7 +21,7 @@ from parsers import (
     nikke as nikke_parser, bluearchive as ba_parser,
     umamusume as uma_parser, endfield as ef_parser,
     limbus as limbus_parser, wuwa as wuwa_parser,
-    nte as nte_parser,
+    nte as nte_parser, azurpromilia as azur_parser,
 )
 from parsers.base import PartialFailure
 
@@ -60,6 +61,52 @@ def load_games() -> dict:
     # 한글·일본어 제목이 들어가므로 인코딩을 로케일에 맡기지 않는다
     with open(DATA_FILE, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_titles() -> dict:
+    """영어 소스의 제목 → 공식 한국어 제목. 공식 캘린더 이미지를 보고 채운다."""
+    with open(TITLES_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def localize(entries: list, titles: dict) -> None:
+    """자동 항목의 영어 제목을 한국어로 바꾼다. 원래 제목은 영어 화면용으로 titleEn 에 남긴다.
+
+    병합 키가 제목이므로 기존 항목과 새 항목 양쪽에 똑같이 적용해야 중복이 생기지 않는다.
+    """
+    for e in entries:
+        ko = titles.get(e.get("title")) if e.get("_auto") else None
+        if not ko:
+            continue
+        title, subtitle = ko if isinstance(ko, list) else (ko, "")
+        e["titleEn"] = e["title"]
+        e["title"] = title
+        if subtitle:
+            e["subtitle"] = subtitle
+
+
+def drop_repeated_auto(entries: list) -> list:
+    """소스가 제목의 구두점만 바꾸면 ("A — B" → "A: B") 한국어 제목이 같아진 자동 항목이 둘 남는다."""
+    seen, out = set(), []
+    for e in entries:
+        key = entry_key(e)
+        if e.get("_auto") and "titleEn" in e:
+            if key in seen:
+                continue
+            seen.add(key)
+        out.append(e)
+    return out
+
+
+def games_without_schedule(games: list) -> list[str]:
+    """진행 중이거나 예정된 배너·이벤트가 하나도 없는 게임.
+
+    파서가 지난 일정만 돌려줘도, 파서가 아예 없어도 화면은 똑같이 비어 보인다.
+    """
+    today = today_kst()
+    return [g["id"] for g in games if g.get("enabled", True) and not any(
+        e.get("type") != "version" and (span := _span(e)) and span[1] >= today
+        for e in g.get("entries", []))]
 
 
 def save_games(data: dict) -> None:
@@ -251,7 +298,8 @@ def missing_types(existing: list, fresh: list) -> list[str]:
 
 
 def report(attempted: list, failed: list, updated: list, total_new: int,
-           skipped: list | None = None, partial: list | None = None) -> None:
+           skipped: list | None = None, partial: list | None = None,
+           empty: list | None = None) -> None:
     """실행 결과를 콘솔과 GitHub Actions(output/summary)에 남긴다.
 
     파서가 조용히 0건을 반환해도 워크플로우가 초록불로 끝나던 문제를 막기 위해,
@@ -259,6 +307,9 @@ def report(attempted: list, failed: list, updated: list, total_new: int,
     """
     skipped = skipped or []
     partial = partial or []
+    empty = empty or []
+    if empty:
+        print(f"\n⚠ 진행 중·예정 일정 없음 ({len(empty)}개): {', '.join(empty)}")
     if partial:
         print(f"\n⚠ 일부 섹션 실패 ({len(partial)}개): {', '.join(partial)}")
     if skipped:
@@ -276,6 +327,7 @@ def report(attempted: list, failed: list, updated: list, total_new: int,
             f.write(f"attempted_count={len(attempted)}\n")
             f.write(f"partial={','.join(partial)}\n")
             f.write(f"partial_count={len(partial)}\n")
+            f.write(f"empty={','.join(empty)}\n")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
@@ -287,6 +339,8 @@ def report(attempted: list, failed: list, updated: list, total_new: int,
                 f.write(f"- 제외(소스 차단): {', '.join(skipped)}\n")
             if partial:
                 f.write(f"- ⚠ 일부 섹션 실패: **{', '.join(partial)}**\n")
+            if empty:
+                f.write(f"- ⚠ 진행 중·예정 일정 없음: **{', '.join(empty)}**\n")
             if failed:
                 f.write(f"- ⚠ 결과 없음: **{', '.join(failed)}**\n")
             else:
@@ -301,6 +355,7 @@ def run():
         # 자격증명이 로그에 남지 않도록 가린다
         print(f"프록시 경유: {re.sub(r'//[^@]*@', '//***@', proxy)}")
     data = load_games()
+    titles = load_titles()
     today = str(date.today())
     total_new = 0
     updated_games = []
@@ -347,6 +402,8 @@ def run():
             elif gid == "nte":
                 # game8 대신 ntebuild.com의 schema.org 이벤트 캘린더
                 fresh = nte_parser.parse()
+            elif gid == "azurpromilia":
+                fresh = azur_parser.parse()
             elif gid == "wuwa":
                 # wuwatracker 타임라인(JSON 페이로드), game8은 fallback
                 fresh = wuwa_parser.parse()
@@ -371,18 +428,24 @@ def run():
             failed_games.append(gid)
             continue
 
+        before = json.dumps(game.get("entries", []), ensure_ascii=False)
+        localize(game.get("entries", []), titles.get(gid, {}))
+        game["entries"] = drop_repeated_auto(game.get("entries", []))
+        localize(fresh, titles.get(gid, {}))
+
         broken = sorted(set(broken) | set(missing_types(game.get("entries", []), fresh)))
         partial_games += [f"{gid}:{name}" for name in broken]
 
         new_entries, new_count = merge_entries(game.get("entries", []), fresh, broken)
         # 항목 수가 같아도 내용(이미지·설명 등)이 바뀌었을 수 있다
-        if new_entries != game.get("entries", []):
+        if json.dumps(new_entries, ensure_ascii=False) != before:
             game["entries"] = new_entries
             updated_games.append(gid)
             total_new += new_count
             print(f"  [{gid}] 항목 갱신: 총 {len(new_entries)}개 (+{new_count} 신규)")
 
-    report(attempted_games, failed_games, updated_games, total_new, skipped_games, partial_games)
+    report(attempted_games, failed_games, updated_games, total_new, skipped_games, partial_games,
+           games_without_schedule(data["games"]))
 
     if not updated_games:
         print("\n변경 없음. 종료.")

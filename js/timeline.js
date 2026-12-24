@@ -448,6 +448,16 @@ const Timeline = (() => {
       : (game.fullName || game.name);
   }
 
+  /* ── 언어별 일정 제목 ──
+     titleEn 은 영어 소스의 원래 제목이라 캐릭터 이름까지 들어 있다. 한국어 부제는 붙이지 않는다. */
+  function entryTitle(entry) {
+    return (curLang() === 'en' && entry.titleEn) || entry.title;
+  }
+
+  function entrySubtitle(entry) {
+    return curLang() === 'en' && entry.titleEn ? '' : entry.subtitle;
+  }
+
   /* ── 화면에 그리는 일정 종류 ──
      버전 기간은 배너·이벤트와 축이 달라 행만 차지해 제외한다.
      데이터에는 남겨 두고 표시만 하지 않는다. */
@@ -940,10 +950,12 @@ function groupSamePeriod(items, game) {
   buckets.forEach(list => {
     if (list.length < GROUP_MIN) { out.push(...list); return; }
     const first = list[0];
+    // 번역되지 않은 영어 제목이 묶음의 대표로 나오지 않게 한다
+    const lead = (curLang() === 'ko' && list.find(e => /[가-힣]/.test(e.title))) || first;
     const same = f => list.every(e => (e[f] || '') === (first[f] || '')) ? first[f] : undefined;
     out.push({
       type: first.type,
-      title: t('groupTitleFmt', '{t} 외 {n}개').replace('{t}', first.title).replace('{n}', list.length - 1),
+      title: t('groupTitleFmt', '{t} 외 {n}개').replace('{t}', entryTitle(lead)).replace('{n}', list.length - 1),
       subtitle: same('subtitle') || t('groupSubtitleFmt', '이벤트 {n}개').replace('{n}', list.length),
       start: first.start,
       end: first.end,
@@ -1098,15 +1110,15 @@ function buildBar(entry, game) {
   if (entry.launch) {
     const d = D.parse(entry.start);
     bar.innerHTML = `<span class="launch-pin" aria-hidden="true"></span>
-      <span class="bar-text">${esc(entry.title)} <span class="bar-subtitle">${d.getMonth() + 1}/${d.getDate()}${entry.tentative ? ' (?)' : ''}</span></span>`;
+      <span class="bar-text">${esc(entryTitle(entry))} <span class="bar-subtitle">${d.getMonth() + 1}/${d.getDate()}${entry.tentative ? ' (?)' : ''}</span></span>`;
   } else if (w > 32) {
     // 텍스트 (너비가 충분할 때만)
     const textEl = document.createElement('div');
     textEl.className = 'bar-text';
     if (entry.type === 'version') {
-      textEl.textContent = entry.title;
+      textEl.textContent = entryTitle(entry);
     } else {
-      textEl.innerHTML = `${esc(entry.title)}${entry.subtitle ? `<span class="bar-subtitle">${esc(entry.subtitle)}</span>` : ''}`;
+      textEl.innerHTML = `${esc(entryTitle(entry))}${entrySubtitle(entry) ? `<span class="bar-subtitle">${esc(entrySubtitle(entry))}</span>` : ''}`;
     }
     // version이 없을 경우 텍스트 렌더링 생략
     if (entry.type !== 'version' || entry.version) {
@@ -1125,7 +1137,7 @@ function buildBar(entry, game) {
   // 바는 탭 순서에서 빼고(프로그램적 포커스는 가능) 목록 탐색은 상세 패널이 맡는다.
   bar.tabIndex = -1;
   bar.setAttribute('aria-label',
-    `${gameName(game)} — ${entry.title} (${entry.start} ~ ${entry.end})`);
+    `${gameName(game)} — ${entryTitle(entry)} (${entry.start} ~ ${entry.end})`);
 
   return bar;
 }
@@ -1286,9 +1298,9 @@ function buildBar(entry, game) {
             <span class="tooltip-color-dot" style="background:${esc(game.color)}"></span>
             ${gameIcon} ${esc(gameFullName(game))}
           </div>
-          <div class="tooltip-title">${esc(entry.title)}</div>
-          ${entry.subtitle ? `<div class="tooltip-subtitle">${esc(entry.subtitle)}</div>` : ''}
-          ${entry.group ? `<ul class="tooltip-group">${entry.group.map(m => `<li>${esc(m.title)}</li>`).join('')}</ul>` : ''}
+          <div class="tooltip-title">${esc(entryTitle(entry))}</div>
+          ${entrySubtitle(entry) ? `<div class="tooltip-subtitle">${esc(entrySubtitle(entry))}</div>` : ''}
+          ${entry.group ? `<ul class="tooltip-group">${entry.group.map(m => `<li>${esc(entryTitle(m))}</li>`).join('')}</ul>` : ''}
           <div class="tooltip-dates">
             <div><span>${esc(t('tooltipStart', '시작:'))}</span> ${D.fmt(start)}</div>
             <div><span>${esc(t('tooltipEnd', '종료:'))}</span> ${D.fmt(end)}</div>
@@ -1442,10 +1454,10 @@ function openDetail(game) {
       <div class="detail-entry-bar-indicator type-${entry.type}${entry.tentative ? ' tentative' : ''}"></div>
       <div class="detail-entry-main">
         <div class="detail-entry-title-row">
-          <span class="detail-entry-title">${esc(entry.title)}</span>
+          <span class="detail-entry-title">${esc(entryTitle(entry))}</span>
           ${entry.tentative ? `<span class="detail-entry-tentative-badge">⚠ ${esc(t('legendTentative', '미확정'))}</span>` : ''}
         </div>
-        ${entry.subtitle ? `<div class="detail-entry-subtitle">${esc(entry.subtitle)}</div>` : ''}
+        ${entrySubtitle(entry) ? `<div class="detail-entry-subtitle">${esc(entrySubtitle(entry))}</div>` : ''}
       </div>
       <div class="detail-entry-dates">
         <span class="detail-date-range">${D.fmtShort(start)} → ${D.fmtShort(end)}</span>
@@ -1509,8 +1521,8 @@ function openEntryModal(game, entry) {
     ${cover}
     <div class="entry-modal-content">
       <div class="entry-modal-game">${icon}${esc(gameFullName(game))}</div>
-      <div class="entry-modal-title" id="entry-modal-title">${esc(entry.title)}</div>
-      ${entry.subtitle ? `<div class="entry-modal-subtitle">${esc(entry.subtitle)}</div>` : ''}
+      <div class="entry-modal-title" id="entry-modal-title">${esc(entryTitle(entry))}</div>
+      ${entrySubtitle(entry) ? `<div class="entry-modal-subtitle">${esc(entrySubtitle(entry))}</div>` : ''}
       <div class="entry-modal-badges">
         <span class="entry-modal-badge type-${esc(entry.type)}">${esc(typeLabel)}</span>
         <span class="entry-modal-badge ${status.cls}">${esc(status.label)}</span>
@@ -1525,7 +1537,7 @@ function openEntryModal(game, entry) {
       </div>
       ${entry.group ? `<ul class="entry-modal-group">${entry.group.map(m => {
         const l = safeUrl(m.link);
-        const name = `${esc(m.title)}${m.subtitle ? ` <span>${esc(m.subtitle)}</span>` : ''}`;
+        const name = `${esc(entryTitle(m))}${entrySubtitle(m) ? ` <span>${esc(entrySubtitle(m))}</span>` : ''}`;
         return `<li>${l && l !== link ? `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${name} ↗</a>` : name}</li>`;
       }).join('')}</ul>` : ''}
       ${entry.description ? `<div class="entry-modal-desc">${esc(entry.description)}</div>` : ''}
@@ -1917,10 +1929,10 @@ function setupDetailPanel() {
       </div>
       <div class="detail-entry-main">
         <div class="detail-entry-title-row">
-          <span class="detail-entry-title">${esc(entry.title)}</span>
+          <span class="detail-entry-title">${esc(entryTitle(entry))}</span>
           ${entry.tentative ? `<span class="detail-entry-tentative-badge">⚠ ${esc(t('legendTentative', '미확정'))}</span>` : ''}
         </div>
-        ${entry.subtitle ? `<div class="detail-entry-subtitle">${esc(entry.subtitle)}</div>` : ''}
+        ${entrySubtitle(entry) ? `<div class="detail-entry-subtitle">${esc(entrySubtitle(entry))}</div>` : ''}
       </div>
       <div class="detail-entry-dates">
         <span class="detail-date-range">${D.fmtShort(s)} → ${D.fmtShort(e)}</span>
@@ -2036,7 +2048,7 @@ function setupDetailPanel() {
         const start = D.parse(entry.start);
         const gName = gameName(game);
         const descParts = [];
-        if (entry.subtitle) descParts.push(entry.subtitle);
+        if (entrySubtitle(entry)) descParts.push(entrySubtitle(entry));
         if (entry.tentative) descParts.push(t('tooltipTentative', '⚠ 미확정 일정 (변동 가능)'));
         if (entry.source) descParts.push(`${t('tooltipSource', '출처:')} ${entry.source}`);
         lines.push(
@@ -2045,7 +2057,7 @@ function setupDetailPanel() {
           `DTSTAMP:${stamp}`,
           `DTSTART;VALUE=DATE:${icsDate(start)}`,
           `DTEND;VALUE=DATE:${icsDate(D.addDays(end, 1))}`, // DTEND는 exclusive
-          `SUMMARY:${icsEscape(`[${gName}] ${entry.title}`)}`,
+          `SUMMARY:${icsEscape(`[${gName}] ${entryTitle(entry)}`)}`,
           descParts.length ? `DESCRIPTION:${icsEscape(descParts.join('\n'))}` : null,
           'END:VEVENT'
         );

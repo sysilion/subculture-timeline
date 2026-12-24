@@ -173,6 +173,14 @@ jobs:
         run: |
           echo "::warning::일부 섹션만 파싱됨: ${PARTIAL}"
 
+      # 파서가 없거나 지난 일정만 돌려주는 게임은 실패로 잡히지 않아 화면이 빈 채로 남는다.
+      - name: Warn if a game has no current schedule
+        if: ${{ !cancelled() && steps.update.outputs.empty != '' }}
+        env:
+          EMPTY: ${{ steps.update.outputs.empty }}
+        run: |
+          echo "::warning::진행 중·예정 일정이 없는 게임: ${EMPTY}"
+
       # 코드 소스가 전부 죽으면 기존 목록이 그대로 남는다. 조용히 굳지 않게 알린다.
       - name: Warn if any code source returned nothing
         if: ${{ !cancelled() && steps.codes.outputs.codes_failed_count != '' && steps.codes.outputs.codes_failed_count != '0' }}

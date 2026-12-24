@@ -24,6 +24,10 @@ data/games.json 에 병합한다. 이미지 판독은 사람(또는 Claude)이 �
 실행:
   python3 scripts/import_schedule.py staging.json            # 검증 후 병합
   python3 scripts/import_schedule.py staging.json --dry-run  # 저장하지 않고 미리보기
+  python3 scripts/import_schedule.py staging.json --auto     # 파서가 있는 게임: 자동 항목으로 넣기
+
+--auto 로 넣은 항목은 파서가 같은 title+start 를 가져오면 그쪽(설명·정확한 종료 시각 포함)으로
+교체되고, 끝난 지 90일이 지나면 지워진다.
 """
 import argparse
 import json
@@ -62,7 +66,7 @@ def parse_date(value: str, where: str) -> date:
         fail(f"{where}: 존재하지 않는 날짜 {value!r}")
 
 
-def validate_entries(entries: list, default_source: str) -> list:
+def validate_entries(entries: list, default_source: str, auto: bool = False) -> list:
     """필수 필드·날짜·타입 검사. 통과한 항목을 정규화해서 돌려준다."""
     if not isinstance(entries, list) or not entries:
         fail("entries 가 비어 있다")
@@ -111,6 +115,8 @@ def validate_entries(entries: list, default_source: str) -> list:
             e["source"] = default_source
         # 이미지에서 손으로 읽은 항목이다. _auto 를 붙이면 자동 갱신이 덮어쓴다.
         e.pop("_auto", None)
+        if auto:
+            e["_auto"] = True
 
         ordered = {k: e[k] for k in ENTRY_FIELD_ORDER if k in e}
         ordered.update({k: v for k, v in e.items() if k not in ENTRY_FIELD_ORDER})
@@ -166,6 +172,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="일정 이미지에서 만든 스테이징 JSON을 games.json 에 병합")
     ap.add_argument("staging", help="스테이징 JSON 경로")
     ap.add_argument("--dry-run", action="store_true", help="저장하지 않고 결과만 출력")
+    ap.add_argument("--auto", action="store_true", help="파서가 나중에 덮어쓸 수 있는 자동 항목으로 넣기")
     args = ap.parse_args()
 
     with open(args.staging, encoding="utf-8") as f:
@@ -176,7 +183,7 @@ def main() -> None:
     if not gid:
         fail("game.id 또는 gameId 가 필요하다")
 
-    entries = validate_entries(staging.get("entries", []), staging.get("source", ""))
+    entries = validate_entries(staging.get("entries", []), staging.get("source", ""), args.auto)
 
     with open(DATA_FILE, encoding="utf-8") as f:
         data = json.load(f)

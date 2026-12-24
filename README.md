@@ -147,6 +147,7 @@ python3 scripts/update_drops.py      # 드롭스만 갱신
 
 GitHub Actions가 매일 UTC 00:00 (KST 09:00)에 실행되어 배너·이벤트 일정과 리딤 코드를 갱신합니다.
 어느 파서든 결과가 0건이면 워크플로우가 실패로 끝나고, 배너·이벤트 중 한쪽만 비면 경고가 남습니다.
+진행 중이거나 예정된 일정이 하나도 없는 게임도 파서 유무와 상관없이 경고로 알립니다.
 
 소스가 응답했는데 이번 결과에 없는 자동 항목은 이렇게 다룹니다(`merge_entries`).
 
@@ -163,11 +164,18 @@ GitHub Actions가 매일 UTC 00:00 (KST 09:00)에 실행되어 배너·이벤트
 | 블루 아카이브 | bluearchive.wiki (Cargo API) | 영어 | ✅ |
 | 엔드필드 | endfield.wiki.gg (Cargo API, 아시아 서버) | 영어 | ✅ |
 | 림버스 컴퍼니 | limbuscompany.wiki.gg (parse API) | 영어 | ✅ |
-| 이환 | ntebuild.com (schema.org Event) | 영어 | ✅ |
+| 이환 | ntebuild.com (schema.org Event) | 영어 → 한국어 제목 | ✅ |
 | 우마무스메 | uma.moe (리소스 API) | 영어 | ✅ |
-| 명조 | wuwatracker.com (타임라인 JSON) | 영어 | ⚠️ 프록시 필요 |
+| 아주르 프로밀리아 | azurpromilia.nexon.com (이벤트 게시판 API) | 한국어 | ✅ |
+| 명조 | wuwatracker.com (타임라인 JSON) | 영어 → 한국어 제목 | ⚠️ 프록시 필요 |
 | 니케 | nikke.gg | 영어 | ⚠️ 프록시 필요 |
 | 몬길 | game8.co | 영어 | ❌ 수동 |
+
+### 한국어 제목 (`scripts/titles_ko.json`)
+
+명조·이환은 소스가 영어라, 공식 한국어 캘린더 이미지에서 읽은 제목을 이 표에 `영어 제목: 한국어 제목`
+(배너는 `[제목, 부제]`)으로 적어 둡니다. 갱신할 때 제목을 바꾸고 원래 제목은 `titleEn`에 남겨 영어 화면에 씁니다.
+표에 없는 제목은 영어 그대로 나옵니다. 새 버전 캘린더가 나오면 여기에 추가합니다.
 
 ### 데이터센터 IP 차단과 프록시 우회
 
@@ -256,6 +264,7 @@ python3 scripts/import_schedule.py staging.json             # 실제 병합
 `banner`, 나머지는 `event`), 회차 분리, 연도 추정 규칙이 거기 적혀 있습니다.
 
 임포트한 항목에는 `_auto`가 붙지 않으므로 자동 갱신이 덮어쓰거나 90일 뒤 지우지 않습니다.
+파서가 있는 게임은 `--auto`로 넣으면, 나중에 파서가 같은 일정을 가져왔을 때 그쪽으로 교체되어 중복이 생기지 않습니다.
 
 ## 수록 게임
 
