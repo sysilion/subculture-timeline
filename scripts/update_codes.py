@@ -44,7 +44,7 @@ COLLECTORS = {
     "aniimo":      [ARCA, PT],
     "mongil":      [ARCA, PT],
     "trickcal":    [ARCA],
-    "petitplanet": [ARCA],
+    "petitplanet": [ARCA, HOYO],
     "silverpalace": [ARCA],
 }
 

@@ -53,7 +53,7 @@ npx serve .
 │       ├── game8.py        # Game8 범용 파서 (CI에서는 차단됨)
 │       └── codes/          # 리딤 코드 수집기
 │           ├── arca.py            # 아카라이브 채널의 '리딤코드 모음' 글 (arca.live)
-│           ├── hoyo.py            # 원신·스타레일·젠레스 (hoyo-codes.seria.moe)
+│           ├── hoyo.py            # 원신·스타레일·젠레스·쁘띠플래닛 (hoyo-codes.seria.moe)
 │           └── pockettactics.py   # 나머지 게임 범용 (pockettactics.com)
 ├── tests/                  # pytest (네트워크·알림 없이 픽스처로만)
 ├── .github/
@@ -102,7 +102,7 @@ pip-compile --generate-hashes --strip-extras --output-file=requirements-dev.txt 
 | 소스 | 대상 | 비고 |
 |------|------|------|
 | arca.live 채널 공지 | 원신 · 스타레일 · 젠레스 · 명조 · 니케 · 이환 · 애니모 · 몬길 · 트릭컬 · 쁘띠플래닛 · 실버 팰리스 | 유저가 관리하는 '리딤코드 모음' 글. 보상이 한국어이고 기한(`expires`)이 적혀 있다. Cloudflare 때문에 `curl_cffi`로 브라우저 TLS 지문을 흉내 낸다 |
-| hoyo-codes.seria.moe | 원신 · 스타레일 · 젠레스 | 보상 항목까지 구조화된 JSON |
+| hoyo-codes.seria.moe | 원신 · 스타레일 · 젠레스 · 쁘띠플래닛 | 보상 항목까지 구조화된 JSON |
 | pockettactics.com | 위 3종 + 명조 · 니케 · 블루 아카이브 · 엔드필드 · 이환 · 애니모 · 몬길 · 우마무스메 | 본문 첫 목록의 `코드 - 보상` 줄을 읽는다 |
 
 - 림버스 컴퍼니는 코드 페이지가 없어 수집 대상에서 빠져 있다.

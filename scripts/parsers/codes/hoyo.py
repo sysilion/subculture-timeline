@@ -1,7 +1,7 @@
 """HoYoverse 리딤 코드 — hoyo-codes.seria.moe
 
-원신·스타레일·젠레스의 활성 코드를 보상 문구까지 담아 JSON으로 준다.
-공식 교환 페이지가 따로 있는 게임들이라 수집 가치가 가장 높다.
+원신·스타레일·젠레스·쁘띠플래닛의 활성 코드를 보상 문구까지 담아 JSON으로 준다.
+붕괴3rd(honkai3rd)와 미해결사건부(tot)도 응답은 오지만 소스가 지원 중단으로 표시해 쓰지 않는다.
 """
 import requests
 
@@ -13,6 +13,7 @@ SLUG = {
     "genshin":  "genshin",
     "starrail": "hkrpg",
     "zzz":      "nap",
+    "petitplanet": "hyg",
 }
 
 SOURCE = "hoyo-codes.seria.moe"
