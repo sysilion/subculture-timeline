@@ -1,41 +1,8 @@
 {
-  "updated": "2026-12-24T13:19:25+09:00",
+  "updated": "2026-12-25T12:59:51+09:00",
   "source": "ttvdrops.lovinator.space",
   "games": {
     "genshin": [
-      {
-        "id": "twitch:9844bbb4-2a3f-4525-80a6-e1b7c314d50c",
-        "platform": "twitch",
-        "name": "V7.2 Genshin Impact Drops",
-        "start": "2026-11-04",
-        "end": "2026-11-24",
-        "startAt": "2026-11-04T12:00:00+09:00",
-        "endAt": "2026-11-24T12:59:59+09:00",
-        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/9844bbb4-2a3f-4525-80a6-e1b7c314d50c/",
-        "description": "Genshin Impact Drops",
-        "rewards": [
-          {
-            "name": "Geodes of Replication*160",
-            "minutes": 15
-          },
-          {
-            "name": "Primogem*20",
-            "minutes": 30
-          },
-          {
-            "name": "Mora*20000",
-            "minutes": 45
-          },
-          {
-            "name": "Sanctifying Unction*4",
-            "minutes": 60
-          },
-          {
-            "name": "Hero's Wit*3",
-            "minutes": 90
-          }
-        ]
-      },
       {
         "id": "twitch:b088d7e5-c56f-4334-87fe-83bfc9e6cdf2",
         "platform": "twitch",
@@ -411,39 +378,6 @@
       }
     ],
     "nte": [
-      {
-        "id": "twitch:3dd46351-a277-4276-8702-01f02882dbcc",
-        "platform": "twitch",
-        "name": "NTE Twitch Drops Event",
-        "start": "2026-11-11",
-        "end": "2026-11-25",
-        "startAt": "2026-11-11T11:00:00+09:00",
-        "endAt": "2026-11-25T00:59:59+09:00",
-        "url": "https://ttvdrops.lovinator.space/twitch/campaigns/3dd46351-a277-4276-8702-01f02882dbcc/",
-        "description": "Link your NTE game account with your Twitch account on this page. Once linked, watch any stream under the \"Neverness to Everness\" category to make progress toward watch-time goals. Each goal you hit counts as a completed task. Reward delivery may be delayed — to check your status, go to My Rewards and refresh your progress.",
-        "rewards": [
-          {
-            "name": "Beetle Coin ×50,000",
-            "minutes": 15
-          },
-          {
-            "name": "Fons ×30,000",
-            "minutes": 30
-          },
-          {
-            "name": "Eternal Shell Song ×1",
-            "minutes": 60
-          },
-          {
-            "name": "De-noise Solution ×1",
-            "minutes": 90
-          },
-          {
-            "name": "Annulith ×50",
-            "minutes": 120
-          }
-        ]
-      },
       {
         "id": "chzzk:2022",
         "platform": "chzzk",

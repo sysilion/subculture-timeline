@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
@@ -102,6 +102,13 @@
     },
     "starrail": {
       "codes": [
+        {
+          "code": "5A5VAMGNBAV3",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
         {
           "code": "STARRAILZZZERO",
           "reward": "",
@@ -1027,6 +1034,41 @@
     },
     "petitplanet": {
       "codes": [
+        {
+          "code": "QB6TGE3Q4R4V",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
+        {
+          "code": "PTPLCOZYGIFT",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204PLANET",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
+        {
+          "code": "PTPL1204GA",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
+        {
+          "code": "PEPXMAS1225",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-25",
+          "_auto": true
+        },
         {
           "code": "PTPL1204WINX",
           "reward": "코인x100, 원목x10",

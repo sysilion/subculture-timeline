@@ -4,8 +4,57 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-24T09:00:00+09:00</updated>
+  <updated>2026-12-25T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[스타레일] 5A5VAMGNBAV3</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/5A5VAMGNBAV3</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>5A5VAMGNBAV3
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] QB6TGE3Q4R4V</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/QB6TGE3Q4R4V</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>QB6TGE3Q4R4V</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPLCOZYGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPLCOZYGIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPLCOZYGIFT</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPL1204PLANET</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204PLANET</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204PLANET</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPL1204GA</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL1204GA</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL1204GA</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PEPXMAS1225</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PEPXMAS1225</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PEPXMAS1225</summary>
+  </entry>
   <entry>
     <title>[스타레일] STARRAILZZZERO</title>
     <id>tag:bizu.is-a.dev,2026:code/starrail/STARRAILZZZERO</id>
@@ -465,22 +514,5 @@
     <updated>2026-10-22T09:00:00+09:00</updated>
     <category term="mongil" label="몬길"/>
     <summary>LETS — 몬스터링 1종 (고블린 훈련병)</summary>
-  </entry>
-  <entry>
-    <title>[몬길] JOINMONGIL</title>
-    <id>tag:bizu.is-a.dev,2026:code/mongil/JOINMONGIL</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-10-22T09:00:00+09:00</updated>
-    <category term="mongil" label="몬길"/>
-    <summary>JOINMONGIL — 몬스터링 1종 (도라뿅)</summary>
-  </entry>
-  <entry>
-    <title>[스타레일] CTK5DRQVT48F</title>
-    <id>tag:bizu.is-a.dev,2026:code/starrail/CTK5DRQVT48F</id>
-    <link href="https://hsr.hoyoverse.com/gift"/>
-    <updated>2026-09-22T09:00:00+09:00</updated>
-    <category term="starrail" label="스타레일"/>
-    <summary>CTK5DRQVT48F
-교환: https://hsr.hoyoverse.com/gift</summary>
   </entry>
 </feed>
