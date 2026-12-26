@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:59:51+09:00",
+  "updated": "2026-12-26T12:58:28+09:00",
   "source": "ttvdrops.lovinator.space",
   "games": {
     "genshin": [
@@ -378,40 +378,6 @@
       }
     ],
     "nte": [
-      {
-        "id": "chzzk:2022",
-        "platform": "chzzk",
-        "name": "「지금 거신 번호는」 드롭스 이벤트",
-        "start": "2026-11-11",
-        "end": "2026-11-25",
-        "startAt": "2026-11-11T20:00:00+09:00",
-        "endAt": "2026-11-25T09:59:00+09:00",
-        "url": "https://ttvdrops.lovinator.space/chzzk/campaigns/2022/",
-        "image": "https://nng-phinf.pstatic.net/MjAyNjEwMzBfMTk5/MDAxNzkzMzU2MzEwOTM4.FiU29gfXZ2TJ-QjgireLIdVTBarzhrEfAIkvJT9bJVkg.oJwcx5PDDc8tFTZo7wt9kDyAYZcIWVojzATJOX9KPT4g.JPEG/160X160.jpg",
-        "description": "<이환> 1.5 버전 「지금 거신 번호는」오픈! 신규 한정 S급 캐릭터 「엘림」등장!\n이환 라이브 방송을 시청하고 시청 시간을 누적해 인게임 보상을 획득해 보세요!\n\n*리워드 지급 관련 문의사항이 있으시면 이환 고객센터로 문의해 주세요.",
-        "rewards": [
-          {
-            "name": "비틀 코인×50,000",
-            "minutes": 15
-          },
-          {
-            "name": "폰즈 ×30,000",
-            "minutes": 30
-          },
-          {
-            "name": "환석×50",
-            "minutes": 120
-          },
-          {
-            "name": "영원의 소라×1",
-            "minutes": 60
-          },
-          {
-            "name": "노이즈 제거액×1",
-            "minutes": 90
-          }
-        ]
-      },
       {
         "id": "twitch:7d100bac-d5e9-4214-ae24-dfcbbf55c1ea",
         "platform": "twitch",

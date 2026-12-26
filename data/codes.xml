@@ -4,8 +4,33 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-25T09:00:00+09:00</updated>
+  <updated>2026-12-26T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[트릭컬 RE:VIVE] SANTACUAYO</title>
+    <id>tag:bizu.is-a.dev,2026:code/trickcal/SANTACUAYO</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-26T09:00:00+09:00</updated>
+    <category term="trickcal" label="트릭컬 RE:VIVE"/>
+    <summary>SANTACUAYO</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] 9ANAGW395R5Z</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/9ANAGW395R5Z</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-26T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>9ANAGW395R5Z</summary>
+  </entry>
+  <entry>
+    <title>[원신] IVYY41SS212I</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/IVYY41SS212I</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-26T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>IVYY41SS212I
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[스타레일] 5A5VAMGNBAV3</title>
     <id>tag:bizu.is-a.dev,2026:code/starrail/5A5VAMGNBAV3</id>
@@ -490,29 +515,5 @@
     <updated>2026-10-22T09:00:00+09:00</updated>
     <category term="nikke" label="니케"/>
     <summary>NIKKEGIFT — 4주년 쿠폰</summary>
-  </entry>
-  <entry>
-    <title>[몬길] PLAYMONGIL</title>
-    <id>tag:bizu.is-a.dev,2026:code/mongil/PLAYMONGIL</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-10-22T09:00:00+09:00</updated>
-    <category term="mongil" label="몬길"/>
-    <summary>PLAYMONGIL — 몬스터링 1종 (슬라링)</summary>
-  </entry>
-  <entry>
-    <title>[몬길] PLAY</title>
-    <id>tag:bizu.is-a.dev,2026:code/mongil/PLAY</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-10-22T09:00:00+09:00</updated>
-    <category term="mongil" label="몬길"/>
-    <summary>PLAY — 몬스터링 1종 (왕소라뇽)</summary>
-  </entry>
-  <entry>
-    <title>[몬길] LETS</title>
-    <id>tag:bizu.is-a.dev,2026:code/mongil/LETS</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-10-22T09:00:00+09:00</updated>
-    <category term="mongil" label="몬길"/>
-    <summary>LETS — 몬스터링 1종 (고블린 훈련병)</summary>
   </entry>
 </feed>

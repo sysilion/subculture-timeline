@@ -1,11 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "IVYY41SS212I",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-26",
+          "_auto": true
+        },
         {
           "code": "ULBBS93Q1I7R",
           "reward": "3만 모라, 모험가의 경험 10개, 정제용 광물 5개, 생선 볶음면 5개, 절운고추 치킨 5개",
@@ -998,6 +1005,13 @@
     "trickcal": {
       "codes": [
         {
+          "code": "SANTACUAYO",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2026-12-26",
+          "_auto": true
+        },
+        {
           "code": "TRICKCALCOM",
           "reward": "◈, 시온 포스터, 사도 모집 티켓 10개",
           "source": "arca.live",
@@ -1034,6 +1048,13 @@
     },
     "petitplanet": {
       "codes": [
+        {
+          "code": "9ANAGW395R5Z",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-26",
+          "_auto": true
+        },
         {
           "code": "QB6TGE3Q4R4V",
           "reward": "",
