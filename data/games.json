@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-27",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-26"
+    "autoUpdated": "2026-12-27"
   },
   "games": [
     {
@@ -2481,19 +2481,6 @@
         },
         {
           "type": "event",
-          "title": "죽음의 노래와 바닷속 폐허",
-          "start": "2026-08-31",
-          "end": "2026-09-27",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/2094",
-          "description": "Assemble unique lineups and equip distinct Tokens to conquer challenging levels.",
-          "titleEn": "Whimpering Wastes"
-        },
-        {
-          "type": "event",
           "title": "꿈속에서 메아리가 울린다면",
           "start": "2026-09-10",
           "end": "2026-09-28",
@@ -3146,6 +3133,20 @@
         },
         {
           "type": "event",
+          "title": "종말 매트릭스",
+          "start": "2026-12-26",
+          "end": "2027-02-01",
+          "version": "",
+          "tentative": false,
+          "source": "wuwatracker.com",
+          "_auto": true,
+          "endAt": "2027-02-01T14:59:59+09:00",
+          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
+          "description": "In Endstate Matrix, deploy Resonators and select a Power Circuit before starting a high-difficulty challenge. Endstate Matrix progresses through Challenge Cycles. Each Challenge Cycle spans across multiple Challenge Phases, which reset with version updates. Rewards are offered independently for Chal",
+          "titleEn": "Endstate Matrix"
+        },
+        {
+          "type": "event",
           "title": "주간 여행",
           "subtitle": "2회차",
           "start": "2026-12-28",
@@ -3154,20 +3155,6 @@
           "source": "네이버 라운지 공식 이벤트 노트",
           "_auto": true,
           "link": "https://game.naver.com/lounge/WutheringWaves/board/detail/8602997"
-        },
-        {
-          "type": "event",
-          "title": "종말 매트릭스",
-          "start": "2026-12-29",
-          "end": "2027-02-01",
-          "version": "",
-          "tentative": false,
-          "source": "wuwatracker.com",
-          "_auto": true,
-          "endAt": "2027-02-02T04:59:59+09:00",
-          "link": "https://wutheringwaves.kurogames.com/en/main/news/detail/6015",
-          "description": "In Endstate Matrix, deploy Resonators and select a Power Circuit before starting a high-difficulty challenge. Endstate Matrix progresses through Challenge Cycles. Each Challenge Cycle spans across multiple Challenge Phases, which reset with version updates. Rewards are offered independently for Chal",
-          "titleEn": "Endstate Matrix"
         },
         {
           "type": "event",
@@ -4095,7 +4082,31 @@
         },
         {
           "type": "banner",
+          "title": "[[Winter Hunt]]",
+          "subtitle": "Typhoeus",
+          "rarity": 6,
+          "start": "2026-09-02",
+          "end": "2026-09-29",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
           "title": "Resplendent Spectrum",
+          "subtitle": "",
+          "rarity": 6,
+          "start": "2026-09-24",
+          "end": "2026-10-14",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "[[Resplendent Spectrum]]",
           "subtitle": "",
           "rarity": 6,
           "start": "2026-09-24",
@@ -4119,6 +4130,18 @@
         },
         {
           "type": "banner",
+          "title": "[[Rejuvenation]]",
+          "subtitle": "Si",
+          "rarity": 6,
+          "start": "2026-10-15",
+          "end": "2026-11-04",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
           "title": "Ancestral Spring Flows Anew",
           "subtitle": "",
           "rarity": 6,
@@ -4131,7 +4154,31 @@
         },
         {
           "type": "banner",
+          "title": "[[Ancestral Spring Flows Anew]]",
+          "subtitle": "",
+          "rarity": 6,
+          "start": "2026-10-29",
+          "end": "2026-11-18",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
           "title": "The Hearth Fire Beckons the Starry Flow",
+          "subtitle": "Argent Flow",
+          "rarity": 6,
+          "start": "2026-11-05",
+          "end": "2026-11-24",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "[[The Hearth Fire Beckons the Starry Flow]]",
           "subtitle": "Argent Flow",
           "rarity": 6,
           "start": "2026-11-05",
@@ -4167,7 +4214,31 @@
         },
         {
           "type": "banner",
-          "title": "Precious Scarlet",
+          "title": "[[Anvil, Backpack, Plus A Pot o'Honey]]",
+          "subtitle": "Kay",
+          "rarity": 6,
+          "start": "2026-11-25",
+          "end": "2026-12-22",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "[[To Every Wish Adrift]]",
+          "subtitle": "",
+          "rarity": 6,
+          "start": "2026-11-25",
+          "end": "2026-12-15",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "banner",
+          "title": "[[Precious Scarlet]]",
           "subtitle": "",
           "rarity": 6,
           "start": "2026-12-16",
