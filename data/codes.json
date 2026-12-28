@@ -1,11 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-28",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "HAPPYNEWYEAR",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-28",
+          "_auto": true
+        },
         {
           "code": "IVYY41SS212I",
           "reward": "",
@@ -223,6 +230,13 @@
     },
     "zzz": {
       "codes": [
+        {
+          "code": "SEASUNBRINGER",
+          "reward": "W-Engine Energy Module ×1 · Denny ×20,000",
+          "source": "arca.live",
+          "added": "2026-12-28",
+          "_auto": true
+        },
         {
           "code": "SUNBRINGERBANGBOO34",
           "reward": "북미, 유럽한정",
@@ -519,7 +533,7 @@
       "codes": [
         {
           "code": "NIKKEGIFT",
-          "reward": "4주년 쿠폰",
+          "reward": "DOROTHY2027GIFT, MATIS2027GIFT, EDEN2027GIFT, COUNTERS2027GIFT, GODDESS2027GIFT",
           "source": "arca.live",
           "added": "2026-10-22",
           "_auto": true
