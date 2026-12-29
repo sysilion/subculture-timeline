@@ -4,8 +4,16 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-28T09:00:00+09:00</updated>
+  <updated>2026-12-29T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[트릭컬 RE:VIVE] NEWYEARGIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/trickcal/NEWYEARGIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2026-12-29T09:00:00+09:00</updated>
+    <category term="trickcal" label="트릭컬 RE:VIVE"/>
+    <summary>NEWYEARGIFT</summary>
+  </entry>
   <entry>
     <title>[젠레스] SEASUNBRINGER</title>
     <id>tag:bizu.is-a.dev,2026:code/zzz/SEASUNBRINGER</id>
@@ -21,7 +29,7 @@
     <link href="https://genshin.hoyoverse.com/ko/gift"/>
     <updated>2026-12-28T09:00:00+09:00</updated>
     <category term="genshin" label="원신"/>
-    <summary>HAPPYNEWYEAR
+    <summary>HAPPYNEWYEAR — Mora ×20000 · Grace of Everwinter ×1 · Hero's Wit ×3 · Order of the Morning ×1 · Hoarfrost Soup ×1 · Iridescent Aria ×1 · "Energy-Replenishing Meal" ×1
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
@@ -508,13 +516,5 @@
     <category term="zzz" label="젠레스"/>
     <summary>HOLLOWRUN33 — 20 polychrome and 2,222 denny
 교환: https://zenless.hoyoverse.com/redemption</summary>
-  </entry>
-  <entry>
-    <title>[트릭컬 RE:VIVE] TRICKCALCOM</title>
-    <id>tag:bizu.is-a.dev,2026:code/trickcal/TRICKCALCOM</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-10-22T09:00:00+09:00</updated>
-    <category term="trickcal" label="트릭컬 RE:VIVE"/>
-    <summary>TRICKCALCOM — ◈, 시온 포스터, 사도 모집 티켓 10개</summary>
   </entry>
 </feed>
