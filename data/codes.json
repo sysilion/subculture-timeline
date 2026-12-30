@@ -1,11 +1,18 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2026-12-30",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
+        {
+          "code": "TSARITSA",
+          "reward": "Primogem ×30 · Mora ×20000 · Hero's Wit ×2",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2026-12-30",
+          "_auto": true
+        },
         {
           "code": "HAPPYNEWYEAR",
           "reward": "Mora ×20000 · Grace of Everwinter ×1 · Hero's Wit ×3 · Order of the Morning ×1 · Hoarfrost Soup ×1 · Iridescent Aria ×1 · \"Energy-Replenishing Meal\" ×1",
@@ -85,8 +92,8 @@
         },
         {
           "code": "QYJWFB784MFL",
-          "reward": "Primogem ×60 · Adventurer's Experience ×5",
-          "source": "hoyo-codes.seria.moe",
+          "reward": "60 primogems and five adventurer's experience",
+          "source": "pockettactics.com",
           "added": "2026-11-14",
           "_auto": true
         },

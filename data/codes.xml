@@ -4,8 +4,17 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-29T09:00:00+09:00</updated>
+  <updated>2026-12-30T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[원신] TSARITSA</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/TSARITSA</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2026-12-30T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>TSARITSA — Primogem ×30 · Mora ×20000 · Hero's Wit ×2
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[트릭컬 RE:VIVE] NEWYEARGIFT</title>
     <id>tag:bizu.is-a.dev,2026:code/trickcal/NEWYEARGIFT</id>
@@ -451,7 +460,7 @@
     <link href="https://genshin.hoyoverse.com/ko/gift"/>
     <updated>2026-11-14T09:00:00+09:00</updated>
     <category term="genshin" label="원신"/>
-    <summary>QYJWFB784MFL — Primogem ×60 · Adventurer's Experience ×5
+    <summary>QYJWFB784MFL — 60 primogems and five adventurer's experience
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
@@ -507,14 +516,5 @@
     <category term="genshin" label="원신"/>
     <summary>PJ2KEBRAYSRM — 원석 x60, 모험가의 경험 x5
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[젠레스] HOLLOWRUN33</title>
-    <id>tag:bizu.is-a.dev,2026:code/zzz/HOLLOWRUN33</id>
-    <link href="https://zenless.hoyoverse.com/redemption"/>
-    <updated>2026-10-23T09:00:00+09:00</updated>
-    <category term="zzz" label="젠레스"/>
-    <summary>HOLLOWRUN33 — 20 polychrome and 2,222 denny
-교환: https://zenless.hoyoverse.com/redemption</summary>
   </entry>
 </feed>

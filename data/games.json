@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2026-12-30",
     "note": "배너/이벤트 날짜는 UTC+9(KST) 기준. 미확정 일정은 'tentative': true 표시. 출처는 각 항목 source 필드 참조.",
-    "autoUpdated": "2026-12-29"
+    "autoUpdated": "2026-12-30"
   },
   "games": [
     {
@@ -3128,42 +3128,6 @@
         },
         {
           "type": "banner",
-          "title": "클라렛",
-          "subtitle": "클라렛, 남궁우",
-          "rarity": 5,
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "3.2",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "디스코 데몬",
-          "subtitle": "",
-          "rarity": 5,
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "3.2",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
-          "title": "피를 향한 갈증",
-          "subtitle": "피를 향한 갈증, 디스코 데몬",
-          "rarity": 5,
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "3.2",
-          "tentative": false,
-          "source": "api.ennead.cc",
-          "_auto": true
-        },
-        {
-          "type": "banner",
           "title": "프로미아",
           "subtitle": "",
           "rarity": 5,
@@ -4018,17 +3982,6 @@
         },
         {
           "type": "event",
-          "title": "AIC Support: Chubby Lung Attacks",
-          "subtitle": "AIC Production",
-          "start": "2026-09-16",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "endfield.wiki.gg",
-          "_auto": true
-        },
-        {
-          "type": "event",
           "title": "Purry Big Feline! RAWR!",
           "subtitle": "Giveaway",
           "start": "2026-09-24",
@@ -4422,6 +4375,50 @@
           "tentative": false,
           "source": "endfield.wiki.gg",
           "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "Sanity Supply",
+          "subtitle": "Limited-Time",
+          "start": "2026-12-30",
+          "end": "2027-01-06",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "Pallid Anomaly",
+          "subtitle": "Sign-In",
+          "start": "2026-12-31",
+          "end": "2027-01-06",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "Cretaceous Ark",
+          "subtitle": "Guide",
+          "start": "2027-01-07",
+          "end": "2027-01-27",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
+        },
+        {
+          "type": "event",
+          "title": "Weekly Routine: Weekly Travelogue",
+          "subtitle": "Weekly Tribute",
+          "start": "2027-01-10",
+          "end": "2027-02-21",
+          "version": "",
+          "tentative": false,
+          "source": "endfield.wiki.gg",
+          "_auto": true
         }
       ],
       "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/ec/0b/9bec0b72-3d0e-893b-2a13-beec7705436d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png",
@@ -4499,47 +4496,6 @@
           "start": "2026-06-24",
           "end": "2026-07-08",
           "version": "1.1"
-        },
-        {
-          "type": "banner",
-          "title": "주파수 로밍 중!",
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/drip-marketing/drip-linko.webp",
-          "description": "Linko opens Phase 2 of Version 1.3 as an Anima/Plasma Esper built around team-attack sync support.",
-          "rarity": 5,
-          "titleEn": "Surfing All Channels! — Linko Banner",
-          "subtitle": "링코"
-        },
-        {
-          "type": "banner",
-          "title": "Misty Tipsy Style — Hotori Rerun",
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/hotori_rerun.webp",
-          "description": "Rerun of Hotori's Misty Tipsy Style board, running alongside Linko's Phase 2 banner — see the Hotori guide for current build advice.",
-          "rarity": 5
-        },
-        {
-          "type": "banner",
-          "title": "Chorus Special — Arc Banner",
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/chorus_special.webp",
-          "description": "The research program carrying Voice of the Voyager, Linko's signature Plasma arc, alongside her Version 1.3 Phase 2 banner.",
-          "rarity": 5
         },
         {
           "type": "banner",
@@ -4867,104 +4823,6 @@
           "end": "2026-07-08",
           "version": "1.1",
           "source": "ntebuild.com"
-        },
-        {
-          "type": "event",
-          "title": "시즌 선물",
-          "start": "2026-08-19",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/circle_gift_v13.webp",
-          "description": "A 7-day login check-in track for Version 1.3 — log in on 7 days inside the window to earn Solid Dice x10.",
-          "titleEn": "Circle Gifts"
-        },
-        {
-          "type": "event",
-          "title": "배구 스타",
-          "start": "2026-08-19",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/volley_star.webp?v=3",
-          "description": "A new permanent Hethereau Hobby: 2v2 beach volleyball, paired with an AI partner through the Rookie Series group stage into a weekly ranked tournament.",
-          "titleEn": "Volley Star"
-        },
-        {
-          "type": "event",
-          "title": "Surf Breaker",
-          "start": "2026-08-19",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/surf_breaker.webp",
-          "description": "Jetski racing across Hethereau's waterways — clear a route's three difficulties in order to unlock the next."
-        },
-        {
-          "type": "event",
-          "title": "Hunter's Crucible",
-          "start": "2026-08-19",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/hunters_crucible.webp?v=3",
-          "description": "The Version 1.3 seasonal run of the boss-rush combat trial — clear a cumulative 15,000 points to unlock an exclusive event title."
-        },
-        {
-          "type": "event",
-          "title": "Lucent Tides — Mystery Box",
-          "start": "2026-08-19",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/lucent_tides.webp",
-          "description": "A 15-box Fons/Annulith gacha whose cost climbs with every box opened — the pool holds the Tide watercraft, Nanally's Sunny Surf, Mint's Saltwater Taffy and Esper Zero's Cloudless Summer outfits. Opening all 15 clears the pool."
-        },
-        {
-          "type": "event",
-          "title": "Shipwreck Salvage",
-          "start": "2026-08-28",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/shipwreck_salvage.webp",
-          "description": "Ride the Tide jetski with a harpoon in hand to spear floating cargo marked on the map and haul it ashore before your fuel runs out — only cargo actually brought in counts."
-        },
-        {
-          "type": "event",
-          "title": "Runaway Echoes",
-          "start": "2026-09-09",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/runaway_echoes.webp",
-          "description": "A new mode entering Version 1.3: survive waves of monsters in an Anomalous Realm, leveling up mid-run to pick build-defining upgrade cards. Two variants — a timed Simulation Mode and an untimed Endless Mode."
-        },
-        {
-          "type": "event",
-          "title": "Breezy Tour",
-          "start": "2026-09-17",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "ntebuild.com",
-          "_auto": true,
-          "image": "https://www.ntebuild.com/images/events/breezy_tour.webp",
-          "description": "Ride the 'Yesteryear' bicycle and invite a character along for the trip — they chat with your Appraiser as you pedal them to their destination."
         },
         {
           "type": "event",
@@ -7669,19 +7527,6 @@
           "_auto": true,
           "subtitle": "campaign",
           "image": "https://uma.moe/assets/timeline-images/events/campaign/1001.webp",
-          "link": "https://umapyoi.net/en/news/1001"
-        },
-        {
-          "type": "event",
-          "title": "Fall G1 Celebration Missions, Part 2: Queen Elizabeth II Cup",
-          "start": "2026-09-24",
-          "end": "2026-09-30",
-          "version": "",
-          "tentative": false,
-          "source": "uma.moe",
-          "_auto": true,
-          "subtitle": "campaign",
-          "image": "https://uma.moe/assets/images/campaign/200.webp",
           "link": "https://umapyoi.net/en/news/1001"
         },
         {
