@@ -4,8 +4,17 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-30T09:00:00+09:00</updated>
+  <updated>2026-12-31T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[젠레스] WITHCECILIA</title>
+    <id>tag:bizu.is-a.dev,2026:code/zzz/WITHCECILIA</id>
+    <link href="https://zenless.hoyoverse.com/redemption"/>
+    <updated>2026-12-31T09:00:00+09:00</updated>
+    <category term="zzz" label="젠레스"/>
+    <summary>WITHCECILIA — Polychrome ×300 · Senior Investigator Log ×2 · W-Engine Energy Module ×3 · Denny ×30,000
+교환: https://zenless.hoyoverse.com/redemption</summary>
+  </entry>
   <entry>
     <title>[원신] TSARITSA</title>
     <id>tag:bizu.is-a.dev,2026:code/genshin/TSARITSA</id>
@@ -233,15 +242,6 @@
     <category term="starrail" label="스타레일"/>
     <summary>2026HYFXOXO — 60 stellar jade
 교환: https://hsr.hoyoverse.com/gift</summary>
-  </entry>
-  <entry>
-    <title>[원신] GS73XIABBB</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/GS73XIABBB</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-12-11T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>GS73XIABBB — Mora ×30000 · Hero's Wit ×3 · Mystic Enhancement Ore ×5
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
     <title>[애니모] aniimoseason2</title>
