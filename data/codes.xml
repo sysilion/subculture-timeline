@@ -4,8 +4,68 @@
   <link href="https://bizu.is-a.dev/subculture-timeline/"/>
   <link rel="self" href="https://bizu.is-a.dev/subculture-timeline/data/codes.xml"/>
   <id>https://bizu.is-a.dev/subculture-timeline/data/codes.xml</id>
-  <updated>2026-12-31T09:00:00+09:00</updated>
+  <updated>2027-01-01T09:00:00+09:00</updated>
   <author><name>subculture-timeline</name></author>
+  <entry>
+    <title>[스타레일] HT4DV8SBYFTB</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/HT4DV8SBYFTB</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>HT4DV8SBYFTB — ~2027-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] 7SLDDQTSZESF</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/7SLDDQTSZESF</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>7SLDDQTSZESF — ~2027-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[스타레일] 4A5DU8BBHXT3</title>
+    <id>tag:bizu.is-a.dev,2026:code/starrail/4A5DU8BBHXT3</id>
+    <link href="https://hsr.hoyoverse.com/gift"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="starrail" label="스타레일"/>
+    <summary>4A5DU8BBHXT3 — ~2027-12-14
+교환: https://hsr.hoyoverse.com/gift</summary>
+  </entry>
+  <entry>
+    <title>[쁘띠플래닛] PTPL2027GIFT</title>
+    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPL2027GIFT</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="petitplanet" label="쁘띠플래닛"/>
+    <summary>PTPL2027GIFT</summary>
+  </entry>
+  <entry>
+    <title>[이환] MIRTH</title>
+    <id>tag:bizu.is-a.dev,2026:code/nte/MIRTH</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="nte" label="이환"/>
+    <summary>MIRTH</summary>
+  </entry>
+  <entry>
+    <title>[몬길] HOLIDAYUPDATE</title>
+    <id>tag:bizu.is-a.dev,2026:code/mongil/HOLIDAYUPDATE</id>
+    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="mongil" label="몬길"/>
+    <summary>HOLIDAYUPDATE — 열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3 · ~2027-12-23</summary>
+  </entry>
+  <entry>
+    <title>[원신] GENSHIN2026RADIO</title>
+    <id>tag:bizu.is-a.dev,2026:code/genshin/GENSHIN2026RADIO</id>
+    <link href="https://genshin.hoyoverse.com/ko/gift"/>
+    <updated>2027-01-01T09:00:00+09:00</updated>
+    <category term="genshin" label="원신"/>
+    <summary>GENSHIN2026RADIO — 원석 x30, 영웅의 경험 3개, 정제용 마법 광물 3개
+교환: https://genshin.hoyoverse.com/ko/gift</summary>
+  </entry>
   <entry>
     <title>[젠레스] WITHCECILIA</title>
     <id>tag:bizu.is-a.dev,2026:code/zzz/WITHCECILIA</id>
@@ -21,7 +81,7 @@
     <link href="https://genshin.hoyoverse.com/ko/gift"/>
     <updated>2026-12-30T09:00:00+09:00</updated>
     <category term="genshin" label="원신"/>
-    <summary>TSARITSA — Primogem ×30 · Mora ×20000 · Hero's Wit ×2
+    <summary>TSARITSA — 원석 x30 2만 모라, 영웅의 경험 3개
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
@@ -85,14 +145,6 @@
 교환: https://hsr.hoyoverse.com/gift</summary>
   </entry>
   <entry>
-    <title>[쁘띠플래닛] QB6TGE3Q4R4V</title>
-    <id>tag:bizu.is-a.dev,2026:code/petitplanet/QB6TGE3Q4R4V</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-25T09:00:00+09:00</updated>
-    <category term="petitplanet" label="쁘띠플래닛"/>
-    <summary>QB6TGE3Q4R4V</summary>
-  </entry>
-  <entry>
     <title>[쁘띠플래닛] PTPLCOZYGIFT</title>
     <id>tag:bizu.is-a.dev,2026:code/petitplanet/PTPLCOZYGIFT</id>
     <link href="https://bizu.is-a.dev/subculture-timeline/"/>
@@ -115,14 +167,6 @@
     <updated>2026-12-25T09:00:00+09:00</updated>
     <category term="petitplanet" label="쁘띠플래닛"/>
     <summary>PTPL1204GA</summary>
-  </entry>
-  <entry>
-    <title>[쁘띠플래닛] PEPXMAS1225</title>
-    <id>tag:bizu.is-a.dev,2026:code/petitplanet/PEPXMAS1225</id>
-    <link href="https://bizu.is-a.dev/subculture-timeline/"/>
-    <updated>2026-12-25T09:00:00+09:00</updated>
-    <category term="petitplanet" label="쁘띠플래닛"/>
-    <summary>PEPXMAS1225</summary>
   </entry>
   <entry>
     <title>[스타레일] STARRAILZZZERO</title>
@@ -214,15 +258,6 @@
     <updated>2026-12-16T09:00:00+09:00</updated>
     <category term="genshin" label="원신"/>
     <summary>TSARITSASCALLTOARMS — Primogem ×40 · Mora ×20000 · Hero's Wit ×3
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[원신] AMONGSNEZHNAYA</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/AMONGSNEZHNAYA</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-12-16T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>AMONGSNEZHNAYA — Mora ×20000 · Hero's Wit ×3 · Rimecurrant Ice Cream · Mint Jelly
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
   <entry>
@@ -479,42 +514,6 @@
     <updated>2026-11-05T09:00:00+09:00</updated>
     <category term="genshin" label="원신"/>
     <summary>CDOF4X83H7X2 — 10k mora, ten adventurer's experience, five fine enhancement ore, five jueyun chili chicken, and five stir-fried fish noodles
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[원신] GENSHINGIFT</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/GENSHINGIFT</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-10-31T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>GENSHINGIFT — 50 primogems and three hero's wit (this code works periodically)
-교환: https://genshin.hoyoverse.com/ko/gift</summary>
-  </entry>
-  <entry>
-    <title>[젠레스] LEVELUP33</title>
-    <id>tag:bizu.is-a.dev,2026:code/zzz/LEVELUP33</id>
-    <link href="https://zenless.hoyoverse.com/redemption"/>
-    <updated>2026-10-26T09:00:00+09:00</updated>
-    <category term="zzz" label="젠레스"/>
-    <summary>LEVELUP33 — 20 polychrome and 2,222 denny
-교환: https://zenless.hoyoverse.com/redemption</summary>
-  </entry>
-  <entry>
-    <title>[젠레스] INKSHIFT33</title>
-    <id>tag:bizu.is-a.dev,2026:code/zzz/INKSHIFT33</id>
-    <link href="https://zenless.hoyoverse.com/redemption"/>
-    <updated>2026-10-26T09:00:00+09:00</updated>
-    <category term="zzz" label="젠레스"/>
-    <summary>INKSHIFT33 — 20 polychrome and 2,222 denny
-교환: https://zenless.hoyoverse.com/redemption</summary>
-  </entry>
-  <entry>
-    <title>[원신] PJ2KEBRAYSRM</title>
-    <id>tag:bizu.is-a.dev,2026:code/genshin/PJ2KEBRAYSRM</id>
-    <link href="https://genshin.hoyoverse.com/ko/gift"/>
-    <updated>2026-10-24T09:00:00+09:00</updated>
-    <category term="genshin" label="원신"/>
-    <summary>PJ2KEBRAYSRM — 원석 x60, 모험가의 경험 x5
 교환: https://genshin.hoyoverse.com/ko/gift</summary>
   </entry>
 </feed>

@@ -1,15 +1,22 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "note": "리딤 코드는 지역·계정 조건에 따라 사용할 수 없을 수 있습니다."
   },
   "games": {
     "genshin": {
       "codes": [
         {
+          "code": "GENSHIN2026RADIO",
+          "reward": "원석 x30, 영웅의 경험 3개, 정제용 마법 광물 3개",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true
+        },
+        {
           "code": "TSARITSA",
-          "reward": "Primogem ×30 · Mora ×20000 · Hero's Wit ×2",
-          "source": "hoyo-codes.seria.moe",
+          "reward": "원석 x30 2만 모라, 영웅의 경험 3개",
+          "source": "arca.live",
           "added": "2026-12-30",
           "_auto": true
         },
@@ -37,13 +44,6 @@
         {
           "code": "TSARITSASCALLTOARMS",
           "reward": "Primogem ×40 · Mora ×20000 · Hero's Wit ×3",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-16",
-          "_auto": true
-        },
-        {
-          "code": "AMONGSNEZHNAYA",
-          "reward": "Mora ×20000 · Hero's Wit ×3 · Rimecurrant Ice Cream · Mint Jelly",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-12-16",
           "_auto": true
@@ -116,6 +116,30 @@
     },
     "starrail": {
       "codes": [
+        {
+          "code": "HT4DV8SBYFTB",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true,
+          "expires": "2027-12-14"
+        },
+        {
+          "code": "7SLDDQTSZESF",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true,
+          "expires": "2027-12-14"
+        },
+        {
+          "code": "4A5DU8BBHXT3",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true,
+          "expires": "2027-12-14"
+        },
         {
           "code": "5A5VAMGNBAV3",
           "reward": "",
@@ -366,6 +390,13 @@
     "nte": {
       "codes": [
         {
+          "code": "MIRTH",
+          "reward": "",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true
+        },
+        {
           "code": "WINTERGIFTNTE",
           "reward": "",
           "source": "arca.live",
@@ -390,6 +421,14 @@
     },
     "mongil": {
       "codes": [
+        {
+          "code": "HOLIDAYUPDATE",
+          "reward": "열쇠 * 150 프리미엄 연어 퓨레 * 10 약속의 나침반 * 3",
+          "source": "arca.live",
+          "added": "2027-01-01",
+          "_auto": true,
+          "expires": "2027-12-23"
+        },
         {
           "code": "PAKUPAKU",
           "reward": "홀리데이 라이브 특별 배경 12.23 업데이트 이후 사용 가능",
@@ -1058,14 +1097,6 @@
           "_auto": true
         },
         {
-          "code": "Aniimo2026",
-          "reward": "휘석 20",
-          "source": "arca.live",
-          "added": "",
-          "_auto": true,
-          "expires": "2026-12-31"
-        },
-        {
           "code": "ANIIMOGIFT",
           "reward": "휘석 10, 2만 크래딧, 성장의 꽃 10,슈퍼 애니팟 5",
           "source": "arca.live",
@@ -1077,17 +1108,17 @@
     "petitplanet": {
       "codes": [
         {
+          "code": "PTPL2027GIFT",
+          "reward": "",
+          "source": "hoyo-codes.seria.moe",
+          "added": "2027-01-01",
+          "_auto": true
+        },
+        {
           "code": "9ANAGW395R5Z",
           "reward": "",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-12-26",
-          "_auto": true
-        },
-        {
-          "code": "QB6TGE3Q4R4V",
-          "reward": "",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-25",
           "_auto": true
         },
         {
@@ -1106,13 +1137,6 @@
         },
         {
           "code": "PTPL1204GA",
-          "reward": "",
-          "source": "hoyo-codes.seria.moe",
-          "added": "2026-12-25",
-          "_auto": true
-        },
-        {
-          "code": "PEPXMAS1225",
           "reward": "",
           "source": "hoyo-codes.seria.moe",
           "added": "2026-12-25",
