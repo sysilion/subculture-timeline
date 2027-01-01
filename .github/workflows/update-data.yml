@@ -45,7 +45,7 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
 
       - name: Set up Node.js (paimon.moe JS 파싱용)
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
 
@@ -86,7 +86,7 @@ jobs:
         if: |
           steps.tskey.outputs.kind == 'oauth' || steps.tskey.outputs.kind == 'authkey'
         continue-on-error: true
-        uses: tailscale/github-action@99a8333667fff04fdd6cffb46dfd409f8329a7bf # v4.3.0
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           oauth-secret: ${{ steps.tskey.outputs.kind == 'oauth' && secrets.TS_OAUTH_SECRET || '' }}
           authkey: ${{ steps.tskey.outputs.kind == 'oauth' && '' || secrets.TS_OAUTH_SECRET }}
@@ -123,7 +123,7 @@ jobs:
 
       - name: Commit if changed
         id: auto-commit
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "chore: auto-update banner/event schedule, redeem codes and drops"
           file_pattern: "data/games.json data/codes.json data/codes.xml data/drops.json"
